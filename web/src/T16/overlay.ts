@@ -7,6 +7,7 @@
 // Selecting a directory, file or function always gives its directory a detailed
 // board, whatever its size on screen.
 
+import { mountOverlayEl } from "../shared/overlayHost";
 import * as THREE from "three";
 import type { LayoutDoc, TreeDoc } from "../shared/contracts";
 import type { CityView } from "../T4/cityView";
@@ -187,6 +188,20 @@ export class OwnersOverlay implements OverlaySlot {
     this.offView = city.onView((v) => { ctl.attach(v); this.mountLegend(v); });
   }
 
+  /**
+   * The tree gained maintainers after the first view (T17's pack.detail()):
+   * rebuild the owners index and boards if the overlay is on (T18).
+   */
+  refresh(): void {
+    const ctx = this.ctx;
+    this.detachScene();
+    this.offStore?.(); this.offStore = null;
+    this.ctl?.layer.dispose();
+    this.ctl = null;
+    this.tree = null;
+    if (ctx) this.setEnabled(true, ctx);
+  }
+
   private commands(): Command[] {
     const on = () => !!this.ctx;
     return [
@@ -215,8 +230,7 @@ export class OwnersOverlay implements OverlaySlot {
     el.style.cssText =
       "position:absolute;right:8px;bottom:8px;max-width:40%;padding:4px 8px;font:12px/1.4 ui-monospace,monospace;" +
       "color:#ddd;background:rgba(10,12,16,.78);border-radius:4px;pointer-events:none;white-space:pre-wrap;z-index:2";
-    if (getComputedStyle(host).position === "static") host.style.position = "relative";
-    host.append(el);
+    mountOverlayEl(el, this.ctx, host); // T18: the shell's overlay host when there is one
     this.legend = el;
     this.renderLegend();
   }

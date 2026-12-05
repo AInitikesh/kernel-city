@@ -1,5 +1,5 @@
 // make demo-T15: standalone history slider on T4's CityView.
-//   /src/T15/demo.html                    data/layout.json + data/churn.json (fixtures if missing): churn-only history
+//   /src/T15/demo.html                    data/layout.json + churn from the T17 pack (fixtures if missing): churn-only history
 //   /src/T15/demo.html?src=synthetic      SYNTHETIC tag layouts from pipeline/T15/synth_tags.py (make synth-T15)
 //   ...&writer=api|fast                   height writer (default fast)
 //   ...&bench=1                           play every step once, report frame times (window.__T15_BENCH)
@@ -8,7 +8,8 @@ import type { LayoutDoc } from "../shared/contracts";
 import { CityView, loadLayout } from "../T4/index";
 import type { WriterKind } from "./animator";
 import { HistoryController } from "./controller";
-import { hasSynthetic, loadChurn, loadDataPin, loadSynthetic, loadTagLayouts, resolveHistory } from "./data";
+import { loadChurn, loadTagLayouts, resolveHistory } from "./data";
+import { hasSynthetic, loadDataPin, loadSynthetic } from "./demoData";
 import { historyFromLayouts, type History } from "./history";
 import { HistoryPanel } from "./panel";
 

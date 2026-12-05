@@ -6,7 +6,7 @@ import type { DataIndex } from "./data";
 import { parentPath } from "./data";
 import { h, inspectorModel, renderInspector } from "./inspector";
 import { formatCombo, isTypingTarget, matches, parseCombo } from "./keymap";
-import { buildItems, search, type PaletteItem } from "./search";
+import { buildItems, search, type PaletteItem, type SymbolName } from "./search";
 import { sameSelection, Store } from "./store";
 import type { Command, OverlaySlot, PaneSlot, ScenePick, SceneSlot, Selection, ShellContext, ViewId } from "./types";
 import { VIEW_LABELS } from "./types";
@@ -21,6 +21,17 @@ export interface ShellOptions {
   overlays?: OverlaySlot[];
   /** Sync state with location.hash (default true). */
   hash?: boolean;
+  /**
+   * Load what a selection needs before it is shown (T18: T17's sharded index
+   * loads a symbol's shard). Called for symbols the data doesn't have yet, and
+   * for view links before they are checked against the data.
+   */
+  prepare?: (sel: Selection) => Promise<unknown>;
+  /**
+   * Every symbol's name for the palette (T18: T17's names index), loaded when the
+   * palette first opens. Without it the palette lists data.allSymbols().
+   */
+  symbolNames?: () => Promise<readonly SymbolName[]>;
 }
 
 /** Convert a selection to what the scene highlights: symbols highlight their file. */
@@ -59,6 +70,9 @@ export class Shell implements ShellContext {
   private paletteIdx = 0;
   private disposers: (() => void)[] = [];
   private applyingHash = false;
+  private selectSeq = 0;
+  private names: readonly SymbolName[] | null = null;
+  private namesLoading: Promise<void> | null = null;
 
   // DOM
   private el!: {
@@ -67,6 +81,7 @@ export class Shell implements ShellContext {
     views: HTMLElement;
     overlays: HTMLElement;
     slot: HTMLElement;
+    host: HTMLElement;
     pane: HTMLElement;
     paneBody: HTMLElement;
     paneTitle: HTMLElement;
@@ -103,12 +118,45 @@ export class Shell implements ShellContext {
   /* ---------- ShellContext ---------- */
 
   select(sel: Selection, opts: { focus?: boolean } = {}): void {
+    const seq = ++this.selectSeq;
+    if (sel?.kind === "symbol" && !this.data.symbol(sel.id) && this.opts.prepare) {
+      // Not loaded yet (sharded data): load it, then select, unless another selection came first.
+      void this.opts.prepare(sel).then(() => {
+        if (seq === this.selectSeq) this.selectNow(sel, opts);
+      }, (err: unknown) => this.toast("Could not load " + sel.id + ": " + String(err)));
+      return;
+    }
+    this.selectNow(sel, opts);
+  }
+
+  private selectNow(sel: Selection, opts: { focus?: boolean }): void {
     this.store.set({ selection: sel });
     if (opts.focus) this.focusSelection();
   }
 
   scene(): SceneSlot | null {
     return this.active;
+  }
+
+  overlay(id: string): OverlaySlot | undefined {
+    return this.overlays.get(id);
+  }
+
+  overlayHost(): HTMLElement {
+    return this.el.host;
+  }
+
+  /**
+   * The data under the shell changed (T17 shards or MAINTAINERS arrived):
+   * re-render everything that reads it, without a new history step.
+   */
+  refreshData(): void {
+    this.items = null;
+    const sel = this.store.get().selection;
+    this.active?.highlight(selectionToPick(sel, this.data));
+    this.renderAll();
+    this.activePane?.show(sel);
+    if (this.store.get().palette) this.runSearch();
   }
 
   registerCommand(cmd: Command): () => void {
@@ -174,6 +222,9 @@ export class Shell implements ShellContext {
     const main = h("main", "kc-main");
     const slot = h("div", "kc-scene");
     slot.setAttribute("data-testid", "kc-scene");
+    // Overlay legends and panels (T18): over the scene, kept across view switches.
+    const host = h("div", "kc-overlay-host");
+    host.setAttribute("data-testid", "kc-overlay-host");
     const pane = h("aside", "kc-pane");
     pane.hidden = true;
     const paneHead = h("header", "kc-pane-head");
@@ -234,7 +285,7 @@ export class Shell implements ShellContext {
     root.append(top, main, statusBar, palette, help, toast);
     this.opts.root.replaceChildren(root);
     this.el = {
-      root, crumbs, views, overlays, slot, pane, paneBody, paneTitle, insp, status,
+      root, crumbs, views, overlays, slot, host, pane, paneBody, paneTitle, insp, status,
       palette, paletteInput, paletteList, help, helpBody, toast,
     };
   }
@@ -286,7 +337,8 @@ export class Shell implements ShellContext {
         if (!matches(parseCombo(c.key), e)) continue;
         // Inside the palette, Escape is handled by the input's own handler.
         if (c.id === "escape" && st().palette && typing) return;
-        if (c.enabled && !c.enabled()) return;
+        // A disabled command doesn't swallow the key (T18).
+        if (c.enabled && !c.enabled()) continue;
         e.preventDefault();
         c.run();
         return;
@@ -437,7 +489,7 @@ export class Shell implements ShellContext {
     const tick = () => {
       const s = this.active?.stats?.();
       this.el.status.scene.textContent = s
-        ? [s.fps !== undefined ? `${s.fps} fps` : "", s.objects !== undefined ? `${s.objects} buildings` : "", s.note ?? ""].filter(Boolean).join(" | ")
+        ? [s.fps !== undefined ? `${s.fps} fps` : "", s.objects !== undefined ? `${s.objects} ${s.objectsLabel ?? "buildings"}` : "", s.note ?? ""].filter(Boolean).join(" | ")
         : "";
     };
     tick();
@@ -477,6 +529,8 @@ export class Shell implements ShellContext {
     if (!s) return;
     this.active = s;
     s.mount(this.el.slot);
+    this.el.slot.append(this.el.host); // after the scene's canvas, so it stays on top
+    s.attach?.(this);
     this.resizeScene();
     s.setLayout(this.data.layout);
     s.highlight(selectionToPick(this.store.get().selection, this.data));
@@ -555,7 +609,17 @@ export class Shell implements ShellContext {
   }
 
   private runSearch(): void {
-    this.items ??= buildItems(this.data, this.commands.filter((c) => c.id !== "palette" && c.id !== "palette-slash"));
+    if (this.opts.symbolNames && !this.namesLoading) {
+      this.namesLoading = this.opts.symbolNames().then(
+        (n) => {
+          this.names = n;
+          this.items = null;
+          if (this.store.get().palette) this.runSearch();
+        },
+        (err: unknown) => console.error("palette: symbol names failed to load", err),
+      );
+    }
+    this.items ??= buildItems(this.data, this.commands.filter((c) => c.id !== "palette" && c.id !== "palette-slash"), this.names ?? undefined);
     this.paletteResults = search(this.items, this.el.paletteInput.value);
     this.paletteIdx = 0;
     this.renderPaletteList();
@@ -565,7 +629,7 @@ export class Shell implements ShellContext {
     const ul = this.el.paletteList;
     ul.replaceChildren();
     if (!this.paletteResults.length) {
-      ul.append(h("li", "kc-pal-empty", "No match in the loaded data."));
+      ul.append(h("li", "kc-pal-empty", this.opts.symbolNames && !this.names ? "Loading symbol names..." : "No match in the loaded data."));
       return;
     }
     this.paletteResults.forEach((it, i) => {
@@ -646,6 +710,18 @@ export class Shell implements ShellContext {
 
   private bindHash(): void {
     const apply = () => {
+      // Sharded data: load the linked selection's shard first, then check it (T18).
+      const raw = parseLink(location.hash, () => true).selection;
+      if (raw && this.opts.prepare && !(raw.kind === "symbol" ? this.data.symbol(raw.id) : true)) {
+        const hash = location.hash;
+        void this.opts.prepare(raw).then(() => {
+          if (location.hash === hash) applyNow();
+        }, () => applyNow());
+        return;
+      }
+      applyNow();
+    };
+    const applyNow = () => {
       const v = parseLink(location.hash, (kind, key) =>
         kind === "symbol" ? !!this.data.symbol(key) : kind === "file" ? !!this.data.file(key) : !!this.data.dir(key),
       );

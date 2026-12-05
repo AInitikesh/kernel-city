@@ -1,7 +1,7 @@
 .claude/worktrees/
 __pycache__/
 .pytest_cache/
-web/node_modules/
+web/node_modules
 web/dist/
 
 # Generated data: commit only front-end overlays; rebuild the rest with `make data-*` / `make demo-*`.

@@ -30,6 +30,25 @@ function dropBottomFace(g: THREE.BoxGeometry): void {
   g.addGroup(0, keep.length, 0);
 }
 
+/**
+ * A tint layer: return a colour for building i, or null to keep `below` (the
+ * base colour with every lower layer applied). `out` is scratch space.
+ */
+export type TintFn = (i: number, path: string, below: THREE.Color, out: THREE.Color) => ColorLike | null | undefined;
+
+interface TintLayer {
+  id: string;
+  priority: number;
+  fn: TintFn;
+}
+
+/**
+ * The one colour priority rule (T18): base colour, then History churn (T15),
+ * then Context (T14), then Config fog last, so files the config does not build
+ * always read as fog. Higher numbers draw on top.
+ */
+export const TINT_PRIORITY = { history: 10, context: 20, config: 30 } as const;
+
 export interface CityModelOptions extends IndexOptions {
   /** Override the default building colour. */
   baseColor?: (index: number, path: string) => ColorLike;
@@ -242,8 +261,54 @@ export class CityModel {
     return out.setRGB(a[o]!, a[o + 1]!, a[o + 2]!);
   }
 
+  /** Base colours only. Tint layers are dropped too (they would be stale). */
   resetColors(): void {
+    this.tints.clear();
     this.setColors(() => null);
+  }
+
+  /* ---------- tint layers (T18: one colour priority rule for overlays) ---------- */
+
+  private tints = new Map<string, TintLayer>();
+
+  /**
+   * Add, replace (fn) or remove (null) a tint layer, then recompose every
+   * building's colour. Layers compose over the base colour in ascending
+   * `priority` (TINT_PRIORITY): each gets the colour below it and returns its
+   * own colour, or null to let the colour below show through.
+   */
+  setTint(id: string, priority: number, fn: TintFn | null): void {
+    if (fn) this.tints.set(id, { id, priority, fn });
+    else if (!this.tints.delete(id)) return;
+    this.composeTints();
+  }
+
+  hasTint(id: string): boolean {
+    return this.tints.has(id);
+  }
+
+  /** Ids of the active tint layers, bottom first. */
+  tintOrder(): string[] {
+    return [...this.tints.values()].sort((a, b) => a.priority - b.priority || (a.id < b.id ? -1 : 1)).map((l) => l.id);
+  }
+
+  /** Recompute every building's colour from the base colour and the tint layers. */
+  composeTints(): void {
+    const layers = this.tintOrder().map((id) => this.tints.get(id)!);
+    const below = new THREE.Color();
+    const out = new THREE.Color();
+    const ix = this.index;
+    for (let i = 0; i < ix.count; i++) {
+      below.setRGB(this.baseColors[i * 3]!, this.baseColors[i * 3 + 1]!, this.baseColors[i * 3 + 2]!);
+      for (const l of layers) {
+        const v = l.fn(i, ix.paths[i]!, below, out);
+        if (v !== null && v !== undefined) below.set(v);
+      }
+      const a = this.chunkMeshes[ix.chunkOf[i]!]!.instanceColor!.array as Float32Array;
+      const o = ix.slotOf[i]! * 3;
+      a[o] = below.r; a[o + 1] = below.g; a[o + 2] = below.b;
+    }
+    for (const m of this.chunkMeshes) m.instanceColor!.needsUpdate = true;
   }
 
   /**

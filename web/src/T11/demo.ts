@@ -12,7 +12,7 @@ import type { CallsDoc, LayoutDoc, SymbolsDoc } from "../shared/contracts";
 import { syntheticLayout } from "../T4/synthetic";
 import { GraphScene, type GraphContext, type GraphSelection } from "./graphScene";
 import { MapScene } from "./mapScene";
-import type { ScenePick, SceneSlot } from "./sceneSlot";
+import type { ScenePick, SceneSlot } from "../shared/scene";
 import { DocsSource } from "./source";
 
 // data/layout.json is gitignored; the glob is empty when it is missing, so the build still works.

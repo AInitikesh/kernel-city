@@ -2,8 +2,9 @@
 //
 // Attaches through T4's overlay hook (asCityScene / onView) and height API.
 // Building heights change, and T10's roads don't follow on their own, so after
-// every rise/sink T15 calls the roads overlay's rebuild() (T10 handoff). T15
-// owns building colours while it is on (T4: overlay colours don't compose).
+// every rise/sink T15 calls the roads overlay's rebuild() (T10 handoff). Churn
+// colours are the "history" layer of T4's tint stack (T18), under Context and Config.
+import { mountOverlayEl } from "../shared/overlayHost";
 import type { LayoutDoc } from "../shared/contracts";
 import { asCityScene, type CityScene } from "../T4/slot";
 import type { CityView } from "../T4/cityView";
@@ -13,12 +14,9 @@ import { HistoryController } from "./controller";
 import { loadChurn, loadTagLayouts, resolveHistory, type LoadedChurn } from "./data";
 import { HistoryPanel } from "./panel";
 
-/** Find another overlay registered with the shell, without a public accessor in T5 (see handoff). */
+/** Find another overlay registered with the shell (ShellContext.overlay, T18). */
 export function findOverlay(ctx: ShellContext, id: string): unknown {
-  const c = ctx as unknown as { overlay?: (id: string) => unknown; overlays?: unknown };
-  if (typeof c.overlay === "function") return c.overlay(id) ?? null;
-  if (c.overlays instanceof Map) return c.overlays.get(id) ?? null;
-  return null;
+  return ctx.overlay?.(id) ?? null;
 }
 
 /** Ask T10's roads overlay to re-anchor on the current roofs, if it is on. */
@@ -93,10 +91,8 @@ export class HistoryOverlay implements OverlaySlot {
     }
     this.ctl.attach(v);
     const host = v.renderer.domElement.parentElement;
-    if (host && this.panel && this.panel.root.parentElement !== host) {
-      if (getComputedStyle(host).position === "static") host.style.position = "relative";
-      host.append(this.panel.root);
-    }
+    const want = this.ctx?.overlayHost?.() ?? host; // T18: the shell's overlay host when there is one
+    if (want && this.panel && this.panel.root.parentElement !== want) mountOverlayEl(this.panel.root, this.ctx, host, { wide: true });
     if (this.ctx) rebuildRoads(this.ctx);
   }
 
@@ -112,8 +108,8 @@ export class HistoryOverlay implements OverlaySlot {
   private commands(): Command[] {
     const on = () => !!this.ctl?.history;
     return [
-      { id: "history-prev", title: "History: previous tag", key: ",", group: "Overlays", enabled: on, run: () => this.ctl?.prev() },
-      { id: "history-next", title: "History: next tag", key: ".", group: "Overlays", enabled: on, run: () => this.ctl?.next() },
+      { id: "history-prev", title: "History: previous tag", key: "Shift+ArrowLeft", group: "Overlays", enabled: on, run: () => this.ctl?.prev() },
+      { id: "history-next", title: "History: next tag", key: "Shift+ArrowRight", group: "Overlays", enabled: on, run: () => this.ctl?.next() },
       { id: "history-play", title: "History: play / pause", key: "Shift+Y", group: "Overlays", enabled: on, run: () => this.ctl?.togglePlay() },
       {
         id: "history-mode", title: "History: next colour mode", group: "Overlays", enabled: () => !!this.ctl,

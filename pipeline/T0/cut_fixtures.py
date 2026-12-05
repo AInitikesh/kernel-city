@@ -732,9 +732,16 @@ def main() -> int:
             c["lines_removed"] += int(rem)
         authors[path].add(cur[1])
     tag_contains = {}
+    # first_tag (T18): the earliest window tag whose tree has the path, for paths new in
+    # the window; null for paths that already existed at CHURN_FROM.
+    def tag_paths(rev: str) -> set[str]:
+        return set(repo.git("ls-tree", "-r", "--name-only", rev, "--", *SLICE_PATHSPEC[:3], "fs").splitlines())
+    at_from = tag_paths(CHURN_FROM)
+    tag_trees = {t: tag_paths(t) for t in CHURN_TAGS}
     for c in churn.values():
         c["authors"] = len(authors[c["path"]])
-        c["first_tag"] = None
+        c["first_tag"] = None if c["path"] in at_from else next(
+            (t for t in CHURN_TAGS if c["path"] in tag_trees[t]), None)
         lc = c["last_commit"]
         if lc not in tag_contains:
             tag_contains[lc] = next((t for t in CHURN_TAGS if repo.ok("merge-base", "--is-ancestor", lc, t)), None)
@@ -742,8 +749,9 @@ def main() -> int:
         c["last_commit"] = lc[:12]
     churn_doc = {**head("overlay"), "overlay": "churn",
                  "generated_by": gen(f"git log --no-merges --numstat {CHURN_FROM}..{COMMIT[:12]} over the "
-                                     "slice. first_tag is null because the fixture history starts "
-                                     f"after {CHURN_FROM}. Author emails are counted, not stored."),
+                                     "slice. first_tag is the earliest window tag containing a file added in the "
+                                     f"window, null for files present at {CHURN_FROM}. Author emails are "
+                                     "counted, not stored."),
                  "window": {"from": CHURN_FROM, "to": COMMIT, "tags": CHURN_TAGS},
                  "files": sorted(churn.values(), key=lambda c: c["path"])}
 

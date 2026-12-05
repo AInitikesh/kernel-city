@@ -10,7 +10,7 @@
  "generated_by": {
   "task": "T0",
   "tool": "pipeline/T0/cut_fixtures.py",
-  "provenance": "git log --no-merges --numstat v7.4-rc4..28a23309c8e4 over the slice. first_tag is null because the fixture history starts after v7.4-rc4. Author emails are counted, not stored."
+  "provenance": "git log --no-merges --numstat v7.4-rc4..28a23309c8e4 over the slice. first_tag is the earliest window tag containing a file added in the window, null for files present at v7.4-rc4. Author emails are counted, not stored."
  },
  "window": {
   "from": "v7.4-rc4",
@@ -87,7 +87,7 @@
    "lines_removed": 0,
    "last_commit": "fe3d20e702a8",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -117,7 +117,7 @@
    "lines_removed": 0,
    "last_commit": "fe3d20e702a8",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -147,7 +147,7 @@
    "lines_removed": 0,
    "last_commit": "43d2e9d3f4ba",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -217,7 +217,7 @@
    "lines_removed": 0,
    "last_commit": "5cb6d612274e",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -237,7 +237,7 @@
    "lines_removed": 2,
    "last_commit": "fe3d20e702a8",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -267,7 +267,7 @@
    "lines_removed": 0,
    "last_commit": "983cf5038127",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -297,7 +297,7 @@
    "lines_removed": 0,
    "last_commit": "c5c8038b5d4c",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -317,7 +317,7 @@
    "lines_removed": 0,
    "last_commit": "7ac9b4174f1e",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -337,7 +337,7 @@
    "lines_removed": 1,
    "last_commit": "43d2e9d3f4ba",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -377,7 +377,7 @@
    "lines_removed": 0,
    "last_commit": "6fa4f16326db",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -427,7 +427,7 @@
    "lines_removed": 3,
    "last_commit": "bae28a1b11f4",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -447,7 +447,7 @@
    "lines_removed": 0,
    "last_commit": "0af3bcba3a0b",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -467,7 +467,7 @@
    "lines_removed": 0,
    "last_commit": "0940fb9b934c",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -487,7 +487,7 @@
    "lines_removed": 2,
    "last_commit": "43d2e9d3f4ba",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -507,7 +507,7 @@
    "lines_removed": 0,
    "last_commit": "b82144c319f9",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -517,7 +517,7 @@
    "lines_removed": 0,
    "last_commit": "07ab120f1645",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -547,7 +547,7 @@
    "lines_removed": 0,
    "last_commit": "c70aa271b595",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -567,7 +567,7 @@
    "lines_removed": 0,
    "last_commit": "7ea85135209d",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -587,7 +587,7 @@
    "lines_removed": 0,
    "last_commit": "f316c4350ef6",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {
@@ -607,7 +607,7 @@
    "lines_removed": 2,
    "last_commit": "43d2e9d3f4ba",
    "authors": 1,
-   "first_tag": null,
+   "first_tag": "v7.4-rc5",
    "last_tag": "v7.4-rc5"
   },
   {

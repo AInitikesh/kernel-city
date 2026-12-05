@@ -57,8 +57,19 @@ function isSep(c: string | undefined): boolean {
   return c === "/" || c === "_" || c === "-" || c === "." || c === " " || c === ":";
 }
 
-/** Build the searchable item list once per data load. */
-export function buildItems(data: DataIndex, commands: readonly Command[]): PaletteItem[] {
+/** A symbol as the palette lists it (T17's names index has exactly these fields). */
+export interface SymbolName {
+  id: string;
+  name: string;
+  file: string;
+  start_line: number;
+}
+
+/**
+ * Build the searchable item list once per data load. `names` (T18: T17's index of
+ * every symbol) replaces data.allSymbols(), which holds only loaded shards.
+ */
+export function buildItems(data: DataIndex, commands: readonly Command[], names?: readonly SymbolName[]): PaletteItem[] {
   const items: PaletteItem[] = [];
   for (const c of commands) {
     items.push({ kind: "command", label: c.title, detail: c.key ?? "", command: c });
@@ -69,7 +80,7 @@ export function buildItems(data: DataIndex, commands: readonly Command[]): Palet
   for (const f of data.allFiles()) {
     items.push({ kind: "file", label: f.path, detail: `${f.lines} lines`, sel: { kind: "file", path: f.path } });
   }
-  for (const s of data.allSymbols()) {
+  for (const s of names ?? data.allSymbols()) {
     items.push({
       kind: "symbol",
       label: s.name + "()",

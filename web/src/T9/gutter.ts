@@ -43,7 +43,9 @@ export class CallIndex {
   private sitesByFile = new Map<string, CallEdge[]>();
   private incoming = new Map<SymbolId, CallEdge[]>();
   private outgoing = new Map<SymbolId, CallEdge[]>();
-  private cache = new Map<string, FileGutter>();
+  protected cache = new Map<string, FileGutter>();
+  /** Bumped when the data under the index changes (DataCallIndex); gutters built earlier are stale. */
+  gen = 0;
 
   constructor(symbols?: SymbolsDoc, calls?: CallsDoc) {
     for (const s of symbols?.symbols ?? []) {
@@ -75,11 +77,15 @@ export class CallIndex {
   functionsIn(path: string): readonly KSymbol[] {
     return this.byFile.get(path) ?? [];
   }
+  /** Edges whose call site is in `path`. */
+  sitesIn(path: string): readonly CallEdge[] {
+    return this.sitesByFile.get(path) ?? [];
+  }
 
   /** Function whose line range contains `line`, innermost (latest start) first. */
   enclosing(path: string, line: number): KSymbol | undefined {
-    const fns = this.byFile.get(path);
-    if (!fns) return undefined;
+    const fns = this.functionsIn(path);
+    if (!fns.length) return undefined;
     let lo = 0;
     let hi = fns.length - 1;
     let best = -1;
@@ -112,7 +118,7 @@ export class CallIndex {
       if (!g.defs.has(s.start_line)) g.defs.set(s.start_line, mark);
       g.maxCallers = Math.max(g.maxCallers, mark.callers);
     }
-    for (const e of this.sitesByFile.get(path) ?? []) {
+    for (const e of this.sitesIn(path)) {
       let m = g.sites.get(e.line);
       if (!m) g.sites.set(e.line, (m = { edges: [], calls: 0, unconfirmedOnly: true }));
       m.edges.push(e);
@@ -127,6 +133,61 @@ export class CallIndex {
     }
     this.cache.set(path, g);
     return g;
+  }
+}
+
+/** The part of T5's DataIndex a DataCallIndex reads. */
+export interface CallSource {
+  symbol(id: SymbolId): KSymbol | undefined;
+  symbolsInFile(path: string): readonly KSymbol[];
+  callers(id: SymbolId): readonly CallEdge[];
+  callees(id: SymbolId): readonly CallEdge[];
+  allSymbols(): readonly KSymbol[];
+}
+
+/**
+ * A CallIndex that reads T5's DataIndex instead of whole documents (T18). With
+ * T17's sharded index, symbols and edges arrive per shard: call invalidate()
+ * when they do (ShardedDataIndex.onChange), and gutters are rebuilt from what is
+ * loaded. A file's gutter is complete once its shard is loaded (callers of its
+ * functions travel with the shard).
+ */
+export class DataCallIndex extends CallIndex {
+  private names: Map<string, KSymbol[]> | null = null;
+
+  constructor(private src: CallSource) {
+    super();
+  }
+
+  invalidate(): void {
+    this.cache.clear();
+    this.names = null;
+    this.gen++;
+  }
+
+  override symbol(id: SymbolId): KSymbol | undefined {
+    return this.src.symbol(id);
+  }
+  override callers(id: SymbolId): readonly CallEdge[] {
+    return this.src.callers(id);
+  }
+  override callees(id: SymbolId): readonly CallEdge[] {
+    return this.src.callees(id);
+  }
+  override functionsIn(path: string): readonly KSymbol[] {
+    return this.src.symbolsInFile(path);
+  }
+  override named(name: string): readonly KSymbol[] {
+    if (!this.names) {
+      this.names = new Map();
+      for (const s of this.src.allSymbols()) push(this.names, s.name, s);
+    }
+    return this.names.get(name) ?? [];
+  }
+  override sitesIn(path: string): readonly CallEdge[] {
+    const out: CallEdge[] = [];
+    for (const s of this.src.symbolsInFile(path)) for (const e of this.src.callees(s.id)) if (e.file === path) out.push(e);
+    return out;
   }
 }
 

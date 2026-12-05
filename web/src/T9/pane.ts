@@ -8,7 +8,7 @@
 
 import type { CallEdge, KSymbol } from "../shared/contracts";
 import type { PaneSlot, Selection, ShellContext } from "../T5/types";
-import { CallIndex, calleeSpans, defLabel, defTitle, siteTitle, type FileGutter } from "./gutter";
+import { CallIndex, DataCallIndex, calleeSpans, defLabel, defTitle, siteTitle, type FileGutter } from "./gutter";
 import { highlight, langFor, type Token } from "./highlight";
 import { docRuns, findKernelDoc, type KernelDoc } from "./kerneldoc";
 import { displayWidth, planShow, scrollTopFor, visibleRows, type ShowPlan } from "./plan";
@@ -28,6 +28,8 @@ interface Loaded {
   file: SourceFile;
   tokens: Token[][];
   gutter: FileGutter;
+  /** CallIndex.gen the gutter was built at. */
+  gen: number;
   maxCols: number;
 }
 
@@ -73,7 +75,14 @@ export class SourcePane implements PaneSlot {
 
   mount(el: HTMLElement, ctx: ShellContext): void {
     this.ctx = ctx;
-    this.index ??= new CallIndex(ctx.data.symbolsDoc, ctx.data.callsDoc);
+    // T18: with T17's sharded DataIndex the documents are empty and symbols and
+    // edges arrive per shard, so read through the DataIndex and rebuild on change.
+    const live = ctx.data as unknown as { onChange?: (cb: () => void) => () => void };
+    if (typeof live.onChange === "function") {
+      const idx = this.index instanceof DataCallIndex ? this.index : new DataCallIndex(ctx.data);
+      this.index = idx;
+      this.disposers.push(live.onChange(() => idx.invalidate()));
+    } else this.index ??= new CallIndex(ctx.data.symbolsDoc, ctx.data.callsDoc);
     const root = div("kc9");
     const head = div("kc9-head");
     const doc = div("kc9-doc");
@@ -139,6 +148,11 @@ export class SourcePane implements PaneSlot {
     const seq = ++this.seq;
     const cached = this.loadedCache.get(plan.path);
     if (cached) {
+      if (cached.gen !== this.index!.gen) {
+        cached.gutter = this.index!.gutter(cached.file.path);
+        cached.gen = this.index!.gen;
+        if (this.loaded === cached) this.rendered = [0, -1]; // same file, new gutter: redraw rows
+      }
       this.apply(plan, cached);
       return;
     }
@@ -176,7 +190,7 @@ export class SourcePane implements PaneSlot {
     const tokens = highlight(file.lines, langFor(file.path, tf?.language));
     let maxCols = 0;
     for (const l of file.lines) maxCols = Math.max(maxCols, displayWidth(l));
-    return { file, tokens, gutter: this.index!.gutter(file.path), maxCols };
+    return { file, tokens, gutter: this.index!.gutter(file.path), gen: this.index!.gen, maxCols };
   }
 
   private apply(plan: Extract<ShowPlan, { kind: "source" }>, l: Loaded): void {

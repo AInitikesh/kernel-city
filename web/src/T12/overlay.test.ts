@@ -5,7 +5,7 @@ import { join } from "node:path";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import type { ConfigOverlay, LayoutDoc, TreeDoc } from "../shared/contracts";
-import { CityModel } from "../T4/cityModel";
+import { CityModel, TINT_PRIORITY } from "../T4/cityModel";
 import type { CityView, CityViewOptions } from "../T4/cityView";
 import { CityScene } from "../T4/slot";
 import { DataIndex } from "../T5/data";
@@ -13,6 +13,7 @@ import { Store } from "../T5/store";
 import type { SceneSlot, ShellContext } from "../T5/types";
 import { ConfigIndex } from "./configIndex";
 import { ConfigOverlaySlot, describeFile, focusPath } from "./overlay";
+import { fogged } from "./paint";
 import { createOverlay } from "./slot";
 
 const root = join(__dirname, "../../..");
@@ -90,15 +91,21 @@ describe("T12 config overlay in the T4 city", () => {
     expect(hexes(model)).toEqual(before);
   });
 
-  it("composes with another overlay that tints later, and does not wipe it when turned off", async () => {
+  it("fogs over a lower tint layer (T18 priority) and uncovers it when turned off", async () => {
     const city = fakeCity();
     const { ctx } = fakeCtx(city);
     const model = city.view()!.model;
+    const k = model.indexOf("mm/nommu.c");
+    const green = new THREE.Color(0x00ff00);
+    model.setTint("context", TINT_PRIORITY.context, (i) => (i === k ? green : null)); // say T14
     const o = new ConfigOverlaySlot(async () => committed);
     o.setEnabled(true, ctx);
     await o.ready();
-    const k = model.indexOf("mm/nommu.c");
-    model.setColor(k, new THREE.Color(0x00ff00)); // say T14 tints one fogged building
+    expect(model.tintOrder()).toEqual(["context", "config"]);
+    expect(model.getColor(k).getHex()).toBe(fogged(green).getHex());
+    // T14 re-tinting later doesn't lift the fog: the stack order decides, not call order.
+    model.setTint("context", TINT_PRIORITY.context, (i) => (i === k ? green : null));
+    expect(model.getColor(k).getHex()).toBe(fogged(green).getHex());
     o.setEnabled(false, ctx);
     expect(model.getColor(k).getHex()).toBe(0x00ff00);
   });
@@ -111,13 +118,14 @@ describe("T12 config overlay in the T4 city", () => {
     await o.ready();
     city.setLayout(layout); // new CityModel with base colours
     const m2 = city.view()!.model;
-    expect(o.ledger!.model).toBe(m2);
-    expect(o.ledger!.has(m2.indexOf("mm/nommu.c"))).toBe(true);
+    expect(o.fogModel).toBe(m2);
+    expect(m2.hasTint("config")).toBe(true);
     city.unmount();
     city.mount({} as HTMLElement);
     const m3 = city.view()!.model;
-    expect(o.ledger!.model).toBe(m3);
-    expect(o.ledger!.size).toBe(o.summary!.fogged);
+    expect(o.fogModel).toBe(m3);
+    expect(m3.hasTint("config")).toBe(true);
+    expect(o.summary!.fogged).toBe(new ConfigIndex(committed).count(m3.index.paths).not_built);
   });
 
   it("waits for a city view (map/graph active) and attaches on the next setEnabled", async () => {

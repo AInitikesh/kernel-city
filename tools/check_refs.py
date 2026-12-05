@@ -40,6 +40,16 @@ def known_paths(source: str = "auto") -> frozenset[str]:
 
 
 @lru_cache(maxsize=None)
+def tag_paths(tag: str) -> frozenset[str] | None:
+    """Paths of the tag tree data/tree/<tag>.json (T6/T15 history layouts), or None."""
+    p = DATA / "tree" / f"{tag}.json"
+    if not p.exists():
+        return None
+    tree = json.loads(p.read_text())
+    return frozenset([f["path"] for f in tree["files"]] + [d["path"] for d in tree["dirs"]])
+
+
+@lru_cache(maxsize=None)
 def known_symbols(source: str = "auto") -> dict[str, dict]:
     syms = _load("symbols.json", "symbols.sample.json", source)
     return {s["id"]: s for s in syms["symbols"]}
@@ -91,6 +101,12 @@ def check_doc(doc: dict, source: str = "auto") -> list[str]:
             if e["callee"] and syms.get(e["callee"], {}).get("name", e["callee_name"]) != e["callee_name"]:
                 errs.append(f"edges/{i}: callee_name does not match callee")
     elif c == "layout":
+        if doc.get("tag") and source != "fixture":
+            # A tag layout names paths that exist at its tag, not at the pin.
+            tp = tag_paths(doc["tag"])
+            if tp is None:
+                return [f"layout for tag {doc['tag']!r}: no tag tree data/tree/{doc['tag']}.json to check against"]
+            paths = tp
         for i, b in enumerate(doc["buildings"]):
             path(b["path"], f"buildings/{i}")
         for i, d in enumerate(doc["districts"]):

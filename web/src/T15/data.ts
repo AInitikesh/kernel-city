@@ -1,35 +1,28 @@
-// T15 data loading. data/ is gitignored, so files there are found with
-// import.meta.glob (an empty result when a file is missing, so the build works
-// either way) and fall back to the fixtures.
-import fixtureChurnUrl from "../../../fixtures/samples/overlay.churn.sample.json?url";
+// T15 data loading for the app. Churn comes from T17's pack (data/pkg if built,
+// else the committed fixture pack), so no raw data/*.json is copied into a
+// production build (T18; it used to glob data/churn.json and data/layout.json,
+// 21 MB). Tag layouts (data/layout/<tag>.json, none yet) are still globbed.
+// The demo-only loaders (data/layout.json, SYNTHETIC layouts) are in demoData.ts.
 import type { ChurnOverlay, LayoutDoc } from "../shared/contracts";
+import { defaultPack, type Pack } from "../T17/loader";
 import {
   checkUnion, historyFromChurn, historyFromLayouts, indexChurn, type ChurnIndex, type History,
 } from "./history";
 
-const dataChurn = import.meta.glob<string>("../../../data/churn.json", { query: "?url", import: "default" });
-const dataPin = import.meta.glob<string>("../../../data/layout.json", { query: "?url", import: "default" });
 const dataTags = import.meta.glob<string>("../../../data/layout/*.json", { query: "?url", import: "default" });
-const synthetic = import.meta.glob<string>("./generated/*.json", { query: "?url", import: "default" });
 
-async function getJson<T>(url: string): Promise<T> {
+export async function getJson<T>(url: string): Promise<T> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return (await r.json()) as T;
 }
 
-async function first(glob: Record<string, () => Promise<string>>): Promise<string | null> {
-  const k = Object.keys(glob)[0];
-  return k ? glob[k]!() : null;
-}
-
 export interface LoadedChurn { churn: ChurnIndex; source: string }
 
-/** data/churn.json (T3, real) if present, else the fixture sample. */
-export async function loadChurn(): Promise<LoadedChurn> {
-  const url = await first(dataChurn);
-  if (url) return { churn: indexChurn(await getJson<ChurnOverlay>(url)), source: "data/churn.json" };
-  return { churn: indexChurn(await getJson<ChurnOverlay>(fixtureChurnUrl)), source: "fixtures/samples/overlay.churn.sample.json" };
+/** The churn overlay from a T17 pack: data/pkg (T3's real churn) if built, else the fixture pack. */
+export async function loadChurn(pack: Pack = defaultPack()): Promise<LoadedChurn> {
+  const doc: ChurnOverlay = await pack.churnOverlay();
+  return { churn: indexChurn(doc), source: `${pack.source} churn (${doc.files.length} files)` };
 }
 
 /** Real tag layouts in data/layout/*.json (T6 --tag). Empty until tag trees can be built. */
@@ -37,26 +30,6 @@ export async function loadTagLayouts(): Promise<LayoutDoc[]> {
   const out: LayoutDoc[] = [];
   for (const k of Object.keys(dataTags).sort()) out.push(await getJson<LayoutDoc>(await dataTags[k]!()));
   return out;
-}
-
-export async function loadDataPin(): Promise<LayoutDoc | null> {
-  const url = await first(dataPin);
-  return url ? getJson<LayoutDoc>(url) : null;
-}
-
-export function hasSynthetic(): boolean {
-  return Object.keys(synthetic).some((k) => k.endsWith("/pin.json"));
-}
-
-/** SYNTHETIC history from pipeline/T15/synth_tags.py (make synth-T15). */
-export async function loadSynthetic(): Promise<{ pin: LayoutDoc; tags: LayoutDoc[] } | null> {
-  const keys = Object.keys(synthetic).sort();
-  const pinKey = keys.find((k) => k.endsWith("/pin.json"));
-  if (!pinKey) return null;
-  const pin = await getJson<LayoutDoc>(await synthetic[pinKey]!());
-  const tags: LayoutDoc[] = [];
-  for (const k of keys) if (/\/SYNTHETIC-\d+\.json$/.test(k)) tags.push(await getJson<LayoutDoc>(await synthetic[k]!()));
-  return { pin, tags };
 }
 
 export interface ResolvedHistory { history: History | null; note: string }

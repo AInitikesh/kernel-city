@@ -14,11 +14,12 @@ function shell(scene: unknown, roadsOn: boolean) {
   store.set({ overlays: { roads: roadsOn, history: true } });
   const roads = { id: "roads", rebuild: vi.fn() };
   const commands: Command[] = [];
-  // Same shape as T5's Shell: overlays live in a (private) Map on the context object.
+  // Same shape as T5's Shell: overlays are found with the public ctx.overlay(id) (T18).
+  const overlays = new Map<string, unknown>([["roads", roads]]);
   const ctx = {
     data: null, store, select: () => {}, scene: () => scene,
     registerCommand: (c: Command) => { commands.push(c); return () => commands.splice(commands.indexOf(c), 1); },
-    overlays: new Map<string, unknown>([["roads", roads]]),
+    overlay: (id: string) => overlays.get(id),
   } as unknown as ShellContext;
   return { ctx, roads, commands, store };
 }
@@ -45,9 +46,9 @@ describe("T15 overlay in the T5 shell", () => {
     const off = shell(null, false);
     expect(rebuildRoads(off.ctx)).toBe(false);
     expect(off.roads.rebuild).not.toHaveBeenCalled();
-    // a public accessor, if T5 adds one, wins
-    const pub = { ...on.ctx, overlay: (id: string) => (id === "roads" ? on.roads : null) } as unknown as ShellContext;
-    expect(findOverlay(pub, "roads")).toBe(on.roads);
+    // without the accessor (a bare context), nothing is found
+    const bare = { ...on.ctx, overlay: undefined } as unknown as ShellContext;
+    expect(findOverlay(bare, "roads")).toBe(null);
   });
 
   it("churn-only on the fixture layout: attaches, steps, rebuilds roads after each settle, restores on disable", async () => {
@@ -60,7 +61,7 @@ describe("T15 overlay in the T5 shell", () => {
     const v = views[0]!;
     expect(o.ctl?.history?.source).toBe("churn");
     expect(o.ctl?.history?.steps.map((s) => s.id)).toEqual(["v7.4-rc5", "pin"]);
-    expect(commands.map((c) => c.key)).toEqual([",", ".", "Shift+Y", undefined]);
+    expect(commands.map((c) => c.key)).toEqual(["Shift+ArrowLeft", "Shift+ArrowRight", "Shift+Y", undefined]);
     const calls0 = roads.rebuild.mock.calls.length;
     expect(calls0).toBeGreaterThan(0); // re-anchored after attach
 

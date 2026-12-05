@@ -61,6 +61,13 @@ kbd {
 .kc-main { display: flex; min-height: 0; }
 .kc-scene { flex: 1; position: relative; min-width: 0; overflow: hidden; }
 .kc-scene > canvas { position: absolute; inset: 0; display: block; touch-action: none; }
+/* Overlay legends and panels (T18): stacked from the bottom, wide panels take a row. */
+.kc-overlay-host {
+  position: absolute; inset: 8px; z-index: 3; pointer-events: none;
+  display: flex; flex-wrap: wrap; align-content: flex-end; align-items: flex-end; gap: 6px;
+}
+.kc-overlay-host > .kc-ovh-item { max-width: min(100%, 560px); }
+.kc-overlay-host > .kc-ovh-wide { flex: 1 1 100%; max-width: 100%; pointer-events: auto; order: 1; }
 .kc-pane, .kc-inspector {
   background: var(--kc-panel); border-left: 1px solid var(--kc-line); overflow: auto;
 }
