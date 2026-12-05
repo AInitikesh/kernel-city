@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kernel City T12 build-config overlay demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #11151c; color: #d8dee9; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      #city { position: fixed; inset: 0; }
+      #hud { position: fixed; left: 10px; top: 10px; background: rgba(10, 13, 18, 0.82); padding: 8px 10px; border-radius: 6px; max-width: 60em; pointer-events: none; white-space: pre-wrap; }
+      #hud b { color: #ffe08a; }
+      #links { position: fixed; left: 10px; bottom: 10px; background: rgba(10, 13, 18, 0.82); padding: 6px 10px; border-radius: 6px; }
+      #links a { color: #8fbcff; margin-right: 1em; }
+    </style>
+  </head>
+  <body>
+    <div id="city"></div>
+    <div id="hud">loading...</div>
+    <div id="links">
+      <a href="?">fixture layout + committed overlay</a>
+      <a href="?focus=mm/nommu.c">fixture: mm/nommu.c (not built)</a>
+      <a href="?data=1">full kernel (local data/ only)</a>
+      <a href="?data=1&focus=fs/btrfs/inode.c">full: fs/btrfs/inode.c (module btrfs)</a>
+      <a href="?data=1&fog=0">full, fog off (annexes only)</a>
+      <a href="/#view=city&file=mm/nommu.c&overlays=config">app with the overlay on</a>
+    </div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
