@@ -56,4 +56,4 @@ def test_maintainers_excerpt_matches_tree_sample():
 
 @pytest.mark.parametrize("path", sorted((FIX / "samples").glob("*.json")), ids=lambda p: p.name)
 def test_sample_references_exist(path):
-    assert check_refs.check_doc(json.loads(path.read_text())) == []
+    assert check_refs.check_doc(json.loads(path.read_text()), "fixture") == []

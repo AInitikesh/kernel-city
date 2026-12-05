@@ -4,8 +4,9 @@
     python3 tools/check_refs.py                # all fixtures/samples and data/ documents
     python3 tools/check_refs.py doc.json ...   # specific documents
 
-Known paths come from data/tree.json if present, else fixtures/samples/tree.sample.json.
-Known symbols come from data/symbols.json if present, else fixtures/samples/symbols.sample.json.
+Documents under fixtures/samples/ are always checked against the sample tree and
+symbols. Other documents use data/tree.json and data/symbols.json if present, else
+the samples (source="auto").
 For symbols defined in a vendored file (fixtures/src/<path>), the name must also
 appear on the symbol's start..end lines of that file.
 
@@ -23,20 +24,24 @@ FIXTURES = ROOT / "fixtures"
 DATA = ROOT / "data"
 
 
-def _load(real: str, fixture: str) -> dict:
+SAMPLES = FIXTURES / "samples"
+
+
+def _load(real: str, fixture: str, source: str) -> dict:
     p = DATA / real
-    return json.loads((p if p.exists() else FIXTURES / "samples" / fixture).read_text())
+    use_real = source == "auto" and p.exists()
+    return json.loads((p if use_real else SAMPLES / fixture).read_text())
 
 
 @lru_cache(maxsize=None)
-def known_paths() -> frozenset[str]:
-    tree = _load("tree.json", "tree.sample.json")
+def known_paths(source: str = "auto") -> frozenset[str]:
+    tree = _load("tree.json", "tree.sample.json", source)
     return frozenset([f["path"] for f in tree["files"]] + [d["path"] for d in tree["dirs"]])
 
 
 @lru_cache(maxsize=None)
-def known_symbols() -> dict[str, dict]:
-    syms = _load("symbols.json", "symbols.sample.json")
+def known_symbols(source: str = "auto") -> dict[str, dict]:
+    syms = _load("symbols.json", "symbols.sample.json", source)
     return {s["id"]: s for s in syms["symbols"]}
 
 
@@ -51,8 +56,9 @@ def check_symbol_in_source(sym: dict) -> str | None:
     return None
 
 
-def check_doc(doc: dict) -> list[str]:
-    paths, syms = known_paths(), known_symbols()
+def check_doc(doc: dict, source: str = "auto") -> list[str]:
+    """source: "auto" (data/ if present, else samples) or "fixture" (samples only)."""
+    paths, syms = known_paths(source), known_symbols(source)
     errs: list[str] = []
 
     def path(p: str, where: str):
@@ -96,7 +102,7 @@ def check_doc(doc: dict) -> list[str]:
             sym(s["id"], f"symbols/{i}")
         for i, ev in enumerate(doc.get("events", [])):
             sym(ev.get("symbol"), f"events/{i}")
-            if ev.get("symbol") and syms[ev["symbol"]]["name"] != ev["name"]:
+            if ev.get("symbol") in syms and syms[ev["symbol"]]["name"] != ev["name"]:
                 errs.append(f"events/{i}: name does not match symbol")
     return errs
 
@@ -106,7 +112,8 @@ def main(argv: list[str]) -> int:
         sorted(DATA.rglob("*.json")) if DATA.is_dir() else [])
     bad = 0
     for t in targets:
-        errs = check_doc(json.loads(t.read_text()))
+        source = "fixture" if t.resolve().is_relative_to(SAMPLES) else "auto"
+        errs = check_doc(json.loads(t.read_text()), source)
         print(("FAIL " if errs else "ok   ") + str(t.relative_to(ROOT) if t.is_relative_to(ROOT) else t))
         for e in errs[:20]:
             print("     " + e)
