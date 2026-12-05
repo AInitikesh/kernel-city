@@ -44,6 +44,7 @@ export class MapScene implements SceneSlot {
   private frameTimes: number[] = [];
   private lastFrame: FrameInfo | null = null;
   private lastMs = 0;
+  private overviewMs = 0;
 
   constructor(private opts: MapSceneOptions = {}) {}
 
@@ -113,7 +114,7 @@ export class MapScene implements SceneSlot {
     if (!r) return;
     // Show a file with some of its neighbourhood; a district fills the view.
     const pad = pick.kind === "file" ? 12 : 0;
-    const to = fitRect({ minX: r.minX - pad, minZ: r.minZ - pad, maxX: r.maxX + pad, maxZ: r.maxZ + pad }, this.view.w, this.view.h, 0.08, 80 * this.dpr);
+    const to = fitRect({ minX: r.minX - pad, minZ: r.minZ - pad, maxX: r.maxX + pad, maxZ: r.maxZ + pad }, this.view.w, this.view.h, 0.08, (pick.kind === "file" ? 16 : 80) * this.dpr);
     this.animateTo(to);
   }
 
@@ -140,7 +141,7 @@ export class MapScene implements SceneSlot {
     this.frameTimes = this.frameTimes.filter((t) => now - t < 1000);
     const f = this.lastFrame;
     const note = f
-      ? `2D ${f.mode}: ${f.buildings.toLocaleString()} buildings drawn, ${f.plots} plots, ${this.lastMs.toFixed(1)} ms/frame`
+      ? `2D ${f.mode}: ${f.buildings.toLocaleString()} buildings drawn, ${f.plots} plots, ${this.lastMs.toFixed(1)} ms/frame${this.overviewMs ? `; overview bitmap built in ${this.overviewMs.toFixed(0)} ms` : ""}`
       : "2D map";
     return {
       fps: this.frameTimes.length ? this.frameTimes.length : undefined,
@@ -162,7 +163,7 @@ export class MapScene implements SceneSlot {
   getView(): View { return { ...this.view }; }
   setView(v: Partial<View>): void { this.view = { ...this.view, ...v }; this.hasView = true; this.invalidate(); }
   index(): MapIndex | null { return this.ix; }
-  lastFrameInfo(): { info: FrameInfo | null; ms: number } { return { info: this.lastFrame, ms: this.lastMs }; }
+  lastFrameInfo(): { info: FrameInfo | null; ms: number; overviewMs: number } { return { info: this.lastFrame, ms: this.lastMs, overviewMs: this.overviewMs }; }
 
   /** Draw now (synchronously) and return the time it took. For benchmarks. */
   drawNow(): number {
@@ -214,7 +215,10 @@ export class MapScene implements SceneSlot {
     c.height = height;
     const ctx = c.getContext("2d", { alpha: false });
     if (!ctx) return;
+    const t0 = performance.now();
     drawOverview(ctx as unknown as Ctx2D, this.ix, scale, width, height, this.colorOf);
+    ctx.getImageData(0, 0, 1, 1); // flush, so the time below includes rasterising
+    this.overviewMs = performance.now() - t0;
     this.overview = { image: c, scale, width, height, rect: this.ix.bounds };
   }
 

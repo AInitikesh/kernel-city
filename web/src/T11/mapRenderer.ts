@@ -141,7 +141,7 @@ export function drawBuildings(
   const extra = new Map<string, number>();
   const styles = ix.palette.slice();
   const buckets = s.buckets;
-  for (const b of buckets) b.length = 0;
+  for (const b of buckets) if (b) b.length = 0;
   for (let p = 0; p < m; p++) {
     const i = s.out[p]!;
     let c = ix.color[i]!;
@@ -181,6 +181,9 @@ export function drawLabels(ctx: Ctx2D, ix: MapIndex, v: View, r: Rect, dpr: numb
   ctx.font = `${px}px ui-monospace, Menlo, Consolas, monospace`;
   ctx.textBaseline = "top";
   let n = 0;
+  // Placed label boxes: a label that would overlap one already drawn (a parent's,
+  // since districts are sorted by depth) is skipped.
+  const placed: number[] = [];
   for (const d of ix.districts) {
     if (n >= MAX_LABELS) break;
     const w = d.w * v.scale, h = d.d * v.scale;
@@ -192,6 +195,13 @@ export function drawLabels(ctx: Ctx2D, ix: MapIndex, v: View, r: Rect, dpr: numb
     const [sx, sy] = toScreen(v, d.x, d.z);
     const x = Math.max(sx, 0) + 3 * dpr, y = Math.max(sy, 0) + 2 * dpr;
     if (x + need > sx + w || y + px > sy + h) continue;
+    const bx0 = x - 2 * dpr, by0 = y - 1 * dpr, bx1 = x + need, by1 = y + px + 2 * dpr;
+    let clash = false;
+    for (let k = 0; k < placed.length && !clash; k += 4) {
+      clash = bx0 < placed[k + 2]! && bx1 > placed[k]! && by0 < placed[k + 3]! && by1 > placed[k + 1]!;
+    }
+    if (clash) continue;
+    placed.push(bx0, by0, bx1, by1);
     ctx.fillStyle = "rgba(10,13,18,0.7)";
     ctx.fillRect(x - 2 * dpr, y - 1 * dpr, need - 2 * dpr, px + 3 * dpr);
     ctx.fillStyle = d.depth <= 1 ? "#ffe08a" : "#d8dee9";

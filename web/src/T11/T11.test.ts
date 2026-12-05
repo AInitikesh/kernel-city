@@ -352,3 +352,31 @@ describe("slot", () => {
     expect(s.map!.id).not.toBe(s.graph!.id);
   });
 });
+
+// Real data from T6 (gitignored): runs only when data/layout.json is present.
+const realLayoutPath = join(__dirname, "../../../data/layout.json");
+const hasReal = (() => { try { readFileSync(realLayoutPath, { flag: "r" }).subarray(0, 1); return true; } catch { return false; } })();
+
+describe.skipIf(!hasReal)("real layout (data/layout.json)", () => {
+  it("indexes all buildings, picks them back, and bounds a home frame's work", () => {
+    const real = JSON.parse(readFileSync(realLayoutPath, "utf8")) as LayoutDoc;
+    const ix = buildMapIndex(real);
+    expect(ix.count).toBe(real.buildings.length);
+    for (let i = 0; i < real.buildings.length; i += 97) {
+      const b = real.buildings[i]!;
+      expect(buildingAt(ix, b.x, b.z)).toBe(i);
+    }
+    const s = new Scratch(ix.count);
+    const home = fitRect(ix.bounds, 1920, 1080);
+    const os = overviewSize(ix);
+    const ctx = new MockCtx();
+    const info = drawMap(ctx, ix, home, s, { overview: { image: {} as CanvasImageSource, ...os, rect: ix.bounds } });
+    expect(info.mode).toBe("overview");
+    const dirs = new Set(real.districts.map((d) => d.path));
+    const names = new Set(real.districts.map((d) => d.path.slice(d.path.lastIndexOf("/") + 1)));
+    for (const t of ctx.texts) expect(dirs.has(t) || names.has(t)).toBe(true);
+    const zoomed = drawMap(new MockCtx(), ix, { ...home, scale: os.scale * 2 }, s, {});
+    expect(zoomed.mode).toBe("vector");
+    expect(zoomed.buildings).toBeLessThan(ix.count / 2);
+  });
+});
