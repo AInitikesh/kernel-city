@@ -198,3 +198,31 @@ def test_count_lines_and_language():
 def test_kernel_version():
     mk = "VERSION = 7\nPATCHLEVEL = 4\nSUBLEVEL = 0\nEXTRAVERSION = -rc5\nNAME = Baby Opossum\n"
     assert kernel_version(mk) == "7.4-rc5"
+
+
+def test_pattern_char_class_and_double_star():
+    assert Pattern("lib/locking*.[ch]").match("lib/locking-selftest-rlock.h")
+    assert not Pattern("lib/locking*.[ch]").match("lib/locking-selftest.rs")
+    assert Pattern("drivers/**/foo*.c").match("drivers/a/b/c/foo1.c")
+    assert not Pattern("drivers/*/foo*.c").match("drivers/a/b/foo1.c")
+    # names with '.' never get the directory slash (get_maintainer's -d sees '\.')
+    assert not Pattern("drivers/x.y", {"drivers/x.y"}).match("drivers/x.y/z.c")
+
+
+def test_last_matching_line_of_a_section_decides_specificity():
+    # get_maintainer overwrites a section's value with each matching line, so a
+    # trailing N: line (0) outranks nothing even after a deep F: match.
+    secs = parse_maintainers("SOC\nF:\tarch/arm/boot/dts/imx/\nN:\timx\n\nOF\nF:\tarch/*/boot/dts/\n")
+    m = Matcher(secs, {"arch", "arch/arm", "arch/arm/boot", "arch/arm/boot/dts", "arch/arm/boot/dts/imx"})
+    assert m.match_scored("arch/arm/boot/dts/imx/a.dts") == [(1, 4), (0, 0)]
+
+
+def test_the_rest_dropped_when_another_section_has_a_list():
+    secs = parse_maintainers("A\nL:\tlist@x.org\nF:\ta/\n\nB\nF:\tb/\n\n"
+                             "C\nL:\tsubs@x.org (subscribers-only)\nF:\tc/\n\n"
+                             "THE REST\nL:\tlkml@x.org\nF:\t*\nF:\t*/\n")
+    m = Matcher(secs, {"a", "b", "c"})
+    assert titles(secs, m.match("a/x.c")) == ["A"]
+    assert titles(secs, m.match("b/x.c")) == ["B", "THE REST"]
+    assert titles(secs, m.match("c/x.c")) == ["C", "THE REST"]
+    assert titles(secs, m.match("Makefile")) == ["THE REST"]
