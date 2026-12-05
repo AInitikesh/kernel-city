@@ -2,15 +2,15 @@
 // (may sleep / atomic / mixed / locks only) from the T14 context overlay document,
 // and shows a legend with the selected file's or function's evidence.
 //
-// Colours: set and restored with TintSession (see tint.ts), so it doesn't wipe a
-// tint another overlay applied before or after it. The order between tinting
-// overlays (T12, T14, T15) is still the shell's call: see docs/handoff/T14.md.
+// Colours: one tint layer ("context") in T4's tint stack (T18). The stack fixes
+// the order between tinting overlays: base, History (T15), Context, Config fog.
+import { mountOverlayEl } from "../shared/overlayHost";
 import type { ContextOverlay } from "../shared/contracts";
+import { TINT_PRIORITY } from "../T4/cityModel";
 import type { CityView } from "../T4/cityView";
 import { asCityScene } from "../T4/slot";
 import type { OverlaySlot, Selection, ShellContext } from "../T5/types";
 import { COLORS, ContextIndex, fileClass, fileColor, LABELS } from "./contextModel";
-import { TintSession } from "./tint";
 
 /** Default loader: the committed overlay (fixture slice). T17 swaps in data/ loading. */
 export async function loadContextDoc(): Promise<ContextOverlay> {
@@ -32,7 +32,8 @@ export class ContextOverlaySlot implements OverlaySlot {
   readonly id = "context";
   readonly label = "Context";
   readonly key = "X";
-  readonly tint = new TintSession();
+  /** True while the context tint layer is on a city model. */
+  tinted = false;
   index: ContextIndex | null = null;
   private ctx: ShellContext | null = null;
   private view: CityView | null = null;
@@ -42,7 +43,14 @@ export class ContextOverlaySlot implements OverlaySlot {
   private loading: Promise<void> | null = null;
   private gen = 0;
 
-  constructor(private load: () => Promise<ContextOverlay> = loadContextDoc) {}
+  /**
+   * complete: the shell's DataIndex holds every symbol (fixtures). With T17's
+   * sharded index, symbols load per selection, so entries are not filtered by
+   * data.symbol() and colours don't use per-file function counts (they would
+   * change as shards arrive). tools/check_refs.py checks data/context.json
+   * against data/symbols.json instead (T18).
+   */
+  constructor(private load: () => Promise<ContextOverlay> = loadContextDoc, private complete = true) {}
 
   /** Resolves once the document is loaded and the current view tinted (for tests). */
   ready(): Promise<void> {
@@ -72,7 +80,7 @@ export class ContextOverlaySlot implements OverlaySlot {
     if (this.index) { attach(); return; }
     this.loading = this.load()
       .then((doc) => {
-        this.index = new ContextIndex(assertContextDoc(doc), (id) => ctx.data.symbol(id) !== undefined);
+        this.index = new ContextIndex(assertContextDoc(doc), this.complete ? (id) => ctx.data.symbol(id) !== undefined : undefined);
         attach();
       })
       .catch((err) => { console.error("T14 context overlay failed to load", err); });
@@ -84,14 +92,18 @@ export class ContextOverlaySlot implements OverlaySlot {
     const ix = this.index;
     const ctx = this.ctx;
     if (!v || !ix || !ctx) return;
-    this.tint.apply(v.model, (_i, path) => fileColor(ix.file(path), ctx.data.symbolsInFile(path).length || undefined));
+    const complete = this.complete;
+    v.model.setTint("context", TINT_PRIORITY.context, (_i, path) =>
+      fileColor(ix.file(path), complete ? ctx.data.symbolsInFile(path).length || undefined : undefined));
+    this.tinted = true;
     this.renderLegend();
     v.invalidate();
   }
 
   private detach(): void {
     this.offView?.(); this.offView = null;
-    if (this.view && this.tint.active) this.tint.restore();
+    if (this.view && this.tinted) this.view.model.setTint("context", TINT_PRIORITY.context, null);
+    this.tinted = false;
     this.view?.invalidate();
     this.view = null;
     this.legend?.remove(); this.legend = null;
@@ -106,8 +118,7 @@ export class ContextOverlaySlot implements OverlaySlot {
     el.style.cssText =
       "position:absolute;right:8px;bottom:8px;max-width:45%;padding:4px 8px;font:12px/1.4 ui-monospace,monospace;" +
       "color:#ddd;background:rgba(10,12,16,.78);border-radius:4px;pointer-events:none;white-space:pre-wrap;z-index:2";
-    if (getComputedStyle(host).position === "static") host.style.position = "relative";
-    host.append(el);
+    mountOverlayEl(el, this.ctx, host); // T18: the shell's overlay host when there is one
     this.legend = el;
   }
 

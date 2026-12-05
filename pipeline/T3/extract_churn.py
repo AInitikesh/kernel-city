@@ -169,12 +169,22 @@ def commit_tag_map(repo: Repo, frm: str, tags: list[str]) -> dict[str, str]:
     return out
 
 
-def tree_paths(repo: Repo, rev: str, specs: list[str]) -> set[str]:
+def tree_paths(repo: Repo, rev: str, specs: list[str], regular_only: bool = False) -> set[str]:
+    """Paths of blobs at `rev`. With regular_only, only modes 100644/100755: symlinks
+    (120000) and submodules are left out, as T1's tree.json leaves them out (T18)."""
     # ls-tree takes no :(glob) magic: list each glob's literal directory, filter below.
     prefixes = sorted({s.split("*")[0].split("?")[0].split("[")[0].rpartition("/")[0] or "."
                        if any(c in s for c in "*?[") else s for s in specs})
-    out = repo.git("ls-tree", "-r", "--name-only", rev, "--", *prefixes, offline=True)
-    return {unquote(p) for p in out.splitlines() if in_paths(unquote(p), specs)}
+    out = repo.git("ls-tree", "-r", rev, "--", *prefixes, offline=True)
+    paths = set()
+    for line in out.splitlines():
+        meta, _, p = line.partition("\t")
+        if regular_only and meta.split(" ", 1)[0] not in ("100644", "100755"):
+            continue
+        p = unquote(p)
+        if in_paths(p, specs):
+            paths.add(p)
+    return paths
 
 
 # ---------------------------------------------------------------- log
@@ -211,7 +221,7 @@ def extract(repo: Repo, frm: str, to: str, specs: list[str], lines: bool, tag_gl
     facts = verify_history(repo, frm, to_full, expect)
     tags = window_tags(repo, frm, to_full, tag_glob)
     tag_of = commit_tag_map(repo, frm, tags)
-    existing = tree_paths(repo, to_full, specs)
+    existing = tree_paths(repo, to_full, specs, regular_only=True)
     at_from = tree_paths(repo, frm, specs)
 
     churn: dict[str, dict] = {}

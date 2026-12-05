@@ -155,6 +155,6 @@ describe("T14 overlay in the T4 city", () => {
     const o = new ContextOverlaySlot(async () => committed);
     o.setEnabled(true, ctx);
     await o.ready();
-    expect(o.tint.active).toBe(false);
+    expect(o.tinted).toBe(false);
   });
 });

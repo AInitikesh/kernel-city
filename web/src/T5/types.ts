@@ -5,7 +5,8 @@
 //   T10, T12-T16 -> OverlaySlot (roads, config fog, history, context, owners...)
 // See docs/handoff/T5.md for the contract in prose.
 
-import type { LayoutDoc, SymbolId } from "../shared/contracts";
+import type { SymbolId } from "../shared/contracts";
+import type { SceneSlot } from "../shared/scene";
 import type { DataIndex } from "./data";
 import type { Store } from "./store";
 
@@ -25,46 +26,8 @@ export const VIEW_LABELS: Record<ViewId, string> = {
   graph: "Call graph",
 };
 
-/** Something a scene can report under the pointer or on click. */
-export interface ScenePick {
-  /** File path (building) or directory path (district). */
-  path: string;
-  kind: "file" | "dir";
-}
-
-/**
- * A scene fills the central slot. The shell owns the DOM element; the scene owns
- * everything inside it (canvas, render loop, input on the canvas).
- *
- * Lifecycle: mount -> setLayout -> (select/focus/resize)* -> unmount.
- * The shell calls resize() after mount and whenever the slot changes size.
- */
-export interface SceneSlot {
-  readonly id: string;
-  mount(el: HTMLElement): void;
-  unmount(): void;
-  resize(width: number, height: number): void;
-  setLayout(layout: LayoutDoc): void;
-  /** Highlight a building or district, or clear with null. Must not move the camera. */
-  highlight(pick: ScenePick | null): void;
-  /** Move the camera to show a building or district. */
-  focus(pick: ScenePick): void;
-  /** Reset the camera to show the whole city. */
-  home(): void;
-  /** Click on a building/district (or empty ground -> null). Returns an unsubscribe fn. */
-  onPick(cb: (pick: ScenePick | null) => void): () => void;
-  /** Pointer hover. Optional. */
-  onHover?(cb: (pick: ScenePick | null) => void): () => void;
-  /** Shown in the status bar, polled about once a second. Optional. */
-  stats?(): SceneStats;
-}
-
-export interface SceneStats {
-  fps?: number;
-  drawCalls?: number;
-  objects?: number;
-  note?: string;
-}
+// SceneSlot, ScenePick and SceneStats live in web/src/shared/scene.ts (T18).
+export type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
 
 /** Handed to panes and overlays so they can read data and drive the shell. */
 export interface ShellContext {
@@ -74,6 +37,14 @@ export interface ShellContext {
   /** The currently active scene (for overlays that draw into it). */
   scene(): SceneSlot | null;
   registerCommand(cmd: Command): () => void;
+  /** A registered overlay by id (T18), e.g. History asking Roads to re-anchor. */
+  overlay?(id: string): OverlaySlot | undefined;
+  /**
+   * Element over the scene for overlay legends and panels (T18). Children stack
+   * from the bottom; it survives view switches. Give each child a class and
+   * remove it when the overlay turns off.
+   */
+  overlayHost?(): HTMLElement;
 }
 
 /**

@@ -15,9 +15,9 @@
 import * as THREE from "three";
 import type { LayoutDoc } from "../shared/contracts";
 import { CityView, type CityViewOptions, type PointerPick } from "./cityView";
-import type { SceneSlot, ScenePick, SceneStats } from "./sceneSlot";
+import type { SceneSlot, ScenePick, SceneStats } from "../shared/scene";
 
-export type { SceneSlot, ScenePick, SceneStats } from "./sceneSlot";
+export type { SceneSlot, ScenePick, SceneStats } from "../shared/scene";
 
 /** Convert the renderer's pointer result to the shell's pick. */
 export function toScenePick(p: PointerPick): ScenePick | null {

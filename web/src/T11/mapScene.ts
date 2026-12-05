@@ -6,7 +6,7 @@
 import type { LayoutDoc } from "../shared/contracts";
 import { buildingAt, buildMapIndex, districtAt, rectOfPath, type MapIndex } from "./mapIndex";
 import { drawMap, drawOverview, overviewSize, Scratch, type Ctx2D, type FrameInfo, type Overview } from "./mapRenderer";
-import type { ScenePick, SceneSlot, SceneStats } from "./sceneSlot";
+import type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
 import { fitRect, lerpView, panBy, toWorld, zoomAt, type View } from "./viewport";
 
 export interface MapSceneOptions {

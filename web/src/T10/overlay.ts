@@ -3,9 +3,10 @@
 // It never recolours buildings, so it composes with T12/T14/T15 tints.
 //
 // Focus: the selection (function, file or directory). With nothing selected,
-// the hovered building is previewed. "]" adds one hop, "[" goes back to one hop;
+// the hovered building is previewed. "}" adds one hop, "{" goes back to one hop (T18 key map);
 // a new selection resets to one hop.
 
+import { mountOverlayEl } from "../shared/overlayHost";
 import * as THREE from "three";
 import type { LayoutDoc } from "../shared/contracts";
 import type { CityView } from "../T4/cityView";
@@ -152,8 +153,8 @@ export class RoadsOverlay implements OverlaySlot {
   private commands(): Command[] {
     const on = () => !!this.ctx;
     return [
-      { id: "roads-expand", title: "Roads: expand one hop", key: "]", group: "Overlays", enabled: on, run: () => this.setHops(this.hops + 1) },
-      { id: "roads-collapse", title: "Roads: back to one hop", key: "[", group: "Overlays", enabled: on, run: () => this.setHops(1) },
+      { id: "roads-expand", title: "Roads: expand one hop", key: "}", group: "Overlays", enabled: on, run: () => this.setHops(this.hops + 1) },
+      { id: "roads-collapse", title: "Roads: back to one hop", key: "{", group: "Overlays", enabled: on, run: () => this.setHops(1) },
     ];
   }
 
@@ -175,8 +176,7 @@ export class RoadsOverlay implements OverlaySlot {
     el.style.cssText =
       "position:absolute;left:8px;bottom:8px;max-width:60%;padding:4px 8px;font:12px/1.4 ui-monospace,monospace;" +
       "color:#ddd;background:rgba(10,12,16,.78);border-radius:4px;pointer-events:none;white-space:pre-wrap;z-index:2";
-    if (getComputedStyle(host).position === "static") host.style.position = "relative";
-    host.append(el);
+    mountOverlayEl(el, this.ctx, host); // T18: the shell's overlay host when there is one
     this.legend = el;
   }
 

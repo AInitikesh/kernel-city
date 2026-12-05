@@ -1,8 +1,7 @@
-// LOCAL MIRROR of the T5 shell's scene interface (web/src/T5/types.ts on
-// task/T5, commit 1c8c041). T4 must not import from web/src/T5, so the shape is
-// copied here. It should move to web/src/shared/ (see docs/handoff/T4.md); then
-// delete this file and import from there. Keep it structurally identical.
-import type { LayoutDoc } from "../shared/contracts";
+// The scene interface between the T5 shell and the scenes that fill its central
+// slot (T4 city, T11 map and graph). Moved here from web/src/T5/types.ts by T18,
+// replacing the local copies T4 and T11 kept.
+import type { LayoutDoc } from "./contracts";
 
 /** Something a scene can report under the pointer or on click. */
 export interface ScenePick {
@@ -15,13 +14,28 @@ export interface SceneStats {
   fps?: number;
   drawCalls?: number;
   objects?: number;
+  /** What `objects` counts, e.g. "buildings" (default) or "nodes". */
+  objectsLabel?: string;
   note?: string;
 }
 
+/**
+ * A scene fills the central slot. The shell owns the DOM element; the scene owns
+ * everything inside it (canvas, render loop, input on the canvas).
+ *
+ * Lifecycle: mount -> attach? -> setLayout -> (highlight/focus/resize)* -> unmount.
+ * The shell calls resize() after mount and whenever the slot changes size.
+ */
 export interface SceneSlot {
   readonly id: string;
   mount(el: HTMLElement): void;
   unmount(): void;
+  /**
+   * Optional: called after every mount with the shell context (T5's
+   * ShellContext: data, store, select, registerCommand ...). Typed loosely here so
+   * shared/ doesn't depend on T5; scenes narrow it to what they use.
+   */
+  attach?(ctx: unknown): void;
   resize(width: number, height: number): void;
   setLayout(layout: LayoutDoc): void;
   /** Highlight a building or district, or clear with null. Must not move the camera. */
@@ -32,6 +46,8 @@ export interface SceneSlot {
   home(): void;
   /** Click on a building/district (or empty ground -> null). Returns an unsubscribe fn. */
   onPick(cb: (pick: ScenePick | null) => void): () => void;
+  /** Pointer hover. Optional. */
   onHover?(cb: (pick: ScenePick | null) => void): () => void;
+  /** Shown in the status bar, polled about once a second. Optional. */
   stats?(): SceneStats;
 }

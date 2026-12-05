@@ -12,6 +12,7 @@
   "devDependencies": {
     "@types/node": "^22.20.7",
     "@types/three": "^0.187.0",
+    "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"

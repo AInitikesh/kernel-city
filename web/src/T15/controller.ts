@@ -2,6 +2,7 @@
 // (heights, churn colours, ghost buildings). Shared by the shell overlay and the
 // standalone demo. No DOM.
 import type { CityView } from "../T4/cityView";
+import { TINT_PRIORITY } from "../T4/cityModel";
 import { HeightAnimation, makeWriter, type WriteStats, type WriterKind } from "./animator";
 import { fileColor, type ColorMode } from "./colors";
 import { GhostLayer, ghostMoves } from "./ghosts";
@@ -86,7 +87,7 @@ export class HistoryController {
     if (!v) return;
     if (restore) {
       v.model.setHeights((i) => this.base[i]!);
-      v.model.resetColors();
+      v.model.setTint("history", TINT_PRIORITY.history, null);
     }
     v.overlays.remove(this.ghosts.group);
     this.ghosts.clear();
@@ -257,9 +258,11 @@ export class HistoryController {
     const v = this.view;
     if (!v) return;
     const churn = this.churn;
-    if (!churn || this.mode === "none") { v.model.resetColors(); return; }
+    // T18: one tint layer in T4's stack (base < history < context < config fog).
+    if (!churn || this.mode === "none") { v.model.setTint("history", TINT_PRIORITY.history, null); return; }
     const id = this.stepId;
     const tag = id && id !== PIN_STEP ? id : null;
-    v.model.setColors((_i, path) => fileColor(this.mode, path, churn, tag));
+    const mode = this.mode;
+    v.model.setTint("history", TINT_PRIORITY.history, (_i, path) => fileColor(mode, path, churn, tag));
   }
 }

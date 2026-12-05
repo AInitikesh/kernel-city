@@ -4,15 +4,14 @@
 //
 // The SceneSlot interface only passes file/dir picks, but the graph needs the
 // call data and the selected function. It gets them from a GraphContext:
-//   1. attach(ctx), if the shell (or a demo) calls it;
-//   2. otherwise window.kernelCity, which T5's main.ts sets to the shell
-//      (a ShellContext: data, store, select, registerCommand). Duck-typed, no
-//      import from T5.
+//   attach(ctx), which the T5 shell calls after every mount (SceneSlot.attach,
+//   T18) with its ShellContext (data, store, select, registerCommand), or a
+//   demo calls. Duck-typed, no import from T5.
 // Without a context it graphs the highlighted file or dir from `source`, if given.
 import type { SymbolId } from "../shared/contracts";
 import type { Focus } from "../T10/roads";
 import { buildGraph, graphSummary, layoutGraph, MAX_GRAPH_HOPS, type GEdge, type GNode, type Graph, type GraphLayout, type GraphSource } from "./graph";
-import type { ScenePick, SceneSlot, SceneStats } from "./sceneSlot";
+import type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
 import { fitRect, lerpView, panBy, toScreen, toWorld, zoomAt, type View } from "./viewport";
 
 export type GraphSelection =
@@ -56,7 +55,7 @@ const OUT = "#ff9e4a";
 const IN = "#4ad6ff";
 
 export interface GraphSceneOptions {
-  /** Fixed context (demo/tests). Otherwise attach() or window.kernelCity. */
+  /** Fixed context (demo/tests). Otherwise the shell's attach(). */
   context?: GraphContext;
   /** Data for pick-driven graphs when no context is found. */
   source?: GraphSource;
@@ -113,9 +112,6 @@ export class GraphScene implements SceneSlot {
     this.ctx2d = c.getContext("2d", { alpha: false });
     this.bindInput(c);
     if (this.ctx) this.bindContext();
-    // T5 sets window.kernelCity right after the shell constructor, which mounts
-    // the first scene; look it up once the current task is done.
-    queueMicrotask(() => this.resolveContext());
     this.invalidate();
   }
 
@@ -149,7 +145,6 @@ export class GraphScene implements SceneSlot {
 
   highlight(pick: ScenePick | null): void {
     this.pick = pick;
-    this.resolveContext();
     this.refresh();
   }
 
@@ -181,6 +176,7 @@ export class GraphScene implements SceneSlot {
     return {
       fps: this.frames.length || undefined,
       objects: g ? g.nodes.length : 0,
+      objectsLabel: "nodes",
       note: g ? `graph: ${graphSummary(g)}; built in ${this.buildMs.toFixed(0)} ms` : "graph: nothing selected",
     };
   }
@@ -199,12 +195,6 @@ export class GraphScene implements SceneSlot {
   }
 
   /* ---------- internals ---------- */
-
-  private resolveContext(): void {
-    if (this.ctx || !this.canvas) return;
-    const w = (globalThis as { kernelCity?: unknown }).kernelCity;
-    if (isGraphContext(w)) this.attach(w);
-  }
 
   private bindContext(): void {
     const ctx = this.ctx;

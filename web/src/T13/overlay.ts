@@ -14,6 +14,7 @@
 // the inspector and source pane follow. Playback does not, to keep history clean.
 // A SYNTHETIC trace is labelled as such and never confirms edges.
 
+import { mountOverlayEl } from "../shared/overlayHost";
 import type { TraceOverlay } from "../shared/contracts";
 import type { CityView } from "../T4/cityView";
 import { asCityScene, type CityScene } from "../T4/slot";
@@ -125,7 +126,12 @@ export class TraceOverlaySlot implements OverlaySlot {
   async loadEntry(t: TraceEntry): Promise<void> {
     const p = (async () => {
       try {
-        this.setTrace(await t.load(), t.file);
+        const doc = await t.load();
+        // T18: with T17's sharded DataIndex, load the shards of the traced functions first.
+        const data = this.ctx?.data as unknown as { ensureSymbols?: (ids: string[]) => Promise<unknown> } | undefined;
+        const ids = (doc.events ?? []).map((e) => e.symbol).filter((s): s is string => !!s);
+        if (data && typeof data.ensureSymbols === "function") await data.ensureSymbols(ids);
+        this.setTrace(doc, t.file);
       } catch (err) {
         this.fail(err);
       }
@@ -288,7 +294,6 @@ class Panel {
     el.style.cssText =
       "position:absolute;left:8px;right:8px;bottom:8px;max-height:36%;overflow:auto;padding:6px 8px;z-index:3;" +
       "font:12px/1.4 ui-monospace,monospace;color:#ddd;background:rgba(10,12,16,.8);border-radius:4px";
-    if (getComputedStyle(host).position === "static") host.style.position = "relative";
     // Keys typed in the panel must not reach the scene; clicks must not pick buildings.
     el.addEventListener("pointerdown", (e) => e.stopPropagation());
 
@@ -353,7 +358,7 @@ class Panel {
       o.seek(stepAt(r, x, e.clientY - rect.top, o.axis, rect.width - LABEL_W), { select: true });
     });
     el.append(this.banner, controls, this.status, this.summary, this.canvas);
-    host.append(el);
+    mountOverlayEl(el, o.shell, host, { wide: true }); // T18: the shell's overlay host when there is one
     this.syncControls();
   }
 

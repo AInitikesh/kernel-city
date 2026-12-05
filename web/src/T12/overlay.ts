@@ -2,17 +2,20 @@
 // does not compile go into fog, and files built as modules get annexes.
 // Input: T2's config overlay (data/overlay/config-<arch>-<config>.json).
 // It attaches through T4's overlay hook (asCityScene(ctx.scene())).
-// Colour handling is in paint.ts (ColorLedger): it fogs on top of whatever
-// colour a building has, and restores only what it changed.
+// Colours: one tint layer ("config") in T4's tint stack, on top of every other
+// layer (T18's priority rule), so not-built files always read as fog. The fog
+// colour comes from paint.ts (fogged()).
 
+import { mountOverlayEl } from "../shared/overlayHost";
 import type { ConfigOverlay, TreeFile } from "../shared/contracts";
+import { TINT_PRIORITY, type CityModel } from "../T4/cityModel";
 import type { CityView } from "../T4/cityView";
 import { asCityScene, type CityScene } from "../T4/slot";
 import type { OverlaySlot, Selection, ShellContext } from "../T5/types";
 import { AnnexLayer } from "./annexes";
 import { describeCondition } from "./condition";
 import { ConfigIndex, formatCounts, type StatusCounts } from "./configIndex";
-import { ColorLedger } from "./paint";
+import { fogged as fogColor } from "./paint";
 
 export type ConfigLoader = () => Promise<ConfigOverlay>;
 
@@ -62,7 +65,8 @@ export class ConfigOverlaySlot implements OverlaySlot {
   readonly key = "B";
   readonly annexes = new AnnexLayer();
   cfg: ConfigIndex | null = null;
-  ledger: ColorLedger | null = null;
+  /** The city model that carries the "config" tint layer, if any. */
+  fogModel: CityModel | null = null;
   summary: ConfigSummary | null = null;
   error: string | null = null;
   private loading: Promise<void> | null = null;
@@ -104,8 +108,8 @@ export class ConfigOverlaySlot implements OverlaySlot {
     this.city = city;
     city.overlays.add(this.annexes.group);
     this.offView = city.onView((v) => {
-      // A new view or layout means a new CityModel with base colours: drop the old ledger.
-      if (this.view !== v || this.ledger?.model !== v.model) this.ledger = null;
+      // A new view or layout means a new CityModel: the old one is gone with its layer.
+      if (this.fogModel !== v.model) this.fogModel = null;
       this.view = v;
       this.mountLegend(v);
       this.repaint();
@@ -119,8 +123,11 @@ export class ConfigOverlaySlot implements OverlaySlot {
     const cfg = this.cfg;
     if (cfg) {
       const model = v.model;
-      if (!this.ledger || this.ledger.model !== model) this.ledger = new ColorLedger(model);
-      const fogged = this.ledger.apply((p) => cfg.status(p));
+      let fogged = 0;
+      for (const p of model.index.paths) if (cfg.status(p) === "not_built") fogged++;
+      model.setTint("config", TINT_PRIORITY.config, (_i, path, below, out) =>
+        cfg.status(path) === "not_built" ? fogColor(below, out) : null);
+      this.fogModel = model;
       this.annexes.build(model, cfg);
       const paths = model.index.paths;
       this.summary = {
@@ -151,8 +158,8 @@ export class ConfigOverlaySlot implements OverlaySlot {
 
   private detachScene(): void {
     this.offView?.(); this.offView = null;
-    this.ledger?.restore();
-    this.ledger = null;
+    this.fogModel?.setTint("config", TINT_PRIORITY.config, null);
+    this.fogModel = null;
     this.annexes.clear();
     if (this.city) this.city.overlays.remove(this.annexes.group);
     this.view?.invalidate();
@@ -193,8 +200,7 @@ export class ConfigOverlaySlot implements OverlaySlot {
     el.style.cssText =
       "position:absolute;right:8px;bottom:8px;max-width:45%;padding:4px 8px;font:12px/1.4 ui-monospace,monospace;" +
       "color:#ddd;background:rgba(10,12,16,.78);border-radius:4px;pointer-events:none;white-space:pre-wrap;z-index:2";
-    if (getComputedStyle(host).position === "static") host.style.position = "relative";
-    host.append(el);
+    mountOverlayEl(el, this.ctx, host); // T18: the shell's overlay host when there is one
     this.legend = el;
   }
 

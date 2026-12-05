@@ -103,6 +103,15 @@ def test_counts_tags_and_schema(repo: Path):
     assert "lines_added" not in f["mm/a.c"]
 
 
+def test_symlinks_skipped(repo: Path):
+    """T1's tree.json has no symlinks, so churn must not list them (T18)."""
+    (repo / "mm/link.c").symlink_to("a.c")
+    g(repo, "add", "mm/link.c")
+    g(repo, "commit", "-q", "-m", "link")
+    f = by_path(run(repo))
+    assert "mm/link.c" not in f and "mm/a.c" in f
+
+
 def test_lines(repo: Path):
     f = by_path(run(repo, lines=True))
     assert f["mm/a.c"]["lines_added"] == 2 and f["mm/a.c"]["lines_removed"] == 0
@@ -168,10 +177,10 @@ def test_matches_fixture_sample_on_slice():
     ours, theirs = by_path(doc), by_path(sample)
     assert set(ours) == set(theirs)
     for p, t in theirs.items():
-        for k in ("commits", "authors", "last_commit", "last_tag"):
+        for k in ("commits", "authors", "last_commit", "last_tag", "first_tag"):
             assert ours[p][k] == t[k], (p, k)
-    # T0 wrote first_tag null everywhere. Files added inside the window get a tag
-    # from T3 (20 fs/ext4 KUnit files, all new in v7.4-rc5); everything else stays null.
+    # Files added inside the window get a tag (20 fs/ext4 KUnit files, all new in
+    # v7.4-rc5; T18 fixed the sample, which had null); everything else stays null.
     at_from = ec.tree_paths(ec.Repo(KERNEL_REPO), "v7.4-rc4", ["mm", "block", "fs/ext4", "fs/*"])
     for p, f in ours.items():
         assert (f["first_tag"] is None) == (p in at_from), p
