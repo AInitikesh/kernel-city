@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/layout.schema.json",
+  "title": "Kernel City layout",
+  "description": "World-space placement of districts (directories) and buildings (files) for one tag or commit. Produced by T6 (data/layout.json, data/layout/<tag>.json); rendered by T4. Ground plane is x/z, y is up. Units are arbitrary world units; 1 unit is the smallest building footprint.",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "generated_by", "bounds", "districts", "buildings"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": "layout" },
+    "schema_version": { "$ref": "#/$defs/schema_version" },
+    "kernel": { "$ref": "#/$defs/kernel" },
+    "generated_by": { "$ref": "#/$defs/generated_by" },
+    "tag": { "description": "Tag this layout is for, if not the pinned commit (history slider, T15)", "type": "string" },
+    "bounds": {
+      "type": "object",
+      "required": ["min_x", "min_z", "max_x", "max_z"],
+      "additionalProperties": false,
+      "properties": {
+        "min_x": { "type": "number" },
+        "min_z": { "type": "number" },
+        "max_x": { "type": "number" },
+        "max_z": { "type": "number" }
+      }
+    },
+    "districts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/district" }
+    },
+    "buildings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/building" }
+    }
+  },
+  "$defs": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "type": "string" }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "tool": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    },
+    "district": {
+      "description": "A directory, drawn as a ground plot. x/z is the minimum corner; w along x, d along z.",
+      "type": "object",
+      "required": ["path", "x", "z", "w", "d", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "z": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "d": { "type": "number", "exclusiveMinimum": 0 },
+        "depth": { "description": "Directory depth; top-level dirs are 1", "type": "integer", "minimum": 1 }
+      }
+    },
+    "building": {
+      "description": "A file. x/z is the centre of the footprint; w along x, d along z; height along y from the ground.",
+      "type": "object",
+      "required": ["path", "x", "z", "w", "d", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "z": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "d": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "district": { "description": "Path of the enclosing district", "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,944 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "overlay": "churn",
+ "generated_by": {
+  "task": "T0",
+  "tool": "pipeline/T0/cut_fixtures.py",
+  "provenance": "git log --no-merges --numstat v7.4-rc4..28a23309c8e4 over the slice. first_tag is null because the fixture history starts after v7.4-rc4. Author emails are counted, not stored."
+ },
+ "window": {
+  "from": "v7.4-rc4",
+  "to": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "tags": [
+   "v7.4-rc5"
+  ]
+ },
+ "files": [
+  {
+   "path": "block/bio-integrity.c",
+   "commits": 1,
+   "lines_added": 5,
+   "lines_removed": 0,
+   "last_commit": "348d25516523",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "block/blk-lib.c",
+   "commits": 1,
+   "lines_added": 14,
+   "lines_removed": 14,
+   "last_commit": "f6ce3d09d648",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "block/ioctl.c",
+   "commits": 1,
+   "lines_added": 5,
+   "lines_removed": 8,
+   "last_commit": "aea1c2ec03b3",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/eventpoll.c",
+   "commits": 1,
+   "lines_added": 2,
+   "lines_removed": 3,
+   "last_commit": "ad692c9e3ea3",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/.kunitconfig",
+   "commits": 1,
+   "lines_added": 7,
+   "lines_removed": 0,
+   "last_commit": "fe3d20e702a8",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/Makefile",
+   "commits": 19,
+   "lines_added": 29,
+   "lines_removed": 19,
+   "last_commit": "dedf8d3fe774",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/balloc-test.c",
+   "commits": 2,
+   "lines_added": 2403,
+   "lines_removed": 0,
+   "last_commit": "fe3d20e702a8",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/balloc.c",
+   "commits": 1,
+   "lines_added": 10,
+   "lines_removed": 1,
+   "last_commit": "0dad7bef55f9",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/bitmap.c",
+   "commits": 1,
+   "lines_added": 5,
+   "lines_removed": 0,
+   "last_commit": "c5c8038b5d4c",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/block_validity-test.c",
+   "commits": 3,
+   "lines_added": 1598,
+   "lines_removed": 0,
+   "last_commit": "fe3d20e702a8",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/block_validity.c",
+   "commits": 2,
+   "lines_added": 10,
+   "lines_removed": 1,
+   "last_commit": "9627baed418b",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/crypto.c",
+   "commits": 1,
+   "lines_added": 4,
+   "lines_removed": 0,
+   "last_commit": "b82144c319f9",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/dir-test.c",
+   "commits": 2,
+   "lines_added": 995,
+   "lines_removed": 0,
+   "last_commit": "43d2e9d3f4ba",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/dir.c",
+   "commits": 3,
+   "lines_added": 38,
+   "lines_removed": 1,
+   "last_commit": "dedf8d3fe774",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ext4.h",
+   "commits": 20,
+   "lines_added": 277,
+   "lines_removed": 12,
+   "last_commit": "dedf8d3fe774",
+   "authors": 6,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ext4_extents.h",
+   "commits": 2,
+   "lines_added": 23,
+   "lines_removed": 1,
+   "last_commit": "975e805e9af9",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ext4_jbd2.c",
+   "commits": 5,
+   "lines_added": 34,
+   "lines_removed": 1,
+   "last_commit": "aceadbccd428",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/extents-test.c",
+   "commits": 5,
+   "lines_added": 2567,
+   "lines_removed": 76,
+   "last_commit": "863963517288",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/extents.c",
+   "commits": 15,
+   "lines_added": 217,
+   "lines_removed": 66,
+   "last_commit": "bae28a1b11f4",
+   "authors": 9,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/extents_status-test.c",
+   "commits": 1,
+   "lines_added": 1646,
+   "lines_removed": 0,
+   "last_commit": "5cb6d612274e",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/extents_status.c",
+   "commits": 4,
+   "lines_added": 55,
+   "lines_removed": 11,
+   "last_commit": "97211e479963",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/fast_commit-test.c",
+   "commits": 2,
+   "lines_added": 2716,
+   "lines_removed": 2,
+   "last_commit": "fe3d20e702a8",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/fast_commit.c",
+   "commits": 8,
+   "lines_added": 224,
+   "lines_removed": 29,
+   "last_commit": "97211e479963",
+   "authors": 5,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/file.c",
+   "commits": 3,
+   "lines_added": 13,
+   "lines_removed": 8,
+   "last_commit": "bca5d7312f37",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "fs/ext4/fsmap-test.c",
+   "commits": 1,
+   "lines_added": 796,
+   "lines_removed": 0,
+   "last_commit": "983cf5038127",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/fsmap.c",
+   "commits": 1,
+   "lines_added": 3,
+   "lines_removed": 0,
+   "last_commit": "983cf5038127",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/hash-test.c",
+   "commits": 1,
+   "lines_added": 3,
+   "lines_removed": 0,
+   "last_commit": "43d2e9d3f4ba",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ialloc-test.c",
+   "commits": 1,
+   "lines_added": 2731,
+   "lines_removed": 0,
+   "last_commit": "c5c8038b5d4c",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ialloc.c",
+   "commits": 6,
+   "lines_added": 177,
+   "lines_removed": 29,
+   "last_commit": "c5c8038b5d4c",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/indirect-test.c",
+   "commits": 1,
+   "lines_added": 1293,
+   "lines_removed": 0,
+   "last_commit": "7ac9b4174f1e",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/indirect.c",
+   "commits": 2,
+   "lines_added": 17,
+   "lines_removed": 3,
+   "last_commit": "7ac9b4174f1e",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/inline-test.c",
+   "commits": 3,
+   "lines_added": 1869,
+   "lines_removed": 1,
+   "last_commit": "43d2e9d3f4ba",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/inline.c",
+   "commits": 6,
+   "lines_added": 58,
+   "lines_removed": 6,
+   "last_commit": "0a72862ce7c5",
+   "authors": 5,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/inode-test.c",
+   "commits": 3,
+   "lines_added": 3517,
+   "lines_removed": 12,
+   "last_commit": "7a9e767b1db6",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/inode.c",
+   "commits": 19,
+   "lines_added": 268,
+   "lines_removed": 34,
+   "last_commit": "07ab120f1645",
+   "authors": 10,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ioctl-test.c",
+   "commits": 1,
+   "lines_added": 1198,
+   "lines_removed": 0,
+   "last_commit": "6fa4f16326db",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/ioctl.c",
+   "commits": 3,
+   "lines_added": 185,
+   "lines_removed": 74,
+   "last_commit": "6fa4f16326db",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/mballoc-test.c",
+   "commits": 2,
+   "lines_added": 1925,
+   "lines_removed": 15,
+   "last_commit": "fe3d20e702a8",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/mballoc.c",
+   "commits": 6,
+   "lines_added": 184,
+   "lines_removed": 7,
+   "last_commit": "983cf5038127",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/mballoc.h",
+   "commits": 2,
+   "lines_added": 42,
+   "lines_removed": 2,
+   "last_commit": "ef1e48eba57a",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/migrate-test.c",
+   "commits": 2,
+   "lines_added": 1387,
+   "lines_removed": 3,
+   "last_commit": "bae28a1b11f4",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/migrate.c",
+   "commits": 8,
+   "lines_added": 45,
+   "lines_removed": 16,
+   "last_commit": "00ab256f98e3",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/mmp-test.c",
+   "commits": 1,
+   "lines_added": 661,
+   "lines_removed": 0,
+   "last_commit": "0af3bcba3a0b",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/mmp.c",
+   "commits": 1,
+   "lines_added": 90,
+   "lines_removed": 27,
+   "last_commit": "0af3bcba3a0b",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/move_extent-test.c",
+   "commits": 1,
+   "lines_added": 1023,
+   "lines_removed": 0,
+   "last_commit": "0940fb9b934c",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/move_extent.c",
+   "commits": 2,
+   "lines_added": 24,
+   "lines_removed": 2,
+   "last_commit": "0940fb9b934c",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/namei-test.c",
+   "commits": 3,
+   "lines_added": 2351,
+   "lines_removed": 2,
+   "last_commit": "43d2e9d3f4ba",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/namei.c",
+   "commits": 2,
+   "lines_added": 178,
+   "lines_removed": 164,
+   "last_commit": "dedf8d3fe774",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/namei.h",
+   "commits": 1,
+   "lines_added": 213,
+   "lines_removed": 0,
+   "last_commit": "b82144c319f9",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/orphan-test.c",
+   "commits": 1,
+   "lines_added": 2372,
+   "lines_removed": 0,
+   "last_commit": "07ab120f1645",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/orphan.c",
+   "commits": 3,
+   "lines_added": 19,
+   "lines_removed": 1,
+   "last_commit": "07ab120f1645",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/page-io.c",
+   "commits": 3,
+   "lines_added": 13,
+   "lines_removed": 0,
+   "last_commit": "3ca8192f7950",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/resize-test.c",
+   "commits": 1,
+   "lines_added": 1336,
+   "lines_removed": 0,
+   "last_commit": "c70aa271b595",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/resize.c",
+   "commits": 2,
+   "lines_added": 79,
+   "lines_removed": 25,
+   "last_commit": "c70aa271b595",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/super-test.c",
+   "commits": 1,
+   "lines_added": 1345,
+   "lines_removed": 0,
+   "last_commit": "7ea85135209d",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/super.c",
+   "commits": 12,
+   "lines_added": 284,
+   "lines_removed": 6,
+   "last_commit": "7ac9b4174f1e",
+   "authors": 5,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/sysfs-test.c",
+   "commits": 1,
+   "lines_added": 679,
+   "lines_removed": 0,
+   "last_commit": "f316c4350ef6",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/sysfs.c",
+   "commits": 1,
+   "lines_added": 55,
+   "lines_removed": 0,
+   "last_commit": "f316c4350ef6",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr-test.c",
+   "commits": 3,
+   "lines_added": 1827,
+   "lines_removed": 2,
+   "last_commit": "43d2e9d3f4ba",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr.c",
+   "commits": 4,
+   "lines_added": 67,
+   "lines_removed": 1,
+   "last_commit": "5df08dcafa99",
+   "authors": 4,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr.h",
+   "commits": 1,
+   "lines_added": 2,
+   "lines_removed": 0,
+   "last_commit": "5df08dcafa99",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr_hurd.c",
+   "commits": 1,
+   "lines_added": 4,
+   "lines_removed": 0,
+   "last_commit": "5df08dcafa99",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr_security.c",
+   "commits": 1,
+   "lines_added": 4,
+   "lines_removed": 0,
+   "last_commit": "c5c8038b5d4c",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr_trusted.c",
+   "commits": 1,
+   "lines_added": 4,
+   "lines_removed": 0,
+   "last_commit": "5df08dcafa99",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/ext4/xattr_user.c",
+   "commits": 1,
+   "lines_added": 4,
+   "lines_removed": 0,
+   "last_commit": "5df08dcafa99",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "fs/read_write.c",
+   "commits": 1,
+   "lines_added": 13,
+   "lines_removed": 0,
+   "last_commit": "bca5d7312f37",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/char-mem.c",
+   "commits": 1,
+   "lines_added": 1,
+   "lines_removed": 1,
+   "last_commit": "fe7e4ee305cf",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/damon/core.c",
+   "commits": 5,
+   "lines_added": 22,
+   "lines_removed": 4,
+   "last_commit": "3bf51e1c8407",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/damon/stat.c",
+   "commits": 2,
+   "lines_added": 11,
+   "lines_removed": 8,
+   "last_commit": "c10a3664e3a6",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/filemap.c",
+   "commits": 2,
+   "lines_added": 16,
+   "lines_removed": 2,
+   "last_commit": "a0b98d51112d",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/folio.c",
+   "commits": 1,
+   "lines_added": 2,
+   "lines_removed": 4,
+   "last_commit": "448293c44d86",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/hmm.c",
+   "commits": 1,
+   "lines_added": 2,
+   "lines_removed": 1,
+   "last_commit": "66553146ef02",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/huge_memory.c",
+   "commits": 3,
+   "lines_added": 47,
+   "lines_removed": 21,
+   "last_commit": "b4f63023d7cc",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/hugetlb.c",
+   "commits": 2,
+   "lines_added": 42,
+   "lines_removed": 5,
+   "last_commit": "858187069c79",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/internal.h",
+   "commits": 2,
+   "lines_added": 4,
+   "lines_removed": 0,
+   "last_commit": "44926897b6c2",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/list_lru.c",
+   "commits": 2,
+   "lines_added": 31,
+   "lines_removed": 10,
+   "last_commit": "642abe844867",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/madvise.c",
+   "commits": 1,
+   "lines_added": 34,
+   "lines_removed": 31,
+   "last_commit": "18d1998802d7",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/memcontrol.c",
+   "commits": 3,
+   "lines_added": 16,
+   "lines_removed": 1,
+   "last_commit": "bd33a71136e1",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/memory.c",
+   "commits": 5,
+   "lines_added": 15,
+   "lines_removed": 12,
+   "last_commit": "65f208e1e608",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/migrate.c",
+   "commits": 1,
+   "lines_added": 96,
+   "lines_removed": 37,
+   "last_commit": "51fdc28d3465",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/migrate_device.c",
+   "commits": 6,
+   "lines_added": 71,
+   "lines_removed": 34,
+   "last_commit": "11990871862e",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/mmap_lock.c",
+   "commits": 1,
+   "lines_added": 20,
+   "lines_removed": 5,
+   "last_commit": "44926897b6c2",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/mmu_gather.c",
+   "commits": 2,
+   "lines_added": 2,
+   "lines_removed": 2,
+   "last_commit": "c818150bf00b",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/msync.c",
+   "commits": 1,
+   "lines_added": 4,
+   "lines_removed": 6,
+   "last_commit": "47bf71c09ab8",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/shmem.c",
+   "commits": 2,
+   "lines_added": 35,
+   "lines_removed": 10,
+   "last_commit": "e3464357e282",
+   "authors": 2,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/slab_common.c",
+   "commits": 2,
+   "lines_added": 7,
+   "lines_removed": 3,
+   "last_commit": "0983f88e2d6d",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/slub.c",
+   "commits": 1,
+   "lines_added": 8,
+   "lines_removed": 0,
+   "last_commit": "693c2e04e3f1",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/swap.h",
+   "commits": 1,
+   "lines_added": 10,
+   "lines_removed": 0,
+   "last_commit": "65f208e1e608",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/swapfile.c",
+   "commits": 5,
+   "lines_added": 106,
+   "lines_removed": 41,
+   "last_commit": "65f208e1e608",
+   "authors": 4,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/userfaultfd.c",
+   "commits": 1,
+   "lines_added": 1,
+   "lines_removed": 0,
+   "last_commit": "50abb4245e1e",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  },
+  {
+   "path": "mm/vmalloc.c",
+   "commits": 1,
+   "lines_added": 52,
+   "lines_removed": 27,
+   "last_commit": "dbbff8e499fc",
+   "authors": 1,
+   "first_tag": null,
+   "last_tag": null
+  },
+  {
+   "path": "mm/vmscan.c",
+   "commits": 3,
+   "lines_added": 17,
+   "lines_removed": 10,
+   "last_commit": "ca13678be3c2",
+   "authors": 3,
+   "first_tag": null,
+   "last_tag": "v7.4-rc5"
+  }
+ ]
+}

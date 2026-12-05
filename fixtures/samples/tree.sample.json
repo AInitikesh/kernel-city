@@ -1,0 +1,9142 @@
+{
+ "contract": "tree",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "generated_by": {
+  "task": "T0",
+  "tool": "pipeline/T0/cut_fixtures.py",
+  "provenance": "git ls-tree + blob line counts at the pinned commit; MAINTAINERS sections matching the slice; Kbuild from the four directory Makefiles (assignments inside ifdef blocks skipped); Kconfig from fs/ext4/Kconfig and block/Kconfig only."
+ },
+ "scope": [
+  "mm/",
+  "block/",
+  "fs/ext4/",
+  "fs/*"
+ ],
+ "files": [
+  {
+   "path": "block/Kconfig",
+   "dir": "block",
+   "lines": 234,
+   "bytes": 7763,
+   "language": "kconfig",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/Kconfig.iosched",
+   "dir": "block",
+   "lines": 47,
+   "bytes": 1385,
+   "language": "kconfig",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/Makefile",
+   "dir": "block",
+   "lines": 41,
+   "bytes": 1708,
+   "language": "makefile",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/badblocks.c",
+   "dir": "block",
+   "lines": 1550,
+   "bytes": 48993,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "badblocks.o"
+   }
+  },
+  {
+   "path": "block/bdev.c",
+   "dir": "block",
+   "lines": 1457,
+   "bytes": 38725,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "bdev.o"
+   }
+  },
+  {
+   "path": "block/bfq-cgroup.c",
+   "dir": "block",
+   "lines": 1468,
+   "bytes": 38859,
+   "language": "c",
+   "maintainers": [
+    5,
+    1,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "IOSCHED_BFQ",
+    "object": "bfq.o"
+   }
+  },
+  {
+   "path": "block/bfq-iosched.c",
+   "dir": "block",
+   "lines": 7678,
+   "bytes": 270329,
+   "language": "c",
+   "maintainers": [
+    1,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "IOSCHED_BFQ",
+    "object": "bfq.o"
+   }
+  },
+  {
+   "path": "block/bfq-iosched.h",
+   "dir": "block",
+   "lines": 1202,
+   "bytes": 41181,
+   "language": "c-header",
+   "maintainers": [
+    1,
+    2
+   ]
+  },
+  {
+   "path": "block/bfq-wf2q.c",
+   "dir": "block",
+   "lines": 1701,
+   "bytes": 53678,
+   "language": "c",
+   "maintainers": [
+    1,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "IOSCHED_BFQ",
+    "object": "bfq.o"
+   }
+  },
+  {
+   "path": "block/bio-integrity-auto.c",
+   "dir": "block",
+   "lines": 127,
+   "bytes": 3814,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_INTEGRITY",
+    "object": "bio-integrity-auto.o"
+   }
+  },
+  {
+   "path": "block/bio-integrity-fs.c",
+   "dir": "block",
+   "lines": 88,
+   "bytes": 2486,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_INTEGRITY",
+    "object": "bio-integrity-fs.o"
+   }
+  },
+  {
+   "path": "block/bio-integrity.c",
+   "dir": "block",
+   "lines": 574,
+   "bytes": 14921,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_INTEGRITY",
+    "object": "bio-integrity.o"
+   }
+  },
+  {
+   "path": "block/bio.c",
+   "dir": "block",
+   "lines": 2197,
+   "bytes": 60008,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "bio.o"
+   }
+  },
+  {
+   "path": "block/blk-cgroup-fc-appid.c",
+   "dir": "block",
+   "lines": 57,
+   "bytes": 1451,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_CGROUP_FC_APPID",
+    "object": "blk-cgroup-fc-appid.o"
+   }
+  },
+  {
+   "path": "block/blk-cgroup-rwstat.c",
+   "dir": "block",
+   "lines": 126,
+   "bytes": 3366,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_CGROUP_RWSTAT",
+    "object": "blk-cgroup-rwstat.o"
+   }
+  },
+  {
+   "path": "block/blk-cgroup-rwstat.h",
+   "dir": "block",
+   "lines": 150,
+   "bytes": 4012,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-cgroup.c",
+   "dir": "block",
+   "lines": 2289,
+   "bytes": 61372,
+   "language": "c",
+   "maintainers": [
+    5,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_CGROUP",
+    "object": "blk-cgroup.o"
+   }
+  },
+  {
+   "path": "block/blk-cgroup.h",
+   "dir": "block",
+   "lines": 523,
+   "bytes": 16251,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-core.c",
+   "dir": "block",
+   "lines": 1335,
+   "bytes": 36844,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-core.o"
+   }
+  },
+  {
+   "path": "block/blk-crypto-fallback.c",
+   "dir": "block",
+   "lines": 682,
+   "bytes": 20446,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_INLINE_ENCRYPTION_FALLBACK",
+    "object": "blk-crypto-fallback.o"
+   }
+  },
+  {
+   "path": "block/blk-crypto-internal.h",
+   "dir": "block",
+   "lines": 243,
+   "bytes": 6274,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-crypto-profile.c",
+   "dir": "block",
+   "lines": 642,
+   "bytes": 19572,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_INLINE_ENCRYPTION",
+    "object": "blk-crypto-profile.o"
+   }
+  },
+  {
+   "path": "block/blk-crypto-sysfs.c",
+   "dir": "block",
+   "lines": 208,
+   "bytes": 5771,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_INLINE_ENCRYPTION",
+    "object": "blk-crypto-sysfs.o"
+   }
+  },
+  {
+   "path": "block/blk-crypto.c",
+   "dir": "block",
+   "lines": 598,
+   "bytes": 16852,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_INLINE_ENCRYPTION",
+    "object": "blk-crypto.o"
+   }
+  },
+  {
+   "path": "block/blk-flush.c",
+   "dir": "block",
+   "lines": 546,
+   "bytes": 16271,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-flush.o"
+   }
+  },
+  {
+   "path": "block/blk-ia-ranges.c",
+   "dir": "block",
+   "lines": 314,
+   "bytes": 8525,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-ia-ranges.o"
+   }
+  },
+  {
+   "path": "block/blk-integrity.c",
+   "dir": "block",
+   "lines": 342,
+   "bytes": 8830,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_INTEGRITY",
+    "object": "blk-integrity.o"
+   }
+  },
+  {
+   "path": "block/blk-ioc.c",
+   "dir": "block",
+   "lines": 442,
+   "bytes": 10450,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-ioc.o"
+   }
+  },
+  {
+   "path": "block/blk-iocost.c",
+   "dir": "block",
+   "lines": 3717,
+   "bytes": 106717,
+   "language": "c",
+   "maintainers": [
+    5,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_CGROUP_IOCOST",
+    "object": "blk-iocost.o"
+   }
+  },
+  {
+   "path": "block/blk-iolatency.c",
+   "dir": "block",
+   "lines": 1090,
+   "bytes": 30835,
+   "language": "c",
+   "maintainers": [
+    5,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_CGROUP_IOLATENCY",
+    "object": "blk-iolatency.o"
+   }
+  },
+  {
+   "path": "block/blk-ioprio.c",
+   "dir": "block",
+   "lines": 179,
+   "bytes": 4924,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_CGROUP_IOPRIO",
+    "object": "blk-ioprio.o"
+   }
+  },
+  {
+   "path": "block/blk-ioprio.h",
+   "dir": "block",
+   "lines": 19,
+   "bytes": 321,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-lib.c",
+   "dir": "block",
+   "lines": 357,
+   "bytes": 9771,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-lib.o"
+   }
+  },
+  {
+   "path": "block/blk-map.c",
+   "dir": "block",
+   "lines": 682,
+   "bytes": 15550,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-map.o"
+   }
+  },
+  {
+   "path": "block/blk-merge.c",
+   "dir": "block",
+   "lines": 1220,
+   "bytes": 33835,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-merge.o"
+   }
+  },
+  {
+   "path": "block/blk-mq-cpumap.c",
+   "dir": "block",
+   "lines": 132,
+   "bytes": 3419,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-mq-cpumap.o"
+   }
+  },
+  {
+   "path": "block/blk-mq-debugfs.c",
+   "dir": "block",
+   "lines": 829,
+   "bytes": 20931,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEBUG_FS",
+    "object": "blk-mq-debugfs.o"
+   }
+  },
+  {
+   "path": "block/blk-mq-debugfs.h",
+   "dir": "block",
+   "lines": 91,
+   "bytes": 2388,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-mq-dma.c",
+   "dir": "block",
+   "lines": 439,
+   "bytes": 13038,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-mq-dma.o"
+   }
+  },
+  {
+   "path": "block/blk-mq-sched.c",
+   "dir": "block",
+   "lines": 710,
+   "bytes": 17801,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-mq-sched.o"
+   }
+  },
+  {
+   "path": "block/blk-mq-sched.h",
+   "dir": "block",
+   "lines": 145,
+   "bytes": 4193,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-mq-sysfs.c",
+   "dir": "block",
+   "lines": 298,
+   "bytes": 6564,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-mq-sysfs.o"
+   }
+  },
+  {
+   "path": "block/blk-mq-tag.c",
+   "dir": "block",
+   "lines": 662,
+   "bytes": 18760,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-mq-tag.o"
+   }
+  },
+  {
+   "path": "block/blk-mq.c",
+   "dir": "block",
+   "lines": 5387,
+   "bytes": 139510,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-mq.o"
+   }
+  },
+  {
+   "path": "block/blk-mq.h",
+   "dir": "block",
+   "lines": 467,
+   "bytes": 12992,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-pm.c",
+   "dir": "block",
+   "lines": 194,
+   "bytes": 6105,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_PM",
+    "object": "blk-pm.o"
+   }
+  },
+  {
+   "path": "block/blk-pm.h",
+   "dir": "block",
+   "lines": 35,
+   "bytes": 763,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-rq-qos.c",
+   "dir": "block",
+   "lines": 374,
+   "bytes": 9726,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-rq-qos.o"
+   }
+  },
+  {
+   "path": "block/blk-rq-qos.h",
+   "dir": "block",
+   "lines": 192,
+   "bytes": 5608,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-settings.c",
+   "dir": "block",
+   "lines": 1063,
+   "bytes": 34042,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-settings.o"
+   }
+  },
+  {
+   "path": "block/blk-stat.c",
+   "dir": "block",
+   "lines": 228,
+   "bytes": 5188,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-stat.o"
+   }
+  },
+  {
+   "path": "block/blk-stat.h",
+   "dir": "block",
+   "lines": 177,
+   "bytes": 4908,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-sysfs.c",
+   "dir": "block",
+   "lines": 1076,
+   "bytes": 30061,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-sysfs.o"
+   }
+  },
+  {
+   "path": "block/blk-throttle.c",
+   "dir": "block",
+   "lines": 1933,
+   "bytes": 52676,
+   "language": "c",
+   "maintainers": [
+    5,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_THROTTLING",
+    "object": "blk-throttle.o"
+   }
+  },
+  {
+   "path": "block/blk-throttle.h",
+   "dir": "block",
+   "lines": 207,
+   "bytes": 6564,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-timeout.c",
+   "dir": "block",
+   "lines": 168,
+   "bytes": 4257,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "blk-timeout.o"
+   }
+  },
+  {
+   "path": "block/blk-wbt.c",
+   "dir": "block",
+   "lines": 1045,
+   "bytes": 24330,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_WBT",
+    "object": "blk-wbt.o"
+   }
+  },
+  {
+   "path": "block/blk-wbt.h",
+   "dir": "block",
+   "lines": 30,
+   "bytes": 637,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/blk-zoned.c",
+   "dir": "block",
+   "lines": 2712,
+   "bytes": 78429,
+   "language": "c",
+   "maintainers": [
+    63,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_ZONED",
+    "object": "blk-zoned.o"
+   }
+  },
+  {
+   "path": "block/blk.h",
+   "dir": "block",
+   "lines": 842,
+   "bytes": 25763,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/bsg-lib.c",
+   "dir": "block",
+   "lines": 419,
+   "bytes": 10365,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_BSGLIB",
+    "object": "bsg-lib.o"
+   }
+  },
+  {
+   "path": "block/bsg.c",
+   "dir": "block",
+   "lines": 311,
+   "bytes": 7348,
+   "language": "c",
+   "maintainers": [
+    4,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_BSG_COMMON",
+    "object": "bsg.o"
+   }
+  },
+  {
+   "path": "block/disk-events.c",
+   "dir": "block",
+   "lines": 490,
+   "bytes": 12757,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "disk-events.o"
+   }
+  },
+  {
+   "path": "block/early-lookup.c",
+   "dir": "block",
+   "lines": 316,
+   "bytes": 8644,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "early-lookup.o"
+   }
+  },
+  {
+   "path": "block/elevator.c",
+   "dir": "block",
+   "lines": 904,
+   "bytes": 21411,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "elevator.o"
+   }
+  },
+  {
+   "path": "block/elevator.h",
+   "dir": "block",
+   "lines": 221,
+   "bytes": 6592,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/error-injection.c",
+   "dir": "block",
+   "lines": 430,
+   "bytes": 10948,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_ERROR_INJECTION",
+    "object": "error-injection.o"
+   }
+  },
+  {
+   "path": "block/error-injection.h",
+   "dir": "block",
+   "lines": 22,
+   "bytes": 699,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/fops.c",
+   "dir": "block",
+   "lines": 1047,
+   "bytes": 26707,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "fops.o"
+   }
+  },
+  {
+   "path": "block/genhd.c",
+   "dir": "block",
+   "lines": 1596,
+   "bytes": 42066,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "genhd.o"
+   }
+  },
+  {
+   "path": "block/holder.c",
+   "dir": "block",
+   "lines": 156,
+   "bytes": 3921,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLOCK_HOLDER_DEPRECATED",
+    "object": "holder.o"
+   }
+  },
+  {
+   "path": "block/ioctl.c",
+   "dir": "block",
+   "lines": 1005,
+   "bytes": 25436,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "ioctl.o"
+   }
+  },
+  {
+   "path": "block/ioprio.c",
+   "dir": "block",
+   "lines": 249,
+   "bytes": 5254,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "y",
+    "object": "ioprio.o"
+   }
+  },
+  {
+   "path": "block/kyber-iosched.c",
+   "dir": "block",
+   "lines": 1036,
+   "bytes": 28173,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "MQ_IOSCHED_KYBER",
+    "object": "kyber-iosched.o"
+   }
+  },
+  {
+   "path": "block/mq-deadline.c",
+   "dir": "block",
+   "lines": 1030,
+   "bytes": 28258,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "MQ_IOSCHED_DEADLINE",
+    "object": "mq-deadline.o"
+   }
+  },
+  {
+   "path": "block/opal_proto.h",
+   "dir": "block",
+   "lines": 509,
+   "bytes": 10505,
+   "language": "c-header",
+   "maintainers": [
+    60,
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/Kconfig",
+   "dir": "block/partitions",
+   "lines": 282,
+   "bytes": 10132,
+   "language": "kconfig",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/Makefile",
+   "dir": "block/partitions",
+   "lines": 23,
+   "bytes": 770,
+   "language": "makefile",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/acorn.c",
+   "dir": "block/partitions",
+   "lines": 547,
+   "bytes": 12103,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/aix.c",
+   "dir": "block/partitions",
+   "lines": 293,
+   "bytes": 6639,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/amiga.c",
+   "dir": "block/partitions",
+   "lines": 201,
+   "bytes": 5742,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/atari.c",
+   "dir": "block/partitions",
+   "lines": 156,
+   "bytes": 4195,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/atari.h",
+   "dir": "block/partitions",
+   "lines": 36,
+   "bytes": 1045,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/check.h",
+   "dir": "block/partitions",
+   "lines": 68,
+   "bytes": 2128,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/cmdline.c",
+   "dir": "block/partitions",
+   "lines": 383,
+   "bytes": 8045,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/core.c",
+   "dir": "block/partitions",
+   "lines": 733,
+   "bytes": 17653,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/efi.c",
+   "dir": "block/partitions",
+   "lines": 757,
+   "bytes": 23594,
+   "language": "c",
+   "maintainers": [
+    16,
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/efi.h",
+   "dir": "block/partitions",
+   "lines": 109,
+   "bytes": 3515,
+   "language": "c-header",
+   "maintainers": [
+    16,
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/ibm.c",
+   "dir": "block/partitions",
+   "lines": 407,
+   "bytes": 10433,
+   "language": "c",
+   "maintainers": [
+    59,
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/karma.c",
+   "dir": "block/partitions",
+   "lines": 60,
+   "bytes": 1162,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/ldm.c",
+   "dir": "block/partitions",
+   "lines": 1487,
+   "bytes": 42774,
+   "language": "c",
+   "maintainers": [
+    27,
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/ldm.h",
+   "dir": "block/partitions",
+   "lines": 193,
+   "bytes": 4642,
+   "language": "c-header",
+   "maintainers": [
+    27,
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/mac.c",
+   "dir": "block/partitions",
+   "lines": 157,
+   "bytes": 4099,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/mac.h",
+   "dir": "block/partitions",
+   "lines": 44,
+   "bytes": 1251,
+   "language": "c-header",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/msdos.c",
+   "dir": "block/partitions",
+   "lines": 696,
+   "bytes": 21281,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/of.c",
+   "dir": "block/partitions",
+   "lines": 111,
+   "bytes": 2615,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/osf.c",
+   "dir": "block/partitions",
+   "lines": 87,
+   "bytes": 1977,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/sgi.c",
+   "dir": "block/partitions",
+   "lines": 85,
+   "bytes": 2267,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/sun.c",
+   "dir": "block/partitions",
+   "lines": 127,
+   "bytes": 3872,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/sysv68.c",
+   "dir": "block/partitions",
+   "lines": 92,
+   "bytes": 1859,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions/ultrix.c",
+   "dir": "block/partitions",
+   "lines": 48,
+   "bytes": 1200,
+   "language": "c",
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/sed-opal.c",
+   "dir": "block",
+   "lines": 3727,
+   "bytes": 90752,
+   "language": "c",
+   "maintainers": [
+    60,
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_SED_OPAL",
+    "object": "sed-opal.o"
+   }
+  },
+  {
+   "path": "block/t10-pi.c",
+   "dir": "block",
+   "lines": 567,
+   "bytes": 14771,
+   "language": "c",
+   "maintainers": [
+    2
+   ],
+   "kbuild": {
+    "makefile": "block/Makefile",
+    "condition": "BLK_DEV_INTEGRITY",
+    "object": "t10-pi.o"
+   }
+  },
+  {
+   "path": "fs/Kconfig",
+   "dir": "fs",
+   "lines": 431,
+   "bytes": 10854,
+   "language": "kconfig",
+   "maintainers": [
+    12
+   ]
+  },
+  {
+   "path": "fs/Kconfig.binfmt",
+   "dir": "fs",
+   "lines": 210,
+   "bytes": 7467,
+   "language": "kconfig",
+   "maintainers": [
+    8,
+    12
+   ]
+  },
+  {
+   "path": "fs/Makefile",
+   "dir": "fs",
+   "lines": 129,
+   "bytes": 4434,
+   "language": "makefile",
+   "maintainers": [
+    12
+   ]
+  },
+  {
+   "path": "fs/aio.c",
+   "dir": "fs",
+   "lines": 2513,
+   "bytes": 64549,
+   "language": "c",
+   "maintainers": [
+    0,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "AIO",
+    "object": "aio.o"
+   }
+  },
+  {
+   "path": "fs/anon_inodes.c",
+   "dir": "fs",
+   "lines": 358,
+   "bytes": 11182,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "anon_inodes.o"
+   }
+  },
+  {
+   "path": "fs/attr.c",
+   "dir": "fs",
+   "lines": 567,
+   "bytes": 17561,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "attr.o"
+   }
+  },
+  {
+   "path": "fs/backing-file.c",
+   "dir": "fs",
+   "lines": 413,
+   "bytes": 10446,
+   "language": "c",
+   "maintainers": [
+    15,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "FS_STACK",
+    "object": "backing-file.o"
+   }
+  },
+  {
+   "path": "fs/bad_inode.c",
+   "dir": "fs",
+   "lines": 251,
+   "bytes": 5846,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "bad_inode.o"
+   }
+  },
+  {
+   "path": "fs/binfmt_elf.c",
+   "dir": "fs",
+   "lines": 2146,
+   "bytes": 58428,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BINFMT_ELF",
+    "object": "binfmt_elf.o"
+   }
+  },
+  {
+   "path": "fs/binfmt_elf_fdpic.c",
+   "dir": "fs",
+   "lines": 1674,
+   "bytes": 44978,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BINFMT_ELF_FDPIC",
+    "object": "binfmt_elf_fdpic.o"
+   }
+  },
+  {
+   "path": "fs/binfmt_flat.c",
+   "dir": "fs",
+   "lines": 946,
+   "bytes": 26481,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BINFMT_FLAT",
+    "object": "binfmt_flat.o"
+   }
+  },
+  {
+   "path": "fs/binfmt_misc.c",
+   "dir": "fs",
+   "lines": 1700,
+   "bytes": 48619,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BINFMT_MISC",
+    "object": "binfmt_misc.o"
+   }
+  },
+  {
+   "path": "fs/binfmt_misc_bpf.c",
+   "dir": "fs",
+   "lines": 463,
+   "bytes": 13217,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BINFMT_MISC_BPF",
+    "object": "binfmt_misc_bpf.o"
+   }
+  },
+  {
+   "path": "fs/binfmt_script.c",
+   "dir": "fs",
+   "lines": 159,
+   "bytes": 4358,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BINFMT_SCRIPT",
+    "object": "binfmt_script.o"
+   }
+  },
+  {
+   "path": "fs/bpf_fs_kfuncs.c",
+   "dir": "fs",
+   "lines": 598,
+   "bytes": 17978,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BPF_LSM",
+    "object": "bpf_fs_kfuncs.o"
+   }
+  },
+  {
+   "path": "fs/buffer.c",
+   "dir": "fs",
+   "lines": 3018,
+   "bytes": 80336,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BUFFER_HEAD",
+    "object": "buffer.o"
+   }
+  },
+  {
+   "path": "fs/char_dev.c",
+   "dir": "fs",
+   "lines": 691,
+   "bytes": 17074,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "char_dev.o"
+   }
+  },
+  {
+   "path": "fs/compat_binfmt_elf.c",
+   "dir": "fs",
+   "lines": 154,
+   "bytes": 4104,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "COMPAT_BINFMT_ELF",
+    "object": "compat_binfmt_elf.o"
+   }
+  },
+  {
+   "path": "fs/coredump.c",
+   "dir": "fs",
+   "lines": 2024,
+   "bytes": 53111,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "COREDUMP",
+    "object": "coredump.o"
+   }
+  },
+  {
+   "path": "fs/d_path.c",
+   "dir": "fs",
+   "lines": 450,
+   "bytes": 11791,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "d_path.o"
+   }
+  },
+  {
+   "path": "fs/dax.c",
+   "dir": "fs",
+   "lines": 2275,
+   "bytes": 62063,
+   "language": "c",
+   "maintainers": [
+    11,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "FS_DAX",
+    "object": "dax.o"
+   }
+  },
+  {
+   "path": "fs/dcache.c",
+   "dir": "fs",
+   "lines": 3726,
+   "bytes": 104714,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "dcache.o"
+   }
+  },
+  {
+   "path": "fs/direct-io.c",
+   "dir": "fs",
+   "lines": 1316,
+   "bytes": 39024,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "LEGACY_DIRECT_IO",
+    "object": "direct-io.o"
+   }
+  },
+  {
+   "path": "fs/drop_caches.c",
+   "dir": "fs",
+   "lines": 98,
+   "bytes": 2403,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "SYSCTL",
+    "object": "drop_caches.o"
+   }
+  },
+  {
+   "path": "fs/eventfd.c",
+   "dir": "fs",
+   "lines": 423,
+   "bytes": 11428,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "EVENTFD",
+    "object": "eventfd.o"
+   }
+  },
+  {
+   "path": "fs/eventpoll.c",
+   "dir": "fs",
+   "lines": 3044,
+   "bytes": 85165,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "EPOLL",
+    "object": "eventpoll.o"
+   }
+  },
+  {
+   "path": "fs/exec.c",
+   "dir": "fs",
+   "lines": 2116,
+   "bytes": 54010,
+   "language": "c",
+   "maintainers": [
+    8,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "exec.o"
+   }
+  },
+  {
+   "path": "fs/ext4/.kunitconfig",
+   "dir": "fs/ext4",
+   "lines": 10,
+   "bytes": 202,
+   "language": "other",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/Kconfig",
+   "dir": "fs/ext4",
+   "lines": 92,
+   "bytes": 3221,
+   "language": "kconfig",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/Makefile",
+   "dir": "fs/ext4",
+   "lines": 31,
+   "bytes": 1178,
+   "language": "makefile",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/acl.c",
+   "dir": "fs/ext4",
+   "lines": 304,
+   "bytes": 6847,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS_POSIX_ACL",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/acl.h",
+   "dir": "fs/ext4",
+   "lines": 74,
+   "bytes": 1623,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/balloc-test.c",
+   "dir": "fs/ext4",
+   "lines": 2403,
+   "bytes": 79629,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/balloc.c",
+   "dir": "fs/ext4",
+   "lines": 1016,
+   "bytes": 30298,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/bitmap.c",
+   "dir": "fs/ext4",
+   "lines": 104,
+   "bytes": 3004,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/block_validity-test.c",
+   "dir": "fs/ext4",
+   "lines": 1598,
+   "bytes": 47984,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/block_validity.c",
+   "dir": "fs/ext4",
+   "lines": 379,
+   "bytes": 10027,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/crypto.c",
+   "dir": "fs/ext4",
+   "lines": 261,
+   "bytes": 7023,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "FS_ENCRYPTION",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/dir-test.c",
+   "dir": "fs/ext4",
+   "lines": 995,
+   "bytes": 33125,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/dir.c",
+   "dir": "fs/ext4",
+   "lines": 747,
+   "bytes": 20153,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/ext4.h",
+   "dir": "fs/ext4",
+   "lines": 4417,
+   "bytes": 159706,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/ext4_extents.h",
+   "dir": "fs/ext4",
+   "lines": 302,
+   "bytes": 10178,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/ext4_jbd2.c",
+   "dir": "fs/ext4",
+   "lines": 470,
+   "bytes": 13147,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/ext4_jbd2.h",
+   "dir": "fs/ext4",
+   "lines": 462,
+   "bytes": 15402,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/extents-test.c",
+   "dir": "fs/ext4",
+   "lines": 3557,
+   "bytes": 120851,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/extents.c",
+   "dir": "fs/ext4",
+   "lines": 6615,
+   "bytes": 186345,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/extents_status-test.c",
+   "dir": "fs/ext4",
+   "lines": 1646,
+   "bytes": 52904,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/extents_status.c",
+   "dir": "fs/ext4",
+   "lines": 2441,
+   "bytes": 70555,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/extents_status.h",
+   "dir": "fs/ext4",
+   "lines": 255,
+   "bytes": 8199,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/fast_commit-test.c",
+   "dir": "fs/ext4",
+   "lines": 2714,
+   "bytes": 91639,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/fast_commit.c",
+   "dir": "fs/ext4",
+   "lines": 2961,
+   "bytes": 86687,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/fast_commit.h",
+   "dir": "fs/ext4",
+   "lines": 189,
+   "bytes": 4333,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/file.c",
+   "dir": "fs/ext4",
+   "lines": 1091,
+   "bytes": 30239,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/fsmap-test.c",
+   "dir": "fs/ext4",
+   "lines": 796,
+   "bytes": 27050,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/fsmap.c",
+   "dir": "fs/ext4",
+   "lines": 795,
+   "bytes": 22370,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/fsmap.h",
+   "dir": "fs/ext4",
+   "lines": 56,
+   "bytes": 2042,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/fsync.c",
+   "dir": "fs/ext4",
+   "lines": 176,
+   "bytes": 4747,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/hash-test.c",
+   "dir": "fs/ext4",
+   "lines": 570,
+   "bytes": 15264,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/hash.c",
+   "dir": "fs/ext4",
+   "lines": 347,
+   "bytes": 7882,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/ialloc-test.c",
+   "dir": "fs/ext4",
+   "lines": 2731,
+   "bytes": 93267,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/ialloc.c",
+   "dir": "fs/ext4",
+   "lines": 1781,
+   "bytes": 50730,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/indirect-test.c",
+   "dir": "fs/ext4",
+   "lines": 1293,
+   "bytes": 40465,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/indirect.c",
+   "dir": "fs/ext4",
+   "lines": 1505,
+   "bytes": 45186,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/inline-test.c",
+   "dir": "fs/ext4",
+   "lines": 1868,
+   "bytes": 61265,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/inline.c",
+   "dir": "fs/ext4",
+   "lines": 2070,
+   "bytes": 53219,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/inode-test.c",
+   "dir": "fs/ext4",
+   "lines": 3785,
+   "bytes": 130496,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/inode.c",
+   "dir": "fs/ext4",
+   "lines": 8158,
+   "bytes": 245458,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/ioctl-test.c",
+   "dir": "fs/ext4",
+   "lines": 1198,
+   "bytes": 38683,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/ioctl.c",
+   "dir": "fs/ext4",
+   "lines": 2140,
+   "bytes": 58505,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/mballoc-test.c",
+   "dir": "fs/ext4",
+   "lines": 2918,
+   "bytes": 92429,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/mballoc.c",
+   "dir": "fs/ext4",
+   "lines": 7459,
+   "bytes": 215154,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/mballoc.h",
+   "dir": "fs/ext4",
+   "lines": 343,
+   "bytes": 10925,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/migrate-test.c",
+   "dir": "fs/ext4",
+   "lines": 1384,
+   "bytes": 44419,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/migrate.c",
+   "dir": "fs/ext4",
+   "lines": 716,
+   "bytes": 19059,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/mmp-test.c",
+   "dir": "fs/ext4",
+   "lines": 661,
+   "bytes": 19958,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/mmp.c",
+   "dir": "fs/ext4",
+   "lines": 466,
+   "bytes": 12398,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/move_extent-test.c",
+   "dir": "fs/ext4",
+   "lines": 1023,
+   "bytes": 31799,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/move_extent.c",
+   "dir": "fs/ext4",
+   "lines": 691,
+   "bytes": 20039,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/namei-test.c",
+   "dir": "fs/ext4",
+   "lines": 2349,
+   "bytes": 77465,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/namei.c",
+   "dir": "fs/ext4",
+   "lines": 4266,
+   "bytes": 115603,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/namei.h",
+   "dir": "fs/ext4",
+   "lines": 213,
+   "bytes": 6295,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/orphan-test.c",
+   "dir": "fs/ext4",
+   "lines": 2372,
+   "bytes": 79946,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/orphan.c",
+   "dir": "fs/ext4",
+   "lines": 680,
+   "bytes": 19939,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/page-io.c",
+   "dir": "fs/ext4",
+   "lines": 763,
+   "bytes": 22423,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/readpage.c",
+   "dir": "fs/ext4",
+   "lines": 386,
+   "bytes": 10211,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/resize-test.c",
+   "dir": "fs/ext4",
+   "lines": 1336,
+   "bytes": 42929,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/resize.c",
+   "dir": "fs/ext4",
+   "lines": 2248,
+   "bytes": 67216,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/super-test.c",
+   "dir": "fs/ext4",
+   "lines": 1345,
+   "bytes": 47685,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/super.c",
+   "dir": "fs/ext4",
+   "lines": 7970,
+   "bytes": 227417,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/symlink.c",
+   "dir": "fs/ext4",
+   "lines": 136,
+   "bytes": 3257,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/sysfs-test.c",
+   "dir": "fs/ext4",
+   "lines": 679,
+   "bytes": 19104,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/sysfs.c",
+   "dir": "fs/ext4",
+   "lines": 753,
+   "bytes": 21163,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/truncate.h",
+   "dir": "fs/ext4",
+   "lines": 52,
+   "bytes": 1551,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/verity.c",
+   "dir": "fs/ext4",
+   "lines": 369,
+   "bytes": 10616,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "FS_VERITY",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/xattr-test.c",
+   "dir": "fs/ext4",
+   "lines": 1825,
+   "bytes": 59837,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_KUNIT_TESTS",
+    "object": "ext4-test.o"
+   }
+  },
+  {
+   "path": "fs/ext4/xattr.c",
+   "dir": "fs/ext4",
+   "lines": 3304,
+   "bytes": 89270,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/xattr.h",
+   "dir": "fs/ext4",
+   "lines": 233,
+   "bytes": 8307,
+   "language": "c-header",
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "fs/ext4/xattr_hurd.c",
+   "dir": "fs/ext4",
+   "lines": 56,
+   "bytes": 1456,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/xattr_security.c",
+   "dir": "fs/ext4",
+   "lines": 70,
+   "bytes": 1844,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS_SECURITY",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/xattr_trusted.c",
+   "dir": "fs/ext4",
+   "lines": 51,
+   "bytes": 1340,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/ext4/xattr_user.c",
+   "dir": "fs/ext4",
+   "lines": 54,
+   "bytes": 1391,
+   "language": "c",
+   "maintainers": [
+    9
+   ],
+   "kbuild": {
+    "makefile": "fs/ext4/Makefile",
+    "condition": "EXT4_FS",
+    "object": "ext4.o"
+   }
+  },
+  {
+   "path": "fs/failfs.c",
+   "dir": "fs",
+   "lines": 166,
+   "bytes": 4026,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "failfs.o"
+   }
+  },
+  {
+   "path": "fs/fcntl.c",
+   "dir": "fs",
+   "lines": 1186,
+   "bytes": 27170,
+   "language": "c",
+   "maintainers": [
+    10,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fcntl.o"
+   }
+  },
+  {
+   "path": "fs/fhandle.c",
+   "dir": "fs",
+   "lines": 488,
+   "bytes": 13993,
+   "language": "c",
+   "maintainers": [
+    13,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "FHANDLE",
+    "object": "fhandle.o"
+   }
+  },
+  {
+   "path": "fs/file.c",
+   "dir": "fs",
+   "lines": 1689,
+   "bytes": 45299,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "file.o"
+   }
+  },
+  {
+   "path": "fs/file_attr.c",
+   "dir": "fs",
+   "lines": 491,
+   "bytes": 12673,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "file_attr.o"
+   }
+  },
+  {
+   "path": "fs/file_table.c",
+   "dir": "fs",
+   "lines": 668,
+   "bytes": 17140,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "file_table.o"
+   }
+  },
+  {
+   "path": "fs/filesystems.c",
+   "dir": "fs",
+   "lines": 413,
+   "bytes": 9766,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "filesystems.o"
+   }
+  },
+  {
+   "path": "fs/fs-writeback.c",
+   "dir": "fs",
+   "lines": 3124,
+   "bytes": 92208,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fs-writeback.o"
+   }
+  },
+  {
+   "path": "fs/fs_context.c",
+   "dir": "fs",
+   "lines": 572,
+   "bytes": 14774,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fs_context.o"
+   }
+  },
+  {
+   "path": "fs/fs_dirent.c",
+   "dir": "fs",
+   "lines": 105,
+   "bytes": 2606,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fs_dirent.o"
+   }
+  },
+  {
+   "path": "fs/fs_parser.c",
+   "dir": "fs",
+   "lines": 390,
+   "bytes": 10752,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fs_parser.o"
+   }
+  },
+  {
+   "path": "fs/fs_pin.c",
+   "dir": "fs",
+   "lines": 111,
+   "bytes": 2383,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fs_pin.o"
+   }
+  },
+  {
+   "path": "fs/fs_struct.c",
+   "dir": "fs",
+   "lines": 252,
+   "bytes": 6208,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fs_struct.o"
+   }
+  },
+  {
+   "path": "fs/fserror.c",
+   "dir": "fs",
+   "lines": 194,
+   "bytes": 5692,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fserror.o"
+   }
+  },
+  {
+   "path": "fs/fsopen.c",
+   "dir": "fs",
+   "lines": 494,
+   "bytes": 11785,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "fsopen.o"
+   }
+  },
+  {
+   "path": "fs/init.c",
+   "dir": "fs",
+   "lines": 218,
+   "bytes": 4957,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "init.o"
+   }
+  },
+  {
+   "path": "fs/inode.c",
+   "dir": "fs",
+   "lines": 3138,
+   "bytes": 88093,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "inode.o"
+   }
+  },
+  {
+   "path": "fs/internal.h",
+   "dir": "fs",
+   "lines": 369,
+   "bytes": 12050,
+   "language": "c-header",
+   "maintainers": [
+    12
+   ]
+  },
+  {
+   "path": "fs/ioctl.c",
+   "dir": "fs",
+   "lines": 703,
+   "bytes": 17410,
+   "language": "c",
+   "maintainers": [
+    25,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "ioctl.o"
+   }
+  },
+  {
+   "path": "fs/kernel_read_file.c",
+   "dir": "fs",
+   "lines": 180,
+   "bytes": 4345,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "kernel_read_file.o"
+   }
+  },
+  {
+   "path": "fs/libfs.c",
+   "dir": "fs",
+   "lines": 2290,
+   "bytes": 62771,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "libfs.o"
+   }
+  },
+  {
+   "path": "fs/locks.c",
+   "dir": "fs",
+   "lines": 3163,
+   "bytes": 85066,
+   "language": "c",
+   "maintainers": [
+    10,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "FILE_LOCKING",
+    "object": "locks.o"
+   }
+  },
+  {
+   "path": "fs/mbcache.c",
+   "dir": "fs",
+   "lines": 444,
+   "bytes": 12793,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "FS_MBCACHE",
+    "object": "mbcache.o"
+   }
+  },
+  {
+   "path": "fs/mnt_idmapping.c",
+   "dir": "fs",
+   "lines": 394,
+   "bytes": 10949,
+   "language": "c",
+   "maintainers": [
+    14,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "mnt_idmapping.o"
+   }
+  },
+  {
+   "path": "fs/mount.h",
+   "dir": "fs",
+   "lines": 288,
+   "bytes": 8710,
+   "language": "c-header",
+   "maintainers": [
+    12
+   ]
+  },
+  {
+   "path": "fs/mpage.c",
+   "dir": "fs",
+   "lines": 693,
+   "bytes": 19583,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "BUFFER_HEAD",
+    "object": "mpage.o"
+   }
+  },
+  {
+   "path": "fs/namei.c",
+   "dir": "fs",
+   "lines": 6599,
+   "bytes": 183907,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "namei.o"
+   }
+  },
+  {
+   "path": "fs/namespace.c",
+   "dir": "fs",
+   "lines": 6787,
+   "bytes": 177742,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "namespace.o"
+   }
+  },
+  {
+   "path": "fs/nsfs.c",
+   "dir": "fs",
+   "lines": 713,
+   "bytes": 17562,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "nsfs.o"
+   }
+  },
+  {
+   "path": "fs/nullfs.c",
+   "dir": "fs",
+   "lines": 186,
+   "bytes": 4650,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "nullfs.o"
+   }
+  },
+  {
+   "path": "fs/open.c",
+   "dir": "fs",
+   "lines": 1671,
+   "bytes": 42099,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "open.o"
+   }
+  },
+  {
+   "path": "fs/pidfs.c",
+   "dir": "fs",
+   "lines": 1265,
+   "bytes": 33454,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "pidfs.o"
+   }
+  },
+  {
+   "path": "fs/pipe.c",
+   "dir": "fs",
+   "lines": 1592,
+   "bytes": 39279,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "pipe.o"
+   }
+  },
+  {
+   "path": "fs/pnode.c",
+   "dir": "fs",
+   "lines": 759,
+   "bytes": 19624,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "pnode.o"
+   }
+  },
+  {
+   "path": "fs/pnode.h",
+   "dir": "fs",
+   "lines": 65,
+   "bytes": 2182,
+   "language": "c-header",
+   "maintainers": [
+    12
+   ]
+  },
+  {
+   "path": "fs/posix_acl.c",
+   "dir": "fs",
+   "lines": 1303,
+   "bytes": 32194,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "FS_POSIX_ACL",
+    "object": "posix_acl.o"
+   }
+  },
+  {
+   "path": "fs/proc_namespace.c",
+   "dir": "fs",
+   "lines": 337,
+   "bytes": 7967,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "PROC_FS",
+    "object": "proc_namespace.o"
+   }
+  },
+  {
+   "path": "fs/read_write.c",
+   "dir": "fs",
+   "lines": 1817,
+   "bytes": 44937,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "read_write.o"
+   }
+  },
+  {
+   "path": "fs/readdir.c",
+   "dir": "fs",
+   "lines": 578,
+   "bytes": 15649,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "readdir.o"
+   }
+  },
+  {
+   "path": "fs/remap_range.c",
+   "dir": "fs",
+   "lines": 567,
+   "bytes": 14419,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "remap_range.o"
+   }
+  },
+  {
+   "path": "fs/select.c",
+   "dir": "fs",
+   "lines": 1438,
+   "bytes": 35573,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "select.o"
+   }
+  },
+  {
+   "path": "fs/seq_file.c",
+   "dir": "fs",
+   "lines": 1143,
+   "bytes": 26188,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "seq_file.o"
+   }
+  },
+  {
+   "path": "fs/signalfd.c",
+   "dir": "fs",
+   "lines": 367,
+   "bytes": 9227,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "SIGNALFD",
+    "object": "signalfd.o"
+   }
+  },
+  {
+   "path": "fs/splice.c",
+   "dir": "fs",
+   "lines": 1954,
+   "bytes": 45501,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "splice.o"
+   }
+  },
+  {
+   "path": "fs/stack.c",
+   "dir": "fs",
+   "lines": 76,
+   "bytes": 2660,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "stack.o"
+   }
+  },
+  {
+   "path": "fs/stat.c",
+   "dir": "fs",
+   "lines": 972,
+   "bytes": 27312,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "stat.o"
+   }
+  },
+  {
+   "path": "fs/statfs.c",
+   "dir": "fs",
+   "lines": 405,
+   "bytes": 9936,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "statfs.o"
+   }
+  },
+  {
+   "path": "fs/super.c",
+   "dir": "fs",
+   "lines": 2402,
+   "bytes": 67390,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "super.o"
+   }
+  },
+  {
+   "path": "fs/sync.c",
+   "dir": "fs",
+   "lines": 380,
+   "bytes": 10435,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "sync.o"
+   }
+  },
+  {
+   "path": "fs/sysctls.c",
+   "dir": "fs",
+   "lines": 37,
+   "bytes": 790,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "SYSCTL",
+    "object": "sysctls.o"
+   }
+  },
+  {
+   "path": "fs/timerfd.c",
+   "dir": "fs",
+   "lines": 621,
+   "bytes": 15009,
+   "language": "c",
+   "maintainers": [
+    58,
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "TIMERFD",
+    "object": "timerfd.o"
+   }
+  },
+  {
+   "path": "fs/utimes.c",
+   "dir": "fs",
+   "lines": 294,
+   "bytes": 7863,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "utimes.o"
+   }
+  },
+  {
+   "path": "fs/xattr.c",
+   "dir": "fs",
+   "lines": 1761,
+   "bytes": 46772,
+   "language": "c",
+   "maintainers": [
+    12
+   ],
+   "kbuild": {
+    "makefile": "fs/Makefile",
+    "condition": "y",
+    "object": "xattr.o"
+   }
+  },
+  {
+   "path": "mm/Kconfig",
+   "dir": "mm",
+   "lines": 1536,
+   "bytes": 48524,
+   "language": "kconfig",
+   "maintainers": [
+    32,
+    29
+   ]
+  },
+  {
+   "path": "mm/Kconfig.debug",
+   "dir": "mm",
+   "lines": 309,
+   "bytes": 11634,
+   "language": "kconfig",
+   "maintainers": [
+    29
+   ]
+  },
+  {
+   "path": "mm/Makefile",
+   "dir": "mm",
+   "lines": 151,
+   "bytes": 5507,
+   "language": "makefile",
+   "maintainers": [
+    29
+   ]
+  },
+  {
+   "path": "mm/alloc_tag.c",
+   "dir": "mm",
+   "lines": 1367,
+   "bytes": 36404,
+   "language": "c",
+   "maintainers": [
+    30,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEM_ALLOC_PROFILING",
+    "object": "alloc_tag.o"
+   }
+  },
+  {
+   "path": "mm/arch_numa.c",
+   "dir": "mm",
+   "lines": 383,
+   "bytes": 8708,
+   "language": "c",
+   "maintainers": [
+    28,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "GENERIC_ARCH_NUMA",
+    "object": "arch_numa.o"
+   }
+  },
+  {
+   "path": "mm/backing-dev.c",
+   "dir": "mm",
+   "lines": 1225,
+   "bytes": 30438,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "backing-dev.o"
+   }
+  },
+  {
+   "path": "mm/balloon.c",
+   "dir": "mm",
+   "lines": 344,
+   "bytes": 10662,
+   "language": "c",
+   "maintainers": [
+    31,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "BALLOON",
+    "object": "balloon.o"
+   }
+  },
+  {
+   "path": "mm/bpf_memcontrol.c",
+   "dir": "mm",
+   "lines": 256,
+   "bytes": 7366,
+   "language": "c",
+   "maintainers": [
+    3,
+    29
+   ]
+  },
+  {
+   "path": "mm/char-mem.c",
+   "dir": "mm",
+   "lines": 787,
+   "bytes": 17192,
+   "language": "c",
+   "maintainers": [
+    53,
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "char-mem.o"
+   }
+  },
+  {
+   "path": "mm/cma.c",
+   "dir": "mm",
+   "lines": 1159,
+   "bytes": 30310,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "CMA",
+    "object": "cma.o"
+   }
+  },
+  {
+   "path": "mm/cma.h",
+   "dir": "mm",
+   "lines": 107,
+   "bytes": 2889,
+   "language": "c-header",
+   "maintainers": [
+    40,
+    29
+   ]
+  },
+  {
+   "path": "mm/cma_debug.c",
+   "dir": "mm",
+   "lines": 213,
+   "bytes": 4988,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "CMA_DEBUGFS",
+    "object": "cma_debug.o"
+   }
+  },
+  {
+   "path": "mm/cma_sysfs.c",
+   "dir": "mm",
+   "lines": 151,
+   "bytes": 3495,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "CMA_SYSFS",
+    "object": "cma_sysfs.o"
+   }
+  },
+  {
+   "path": "mm/collapse.h",
+   "dir": "mm",
+   "lines": 121,
+   "bytes": 3085,
+   "language": "c-header",
+   "maintainers": [
+    51,
+    29
+   ]
+  },
+  {
+   "path": "mm/compaction.c",
+   "dir": "mm",
+   "lines": 3366,
+   "bytes": 95702,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "compaction.o"
+   }
+  },
+  {
+   "path": "mm/damon/Kconfig",
+   "dir": "mm/damon",
+   "lines": 124,
+   "bytes": 3795,
+   "language": "kconfig",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/Makefile",
+   "dir": "mm/damon",
+   "lines": 9,
+   "bytes": 393,
+   "language": "makefile",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/core.c",
+   "dir": "mm/damon",
+   "lines": 4330,
+   "bytes": 115498,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/lru_sort.c",
+   "dir": "mm/damon",
+   "lines": 550,
+   "bytes": 14892,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/modules-common.c",
+   "dir": "mm/damon",
+   "lines": 40,
+   "bytes": 824,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/modules-common.h",
+   "dir": "mm/damon",
+   "lines": 47,
+   "bytes": 1758,
+   "language": "c-header",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/ops-common.c",
+   "dir": "mm/damon",
+   "lines": 578,
+   "bytes": 13788,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/ops-common.h",
+   "dir": "mm/damon",
+   "lines": 35,
+   "bytes": 1245,
+   "language": "c-header",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/paddr.c",
+   "dir": "mm/damon",
+   "lines": 479,
+   "bytes": 11807,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/reclaim.c",
+   "dir": "mm/damon",
+   "lines": 473,
+   "bytes": 12435,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/stat.c",
+   "dir": "mm/damon",
+   "lines": 330,
+   "bytes": 8254,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/sysfs-common.c",
+   "dir": "mm/damon",
+   "lines": 145,
+   "bytes": 3218,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/sysfs-common.h",
+   "dir": "mm/damon",
+   "lines": 61,
+   "bytes": 1623,
+   "language": "c-header",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/sysfs-schemes.c",
+   "dir": "mm/damon",
+   "lines": 3206,
+   "bytes": 83098,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/sysfs.c",
+   "dir": "mm/damon",
+   "lines": 3059,
+   "bytes": 75271,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/tests/.kunitconfig",
+   "dir": "mm/damon/tests",
+   "lines": 18,
+   "bytes": 357,
+   "language": "other",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/tests/core-kunit.h",
+   "dir": "mm/damon/tests",
+   "lines": 2539,
+   "bytes": 70253,
+   "language": "c-header",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/tests/sysfs-kunit.h",
+   "dir": "mm/damon/tests",
+   "lines": 119,
+   "bytes": 2818,
+   "language": "c-header",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/tests/vaddr-kunit.h",
+   "dir": "mm/damon/tests",
+   "lines": 286,
+   "bytes": 10068,
+   "language": "c-header",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/vaddr.c",
+   "dir": "mm/damon",
+   "lines": 1177,
+   "bytes": 28800,
+   "language": "c",
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/debug.c",
+   "dir": "mm",
+   "lines": 361,
+   "bytes": 9137,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "debug.o"
+   }
+  },
+  {
+   "path": "mm/debug_page_alloc.c",
+   "dir": "mm",
+   "lines": 51,
+   "bytes": 1415,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DEBUG_PAGEALLOC",
+    "object": "debug_page_alloc.o"
+   }
+  },
+  {
+   "path": "mm/debug_page_ref.c",
+   "dir": "mm",
+   "lines": 55,
+   "bytes": 1414,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DEBUG_PAGE_REF",
+    "object": "debug_page_ref.o"
+   }
+  },
+  {
+   "path": "mm/debug_vm_pgtable.c",
+   "dir": "mm",
+   "lines": 1371,
+   "bytes": 39538,
+   "language": "c",
+   "maintainers": [
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DEBUG_VM_PGTABLE",
+    "object": "debug_vm_pgtable.o"
+   }
+  },
+  {
+   "path": "mm/dmapool.c",
+   "dir": "mm",
+   "lines": 527,
+   "bytes": 13512,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HAS_DMA",
+    "object": "dmapool.o"
+   }
+  },
+  {
+   "path": "mm/dmapool_test.c",
+   "dir": "mm",
+   "lines": 149,
+   "bytes": 3030,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DMAPOOL_TEST",
+    "object": "dmapool_test.o"
+   }
+  },
+  {
+   "path": "mm/early_ioremap.c",
+   "dir": "mm",
+   "lines": 315,
+   "bytes": 7179,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "GENERIC_EARLY_IOREMAP",
+    "object": "early_ioremap.o"
+   }
+  },
+  {
+   "path": "mm/execmem.c",
+   "dir": "mm",
+   "lines": 591,
+   "bytes": 14589,
+   "language": "c",
+   "maintainers": [
+    33,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "EXECMEM",
+    "object": "execmem.o"
+   }
+  },
+  {
+   "path": "mm/fadvise.c",
+   "dir": "mm",
+   "lines": 224,
+   "bytes": 5616,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "fadvise.o"
+   }
+  },
+  {
+   "path": "mm/fail_page_alloc.c",
+   "dir": "mm",
+   "lines": 69,
+   "bytes": 1750,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "FAIL_PAGE_ALLOC",
+    "object": "fail_page_alloc.o"
+   }
+  },
+  {
+   "path": "mm/failslab.c",
+   "dir": "mm",
+   "lines": 76,
+   "bytes": 1785,
+   "language": "c",
+   "maintainers": [
+    49,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "FAILSLAB",
+    "object": "failslab.o"
+   }
+  },
+  {
+   "path": "mm/filemap.c",
+   "dir": "mm",
+   "lines": 4848,
+   "bytes": 140938,
+   "language": "c",
+   "maintainers": [
+    55,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "filemap.o"
+   }
+  },
+  {
+   "path": "mm/folio-compat.c",
+   "dir": "mm",
+   "lines": 88,
+   "bytes": 2156,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "folio-compat.o"
+   }
+  },
+  {
+   "path": "mm/folio.c",
+   "dir": "mm",
+   "lines": 1186,
+   "bytes": 33938,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "folio.o"
+   }
+  },
+  {
+   "path": "mm/gup.c",
+   "dir": "mm",
+   "lines": 3626,
+   "bytes": 105740,
+   "language": "c",
+   "maintainers": [
+    34,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "gup.o"
+   }
+  },
+  {
+   "path": "mm/gup_test.c",
+   "dir": "mm",
+   "lines": 429,
+   "bytes": 9915,
+   "language": "c",
+   "maintainers": [
+    34,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "GUP_TEST",
+    "object": "gup_test.o"
+   }
+  },
+  {
+   "path": "mm/gup_test.h",
+   "dir": "mm",
+   "lines": 45,
+   "bytes": 1261,
+   "language": "c-header",
+   "maintainers": [
+    34,
+    29
+   ]
+  },
+  {
+   "path": "mm/highmem.c",
+   "dir": "mm",
+   "lines": 826,
+   "bytes": 20857,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "highmem.o"
+   }
+  },
+  {
+   "path": "mm/hmm.c",
+   "dir": "mm",
+   "lines": 1041,
+   "bytes": 30684,
+   "language": "c",
+   "maintainers": [
+    17,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HMM_MIRROR",
+    "object": "hmm.o"
+   }
+  },
+  {
+   "path": "mm/huge_memory.c",
+   "dir": "mm",
+   "lines": 5354,
+   "bytes": 149508,
+   "language": "c",
+   "maintainers": [
+    51,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "TRANSPARENT_HUGEPAGE",
+    "object": "huge_memory.o"
+   }
+  },
+  {
+   "path": "mm/hugetlb.c",
+   "dir": "mm",
+   "lines": 7642,
+   "bytes": 221126,
+   "language": "c",
+   "maintainers": [
+    18,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HUGETLBFS",
+    "object": "hugetlb.o"
+   }
+  },
+  {
+   "path": "mm/hugetlb_cgroup.c",
+   "dir": "mm",
+   "lines": 956,
+   "bytes": 24815,
+   "language": "c",
+   "maintainers": [
+    18,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "CGROUP_HUGETLB",
+    "object": "hugetlb_cgroup.o"
+   }
+  },
+  {
+   "path": "mm/hugetlb_cma.c",
+   "dir": "mm",
+   "lines": 411,
+   "bytes": 10066,
+   "language": "c",
+   "maintainers": [
+    18,
+    29
+   ]
+  },
+  {
+   "path": "mm/hugetlb_cma.h",
+   "dir": "mm",
+   "lines": 52,
+   "bytes": 1189,
+   "language": "c-header",
+   "maintainers": [
+    18,
+    29
+   ]
+  },
+  {
+   "path": "mm/hugetlb_internal.h",
+   "dir": "mm",
+   "lines": 117,
+   "bytes": 3554,
+   "language": "c-header",
+   "maintainers": [
+    18,
+    29
+   ]
+  },
+  {
+   "path": "mm/hugetlb_sysctl.c",
+   "dir": "mm",
+   "lines": 145,
+   "bytes": 3392,
+   "language": "c",
+   "maintainers": [
+    18,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HUGETLBFS",
+    "object": "hugetlb_sysctl.o"
+   }
+  },
+  {
+   "path": "mm/hugetlb_sysfs.c",
+   "dir": "mm",
+   "lines": 501,
+   "bytes": 11983,
+   "language": "c",
+   "maintainers": [
+    18,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HUGETLBFS",
+    "object": "hugetlb_sysfs.o"
+   }
+  },
+  {
+   "path": "mm/hugetlb_vmemmap.c",
+   "dir": "mm",
+   "lines": 717,
+   "bytes": 20808,
+   "language": "c",
+   "maintainers": [
+    18,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HUGETLB_PAGE_OPTIMIZE_VMEMMAP",
+    "object": "hugetlb_vmemmap.o"
+   }
+  },
+  {
+   "path": "mm/hugetlb_vmemmap.h",
+   "dir": "mm",
+   "lines": 88,
+   "bytes": 2722,
+   "language": "c-header",
+   "maintainers": [
+    18,
+    29
+   ]
+  },
+  {
+   "path": "mm/hwpoison-inject.c",
+   "dir": "mm",
+   "lines": 205,
+   "bytes": 5175,
+   "language": "c",
+   "maintainers": [
+    19,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HWPOISON_INJECT",
+    "object": "hwpoison-inject.o"
+   }
+  },
+  {
+   "path": "mm/init-mm.c",
+   "dir": "mm",
+   "lines": 58,
+   "bytes": 1933,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "init-mm.o"
+   }
+  },
+  {
+   "path": "mm/internal.h",
+   "dir": "mm",
+   "lines": 1698,
+   "bytes": 52568,
+   "language": "c-header",
+   "maintainers": [
+    32,
+    29
+   ]
+  },
+  {
+   "path": "mm/interval_tree.c",
+   "dir": "mm",
+   "lines": 236,
+   "bytes": 7047,
+   "language": "c",
+   "maintainers": [
+    46,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "interval_tree.o"
+   }
+  },
+  {
+   "path": "mm/ioremap.c",
+   "dir": "mm",
+   "lines": 74,
+   "bytes": 1751,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "GENERIC_IOREMAP",
+    "object": "ioremap.o"
+   }
+  },
+  {
+   "path": "mm/kasan/Makefile",
+   "dir": "mm/kasan",
+   "lines": 61,
+   "bytes": 2537,
+   "language": "makefile",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/common.c",
+   "dir": "mm/kasan",
+   "lines": 644,
+   "bytes": 17510,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/generic.c",
+   "dir": "mm/kasan",
+   "lines": 603,
+   "bytes": 16622,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/hw_tags.c",
+   "dir": "mm/kasan",
+   "lines": 441,
+   "bytes": 11022,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/init.c",
+   "dir": "mm/kasan",
+   "lines": 496,
+   "bytes": 11176,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/kasan.h",
+   "dir": "mm/kasan",
+   "lines": 701,
+   "bytes": 21036,
+   "language": "c-header",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/kasan_test_c.c",
+   "dir": "mm/kasan",
+   "lines": 2436,
+   "bytes": 67168,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/kasan_test_rust.rs",
+   "dir": "mm/kasan",
+   "lines": 22,
+   "bytes": 592,
+   "language": "rust",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/quarantine.c",
+   "dir": "mm/kasan",
+   "lines": 424,
+   "bytes": 11316,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/report.c",
+   "dir": "mm/kasan",
+   "lines": 680,
+   "bytes": 18481,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/report_generic.c",
+   "dir": "mm/kasan",
+   "lines": 399,
+   "bytes": 10505,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/report_hw_tags.c",
+   "dir": "mm/kasan",
+   "lines": 71,
+   "bytes": 1767,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/report_sw_tags.c",
+   "dir": "mm/kasan",
+   "lines": 95,
+   "bytes": 2250,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/report_tags.c",
+   "dir": "mm/kasan",
+   "lines": 107,
+   "bytes": 2768,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/shadow.c",
+   "dir": "mm/kasan",
+   "lines": 706,
+   "bytes": 20035,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/sw_tags.c",
+   "dir": "mm/kasan",
+   "lines": 178,
+   "bytes": 5229,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan/tags.c",
+   "dir": "mm/kasan",
+   "lines": 148,
+   "bytes": 3723,
+   "language": "c",
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence/.kunitconfig",
+   "dir": "mm/kfence",
+   "lines": 6,
+   "bytes": 102,
+   "language": "other",
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence/Makefile",
+   "dir": "mm/kfence",
+   "lines": 8,
+   "bytes": 210,
+   "language": "makefile",
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence/core.c",
+   "dir": "mm/kfence",
+   "lines": 1337,
+   "bytes": 40612,
+   "language": "c",
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence/kfence.h",
+   "dir": "mm/kfence",
+   "lines": 157,
+   "bytes": 4801,
+   "language": "c-header",
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence/kfence_test.c",
+   "dir": "mm/kfence",
+   "lines": 874,
+   "bytes": 24497,
+   "language": "c",
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence/report.c",
+   "dir": "mm/kfence",
+   "lines": 375,
+   "bytes": 11527,
+   "language": "c",
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/khugepaged.c",
+   "dir": "mm",
+   "lines": 3345,
+   "bytes": 92206,
+   "language": "c",
+   "maintainers": [
+    51,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "TRANSPARENT_HUGEPAGE",
+    "object": "khugepaged.o"
+   }
+  },
+  {
+   "path": "mm/kmemleak.c",
+   "dir": "mm",
+   "lines": 2625,
+   "bytes": 75550,
+   "language": "c",
+   "maintainers": [
+    23,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DEBUG_KMEMLEAK",
+    "object": "kmemleak.o"
+   }
+  },
+  {
+   "path": "mm/kmsan/Makefile",
+   "dir": "mm/kmsan",
+   "lines": 34,
+   "bytes": 1169,
+   "language": "makefile",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/core.c",
+   "dir": "mm/kmsan",
+   "lines": 385,
+   "bytes": 11052,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/hooks.c",
+   "dir": "mm/kmsan",
+   "lines": 447,
+   "bytes": 12191,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/init.c",
+   "dir": "mm/kmsan",
+   "lines": 237,
+   "bytes": 6557,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/instrumentation.c",
+   "dir": "mm/kmsan",
+   "lines": 330,
+   "bytes": 10264,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/kmsan.h",
+   "dir": "mm/kmsan",
+   "lines": 187,
+   "bytes": 6001,
+   "language": "c-header",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/kmsan_test.c",
+   "dir": "mm/kmsan",
+   "lines": 813,
+   "bytes": 22764,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/report.c",
+   "dir": "mm/kmsan",
+   "lines": 221,
+   "bytes": 5942,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan/shadow.c",
+   "dir": "mm/kmsan",
+   "lines": 308,
+   "bytes": 8279,
+   "language": "c",
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/ksm.c",
+   "dir": "mm",
+   "lines": 4100,
+   "bytes": 115041,
+   "language": "c",
+   "maintainers": [
+    35,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "KSM",
+    "object": "ksm.o"
+   }
+  },
+  {
+   "path": "mm/list_lru.c",
+   "dir": "mm",
+   "lines": 734,
+   "bytes": 17524,
+   "language": "c",
+   "maintainers": [
+    61,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "list_lru.o"
+   }
+  },
+  {
+   "path": "mm/maccess.c",
+   "dir": "mm",
+   "lines": 236,
+   "bytes": 6203,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "maccess.o"
+   }
+  },
+  {
+   "path": "mm/madvise.c",
+   "dir": "mm",
+   "lines": 2270,
+   "bytes": 60842,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ]
+  },
+  {
+   "path": "mm/mapping_dirty_helpers.c",
+   "dir": "mm",
+   "lines": 339,
+   "bytes": 10561,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MAPPING_DIRTY_HELPERS",
+    "object": "mapping_dirty_helpers.o"
+   }
+  },
+  {
+   "path": "mm/memblock.c",
+   "dir": "mm",
+   "lines": 2955,
+   "bytes": 82467,
+   "language": "c",
+   "maintainers": [
+    28,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "memblock.o"
+   }
+  },
+  {
+   "path": "mm/memcontrol-v1.c",
+   "dir": "mm",
+   "lines": 2218,
+   "bytes": 57769,
+   "language": "c",
+   "maintainers": [
+    6,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMCG_V1",
+    "object": "memcontrol-v1.o"
+   }
+  },
+  {
+   "path": "mm/memcontrol-v1.h",
+   "dir": "mm",
+   "lines": 127,
+   "bytes": 4395,
+   "language": "c-header",
+   "maintainers": [
+    6,
+    29
+   ]
+  },
+  {
+   "path": "mm/memcontrol.c",
+   "dir": "mm",
+   "lines": 6528,
+   "bytes": 176687,
+   "language": "c",
+   "maintainers": [
+    6,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMCG",
+    "object": "memcontrol.o"
+   }
+  },
+  {
+   "path": "mm/memfd.c",
+   "dir": "mm",
+   "lines": 531,
+   "bytes": 13574,
+   "language": "c",
+   "maintainers": [
+    48,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMFD_CREATE",
+    "object": "memfd.o"
+   }
+  },
+  {
+   "path": "mm/memfd_luo.c",
+   "dir": "mm",
+   "lines": 621,
+   "bytes": 15379,
+   "language": "c",
+   "maintainers": [
+    26,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "LIVEUPDATE_MEMFD",
+    "object": "memfd_luo.o"
+   }
+  },
+  {
+   "path": "mm/memory-failure.c",
+   "dir": "mm",
+   "lines": 3047,
+   "bytes": 83057,
+   "language": "c",
+   "maintainers": [
+    19,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMORY_FAILURE",
+    "object": "memory-failure.o"
+   }
+  },
+  {
+   "path": "mm/memory-tiers.c",
+   "dir": "mm",
+   "lines": 1007,
+   "bytes": 27856,
+   "language": "c",
+   "maintainers": [
+    42,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "NUMA",
+    "object": "memory-tiers.o"
+   }
+  },
+  {
+   "path": "mm/memory.c",
+   "dir": "mm",
+   "lines": 7865,
+   "bytes": 226425,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "memory.o"
+   }
+  },
+  {
+   "path": "mm/memory_hotplug.c",
+   "dir": "mm",
+   "lines": 2533,
+   "bytes": 72712,
+   "language": "c",
+   "maintainers": [
+    36,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMORY_HOTPLUG",
+    "object": "memory_hotplug.o"
+   }
+  },
+  {
+   "path": "mm/mempolicy.c",
+   "dir": "mm",
+   "lines": 3980,
+   "bytes": 104260,
+   "language": "c",
+   "maintainers": [
+    42,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "NUMA",
+    "object": "mempolicy.o"
+   }
+  },
+  {
+   "path": "mm/mempool.c",
+   "dir": "mm",
+   "lines": 772,
+   "bytes": 22912,
+   "language": "c",
+   "maintainers": [
+    49,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "mempool.o"
+   }
+  },
+  {
+   "path": "mm/memremap.c",
+   "dir": "mm",
+   "lines": 529,
+   "bytes": 14894,
+   "language": "c",
+   "maintainers": [
+    36,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "ZONE_DEVICE",
+    "object": "memremap.o"
+   }
+  },
+  {
+   "path": "mm/memtest.c",
+   "dir": "mm",
+   "lines": 139,
+   "bytes": 3592,
+   "language": "c",
+   "maintainers": [
+    28,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMTEST",
+    "object": "memtest.o"
+   }
+  },
+  {
+   "path": "mm/migrate.c",
+   "dir": "mm",
+   "lines": 2862,
+   "bytes": 80444,
+   "language": "c",
+   "maintainers": [
+    39,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MIGRATION",
+    "object": "migrate.o"
+   }
+  },
+  {
+   "path": "mm/migrate_device.c",
+   "dir": "mm",
+   "lines": 1569,
+   "bytes": 43542,
+   "language": "c",
+   "maintainers": [
+    39,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DEVICE_MIGRATION",
+    "object": "migrate_device.o"
+   }
+  },
+  {
+   "path": "mm/mincore.c",
+   "dir": "mm",
+   "lines": 348,
+   "bytes": 8736,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "mincore.o"
+   }
+  },
+  {
+   "path": "mm/mlock.c",
+   "dir": "mm",
+   "lines": 825,
+   "bytes": 21178,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "mlock.o"
+   }
+  },
+  {
+   "path": "mm/mm_init.c",
+   "dir": "mm",
+   "lines": 2748,
+   "bytes": 78305,
+   "language": "c",
+   "maintainers": [
+    28,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "mm_init.o"
+   }
+  },
+  {
+   "path": "mm/mm_init.h",
+   "dir": "mm",
+   "lines": 115,
+   "bytes": 2787,
+   "language": "c-header",
+   "maintainers": [
+    28,
+    29
+   ]
+  },
+  {
+   "path": "mm/mm_slot.h",
+   "dir": "mm",
+   "lines": 66,
+   "bytes": 1741,
+   "language": "c-header",
+   "maintainers": [
+    51,
+    35,
+    29
+   ]
+  },
+  {
+   "path": "mm/mmap.c",
+   "dir": "mm",
+   "lines": 1894,
+   "bytes": 51160,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "mmap.o"
+   }
+  },
+  {
+   "path": "mm/mmap_lock.c",
+   "dir": "mm",
+   "lines": 692,
+   "bytes": 20137,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "mmap_lock.o"
+   }
+  },
+  {
+   "path": "mm/mmu_gather.c",
+   "dir": "mm",
+   "lines": 537,
+   "bytes": 14924,
+   "language": "c",
+   "maintainers": [
+    54,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "mmu_gather.o"
+   }
+  },
+  {
+   "path": "mm/mmu_notifier.c",
+   "dir": "mm",
+   "lines": 1158,
+   "bytes": 36479,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU_NOTIFIER",
+    "object": "mmu_notifier.o"
+   }
+  },
+  {
+   "path": "mm/mmzone.c",
+   "dir": "mm",
+   "lines": 116,
+   "bytes": 2789,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "mmzone.o"
+   }
+  },
+  {
+   "path": "mm/mprotect.c",
+   "dir": "mm",
+   "lines": 1078,
+   "bytes": 29710,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "mprotect.o"
+   }
+  },
+  {
+   "path": "mm/mremap.c",
+   "dir": "mm",
+   "lines": 2109,
+   "bytes": 58633,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "mremap.o"
+   }
+  },
+  {
+   "path": "mm/mseal.c",
+   "dir": "mm",
+   "lines": 143,
+   "bytes": 3317,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ]
+  },
+  {
+   "path": "mm/msync.c",
+   "dir": "mm",
+   "lines": 112,
+   "bytes": 2904,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "msync.o"
+   }
+  },
+  {
+   "path": "mm/nommu.c",
+   "dir": "mm",
+   "lines": 1894,
+   "bytes": 47373,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "nommu.o"
+   }
+  },
+  {
+   "path": "mm/numa.c",
+   "dir": "mm",
+   "lines": 61,
+   "bytes": 1592,
+   "language": "c",
+   "maintainers": [
+    41,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "NUMA",
+    "object": "numa.o"
+   }
+  },
+  {
+   "path": "mm/numa_emulation.c",
+   "dir": "mm",
+   "lines": 611,
+   "bytes": 16219,
+   "language": "c",
+   "maintainers": [
+    41,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "NUMA_EMU",
+    "object": "numa_emulation.o"
+   }
+  },
+  {
+   "path": "mm/numa_memblks.c",
+   "dir": "mm",
+   "lines": 593,
+   "bytes": 16460,
+   "language": "c",
+   "maintainers": [
+    41,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "NUMA_MEMBLKS",
+    "object": "numa_memblks.o"
+   }
+  },
+  {
+   "path": "mm/oom_kill.c",
+   "dir": "mm",
+   "lines": 1250,
+   "bytes": 34013,
+   "language": "c",
+   "maintainers": [
+    43,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "oom_kill.o"
+   }
+  },
+  {
+   "path": "mm/page-writeback.c",
+   "dir": "mm",
+   "lines": 3112,
+   "bytes": 95393,
+   "language": "c",
+   "maintainers": [
+    55,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "page-writeback.o"
+   }
+  },
+  {
+   "path": "mm/page_alloc.c",
+   "dir": "mm",
+   "lines": 8151,
+   "bytes": 234346,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "page-alloc.o"
+   }
+  },
+  {
+   "path": "mm/page_alloc.h",
+   "dir": "mm",
+   "lines": 335,
+   "bytes": 11374,
+   "language": "c-header",
+   "maintainers": [
+    44,
+    29
+   ]
+  },
+  {
+   "path": "mm/page_counter.c",
+   "dir": "mm",
+   "lines": 494,
+   "bytes": 15176,
+   "language": "c",
+   "maintainers": [
+    6,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PAGE_COUNTER",
+    "object": "page_counter.o"
+   }
+  },
+  {
+   "path": "mm/page_ext.c",
+   "dir": "mm",
+   "lines": 571,
+   "bytes": 15318,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PAGE_EXTENSION",
+    "object": "page_ext.o"
+   }
+  },
+  {
+   "path": "mm/page_frag_cache.c",
+   "dir": "mm",
+   "lines": 176,
+   "bytes": 5092,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "page_frag_cache.o"
+   }
+  },
+  {
+   "path": "mm/page_idle.c",
+   "dir": "mm",
+   "lines": 225,
+   "bytes": 5814,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "IDLE_PAGE_TRACKING",
+    "object": "page_idle.o"
+   }
+  },
+  {
+   "path": "mm/page_io.c",
+   "dir": "mm",
+   "lines": 717,
+   "bytes": 18267,
+   "language": "c",
+   "maintainers": [
+    50,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SWAP",
+    "object": "page_io.o"
+   }
+  },
+  {
+   "path": "mm/page_isolation.c",
+   "dir": "mm",
+   "lines": 682,
+   "bytes": 21005,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMORY_ISOLATION",
+    "object": "page_isolation.o"
+   }
+  },
+  {
+   "path": "mm/page_owner.c",
+   "dir": "mm",
+   "lines": 1174,
+   "bytes": 30342,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PAGE_OWNER",
+    "object": "page_owner.o"
+   }
+  },
+  {
+   "path": "mm/page_poison.c",
+   "dir": "mm",
+   "lines": 105,
+   "bytes": 2521,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PAGE_POISONING",
+    "object": "page_poison.o"
+   }
+  },
+  {
+   "path": "mm/page_reporting.c",
+   "dir": "mm",
+   "lines": 429,
+   "bytes": 12313,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PAGE_REPORTING",
+    "object": "page_reporting.o"
+   }
+  },
+  {
+   "path": "mm/page_reporting.h",
+   "dir": "mm",
+   "lines": 53,
+   "bytes": 1635,
+   "language": "c-header",
+   "maintainers": [
+    44,
+    29
+   ]
+  },
+  {
+   "path": "mm/page_table_check.c",
+   "dir": "mm",
+   "lines": 294,
+   "bytes": 7550,
+   "language": "c",
+   "maintainers": [
+    56,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PAGE_TABLE_CHECK",
+    "object": "page_table_check.o"
+   }
+  },
+  {
+   "path": "mm/page_vma_mapped.c",
+   "dir": "mm",
+   "lines": 396,
+   "bytes": 10905,
+   "language": "c",
+   "maintainers": [
+    46,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "page_vma_mapped.o"
+   }
+  },
+  {
+   "path": "mm/pagewalk.c",
+   "dir": "mm",
+   "lines": 1028,
+   "bytes": 29085,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "pagewalk.o"
+   }
+  },
+  {
+   "path": "mm/percpu-internal.h",
+   "dir": "mm",
+   "lines": 288,
+   "bytes": 7895,
+   "language": "c-header",
+   "maintainers": [
+    57,
+    29
+   ]
+  },
+  {
+   "path": "mm/percpu-km.c",
+   "dir": "mm",
+   "lines": 137,
+   "bytes": 3435,
+   "language": "c",
+   "maintainers": [
+    57,
+    29
+   ]
+  },
+  {
+   "path": "mm/percpu-stats.c",
+   "dir": "mm",
+   "lines": 234,
+   "bytes": 5967,
+   "language": "c",
+   "maintainers": [
+    57,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PERCPU_STATS",
+    "object": "percpu-stats.o"
+   }
+  },
+  {
+   "path": "mm/percpu-vm.c",
+   "dir": "mm",
+   "lines": 431,
+   "bytes": 12609,
+   "language": "c",
+   "maintainers": [
+    57,
+    29
+   ]
+  },
+  {
+   "path": "mm/percpu.c",
+   "dir": "mm",
+   "lines": 3392,
+   "bytes": 103292,
+   "language": "c",
+   "maintainers": [
+    57,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "percpu.o"
+   }
+  },
+  {
+   "path": "mm/pgalloc-track.h",
+   "dir": "mm",
+   "lines": 54,
+   "bytes": 1348,
+   "language": "c-header",
+   "maintainers": [
+    40,
+    29
+   ]
+  },
+  {
+   "path": "mm/pgtable-generic.c",
+   "dir": "mm",
+   "lines": 486,
+   "bytes": 14527,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "pgtable-generic.o"
+   }
+  },
+  {
+   "path": "mm/process_vm_access.c",
+   "dir": "mm",
+   "lines": 305,
+   "bytes": 8458,
+   "language": "c",
+   "maintainers": [
+    40,
+    29
+   ]
+  },
+  {
+   "path": "mm/ptdump.c",
+   "dir": "mm",
+   "lines": 219,
+   "bytes": 5255,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "PTDUMP",
+    "object": "ptdump.o"
+   }
+  },
+  {
+   "path": "mm/readahead.c",
+   "dir": "mm",
+   "lines": 861,
+   "bytes": 28014,
+   "language": "c",
+   "maintainers": [
+    55,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "readahead.o"
+   }
+  },
+  {
+   "path": "mm/rmap.c",
+   "dir": "mm",
+   "lines": 3212,
+   "bytes": 96129,
+   "language": "c",
+   "maintainers": [
+    46,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "rmap.o"
+   }
+  },
+  {
+   "path": "mm/rodata_test.c",
+   "dir": "mm",
+   "lines": 53,
+   "bytes": 1367,
+   "language": "c",
+   "maintainers": [
+    28,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "DEBUG_RODATA_TEST",
+    "object": "rodata_test.o"
+   }
+  },
+  {
+   "path": "mm/secretmem.c",
+   "dir": "mm",
+   "lines": 366,
+   "bytes": 8566,
+   "language": "c",
+   "maintainers": [
+    47,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SECRETMEM",
+    "object": "secretmem.o"
+   }
+  },
+  {
+   "path": "mm/shmem.c",
+   "dir": "mm",
+   "lines": 6320,
+   "bytes": 169140,
+   "language": "c",
+   "maintainers": [
+    48,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "shmem.o"
+   }
+  },
+  {
+   "path": "mm/shmem_quota.c",
+   "dir": "mm",
+   "lines": 358,
+   "bytes": 9949,
+   "language": "c",
+   "maintainers": [
+    48,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "TMPFS_QUOTA",
+    "object": "shmem_quota.o"
+   }
+  },
+  {
+   "path": "mm/show_mem.c",
+   "dir": "mm",
+   "lines": 468,
+   "bytes": 13281,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "show_mem.o"
+   }
+  },
+  {
+   "path": "mm/shrinker.c",
+   "dir": "mm",
+   "lines": 831,
+   "bytes": 22475,
+   "language": "c",
+   "maintainers": [
+    61,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "shrinker.o"
+   }
+  },
+  {
+   "path": "mm/shrinker_debug.c",
+   "dir": "mm",
+   "lines": 270,
+   "bytes": 5988,
+   "language": "c",
+   "maintainers": [
+    61,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SHRINKER_DEBUG",
+    "object": "shrinker_debug.o"
+   }
+  },
+  {
+   "path": "mm/shuffle.c",
+   "dir": "mm",
+   "lines": 183,
+   "bytes": 4776,
+   "language": "c",
+   "maintainers": [
+    44,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SHUFFLE_PAGE_ALLOCATOR",
+    "object": "page-alloc.o"
+   }
+  },
+  {
+   "path": "mm/shuffle.h",
+   "dir": "mm",
+   "lines": 55,
+   "bytes": 1212,
+   "language": "c-header",
+   "maintainers": [
+    44,
+    29
+   ]
+  },
+  {
+   "path": "mm/slab.h",
+   "dir": "mm",
+   "lines": 948,
+   "bytes": 25677,
+   "language": "c-header",
+   "maintainers": [
+    49,
+    29
+   ]
+  },
+  {
+   "path": "mm/slab_common.c",
+   "dir": "mm",
+   "lines": 2308,
+   "bytes": 63033,
+   "language": "c",
+   "maintainers": [
+    49,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "slab_common.o"
+   }
+  },
+  {
+   "path": "mm/slub.c",
+   "dir": "mm",
+   "lines": 10229,
+   "bytes": 260238,
+   "language": "c",
+   "maintainers": [
+    49,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "slub.o"
+   }
+  },
+  {
+   "path": "mm/sparse-vmemmap.c",
+   "dir": "mm",
+   "lines": 830,
+   "bytes": 23641,
+   "language": "c",
+   "maintainers": [
+    37,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SPARSEMEM_VMEMMAP",
+    "object": "sparse-vmemmap.o"
+   }
+  },
+  {
+   "path": "mm/sparse.c",
+   "dir": "mm",
+   "lines": 288,
+   "bytes": 7953,
+   "language": "c",
+   "maintainers": [
+    37,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SPARSEMEM",
+    "object": "sparse.o"
+   }
+  },
+  {
+   "path": "mm/sparse.h",
+   "dir": "mm",
+   "lines": 73,
+   "bytes": 2047,
+   "language": "c-header",
+   "maintainers": [
+    37,
+    29
+   ]
+  },
+  {
+   "path": "mm/swap.h",
+   "dir": "mm",
+   "lines": 482,
+   "bytes": 14808,
+   "language": "c-header",
+   "maintainers": [
+    50,
+    29
+   ]
+  },
+  {
+   "path": "mm/swap_state.c",
+   "dir": "mm",
+   "lines": 1161,
+   "bytes": 34493,
+   "language": "c",
+   "maintainers": [
+    50,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SWAP",
+    "object": "swap_state.o"
+   }
+  },
+  {
+   "path": "mm/swap_table.h",
+   "dir": "mm",
+   "lines": 369,
+   "bytes": 10601,
+   "language": "c-header",
+   "maintainers": [
+    50,
+    29
+   ]
+  },
+  {
+   "path": "mm/swapfile.c",
+   "dir": "mm",
+   "lines": 4133,
+   "bytes": 111632,
+   "language": "c",
+   "maintainers": [
+    50,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "SWAP",
+    "object": "swapfile.o"
+   }
+  },
+  {
+   "path": "mm/tests/lazy_mmu_mode_kunit.c",
+   "dir": "mm/tests",
+   "lines": 73,
+   "bytes": 1405,
+   "language": "c",
+   "maintainers": [
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "LAZY_MMU_MODE_KUNIT_TEST",
+    "object": "tests/lazy_mmu_mode_kunit.o"
+   }
+  },
+  {
+   "path": "mm/truncate.c",
+   "dir": "mm",
+   "lines": 976,
+   "bytes": 29880,
+   "language": "c",
+   "maintainers": [
+    55,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "truncate.o"
+   }
+  },
+  {
+   "path": "mm/usercopy.c",
+   "dir": "mm",
+   "lines": 287,
+   "bytes": 8608,
+   "language": "c",
+   "maintainers": [
+    21,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "HARDENED_USERCOPY",
+    "object": "usercopy.o"
+   }
+  },
+  {
+   "path": "mm/userfaultfd.c",
+   "dir": "mm",
+   "lines": 4885,
+   "bytes": 132022,
+   "language": "c",
+   "maintainers": [
+    52,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "USERFAULTFD",
+    "object": "userfaultfd.o"
+   }
+  },
+  {
+   "path": "mm/util.c",
+   "dir": "mm",
+   "lines": 1710,
+   "bytes": 46982,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "util.o"
+   }
+  },
+  {
+   "path": "mm/vma.c",
+   "dir": "mm",
+   "lines": 3743,
+   "bytes": 105309,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "vma.o"
+   }
+  },
+  {
+   "path": "mm/vma.h",
+   "dir": "mm",
+   "lines": 901,
+   "bytes": 29259,
+   "language": "c-header",
+   "maintainers": [
+    53,
+    29
+   ]
+  },
+  {
+   "path": "mm/vma_exec.c",
+   "dir": "mm",
+   "lines": 173,
+   "bytes": 4817,
+   "language": "c",
+   "maintainers": [
+    53,
+    8,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "vma_exec.o"
+   }
+  },
+  {
+   "path": "mm/vma_init.c",
+   "dir": "mm",
+   "lines": 160,
+   "bytes": 4104,
+   "language": "c",
+   "maintainers": [
+    53,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "vma_init.o"
+   }
+  },
+  {
+   "path": "mm/vma_internal.h",
+   "dir": "mm",
+   "lines": 55,
+   "bytes": 1364,
+   "language": "c-header",
+   "maintainers": [
+    53,
+    29
+   ]
+  },
+  {
+   "path": "mm/vmalloc.c",
+   "dir": "mm",
+   "lines": 5666,
+   "bytes": 150295,
+   "language": "c",
+   "maintainers": [
+    62,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MMU",
+    "object": "vmalloc.o"
+   }
+  },
+  {
+   "path": "mm/vmalloc.h",
+   "dir": "mm",
+   "lines": 49,
+   "bytes": 1428,
+   "language": "c-header",
+   "maintainers": [
+    62,
+    29
+   ]
+  },
+  {
+   "path": "mm/vmpressure.c",
+   "dir": "mm",
+   "lines": 216,
+   "bytes": 7118,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "MEMCG",
+    "object": "vmpressure.o"
+   }
+  },
+  {
+   "path": "mm/vmscan.c",
+   "dir": "mm",
+   "lines": 8289,
+   "bytes": 236438,
+   "language": "c",
+   "maintainers": [
+    45,
+    38,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "vmscan.o"
+   }
+  },
+  {
+   "path": "mm/vmstat.c",
+   "dir": "mm",
+   "lines": 2458,
+   "bytes": 66644,
+   "language": "c",
+   "maintainers": [
+    32,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "vmstat.o"
+   }
+  },
+  {
+   "path": "mm/workingset.c",
+   "dir": "mm",
+   "lines": 841,
+   "bytes": 28417,
+   "language": "c",
+   "maintainers": [
+    45,
+    38,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "y",
+    "object": "workingset.o"
+   }
+  },
+  {
+   "path": "mm/zpdesc.h",
+   "dir": "mm",
+   "lines": 174,
+   "bytes": 5075,
+   "language": "c-header",
+   "maintainers": [
+    64,
+    29
+   ]
+  },
+  {
+   "path": "mm/zsmalloc.c",
+   "dir": "mm",
+   "lines": 2339,
+   "bytes": 60544,
+   "language": "c",
+   "maintainers": [
+    64,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "ZSMALLOC",
+    "object": "zsmalloc.o"
+   }
+  },
+  {
+   "path": "mm/zswap.c",
+   "dir": "mm",
+   "lines": 1903,
+   "bytes": 54468,
+   "language": "c",
+   "maintainers": [
+    65,
+    29
+   ],
+   "kbuild": {
+    "makefile": "mm/Makefile",
+    "condition": "ZSWAP",
+    "object": "zswap.o"
+   }
+  }
+ ],
+ "dirs": [
+  {
+   "path": "block",
+   "files": 103,
+   "lines": 74778,
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "block/partitions",
+   "files": 25,
+   "lines": 7182,
+   "maintainers": [
+    2
+   ]
+  },
+  {
+   "path": "fs",
+   "files": 154,
+   "lines": 201779,
+   "maintainers": [
+    12
+   ]
+  },
+  {
+   "path": "fs/ext4",
+   "files": 74,
+   "lines": 111574,
+   "maintainers": [
+    9
+   ]
+  },
+  {
+   "path": "mm",
+   "files": 208,
+   "lines": 236609,
+   "maintainers": [
+    29
+   ]
+  },
+  {
+   "path": "mm/damon",
+   "files": 20,
+   "lines": 17605,
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/damon/tests",
+   "files": 4,
+   "lines": 2962,
+   "maintainers": [
+    7,
+    29
+   ]
+  },
+  {
+   "path": "mm/kasan",
+   "files": 17,
+   "lines": 8212,
+   "maintainers": [
+    20,
+    29
+   ]
+  },
+  {
+   "path": "mm/kfence",
+   "files": 6,
+   "lines": 2757,
+   "maintainers": [
+    22,
+    29
+   ]
+  },
+  {
+   "path": "mm/kmsan",
+   "files": 9,
+   "lines": 2962,
+   "maintainers": [
+    24,
+    29
+   ]
+  },
+  {
+   "path": "mm/tests",
+   "files": 1,
+   "lines": 73,
+   "maintainers": [
+    29
+   ]
+  }
+ ],
+ "maintainers": [
+  {
+   "title": "AIO",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Benjamin LaHaise",
+     "email": "bcrl@kvack.org"
+    }
+   ],
+   "lists": [
+    "linux-aio@kvack.org"
+   ],
+   "files": [
+    "fs/aio.c",
+    "include/linux/*aio*.h"
+   ]
+  },
+  {
+   "title": "BFQ I/O SCHEDULER",
+   "status": "Odd Fixes",
+   "maintainers": [
+    {
+     "name": "Yu Kuai",
+     "email": "yukuai@fygo.io"
+    }
+   ],
+   "lists": [
+    "linux-block@vger.kernel.org"
+   ],
+   "files": [
+    "Documentation/block/bfq-iosched.rst",
+    "block/bfq-*"
+   ]
+  },
+  {
+   "title": "BLOCK LAYER",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Jens Axboe",
+     "email": "axboe@kernel.dk"
+    }
+   ],
+   "lists": [
+    "linux-block@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git"
+   ],
+   "files": [
+    "Documentation/ABI/stable/sysfs-block",
+    "Documentation/block/",
+    "block/",
+    "drivers/block/",
+    "include/linux/bio.h",
+    "include/linux/blk*",
+    "include/uapi/linux/blk*",
+    "include/uapi/linux/ioprio.h",
+    "kernel/trace/blktrace.c",
+    "lib/sbitmap.c"
+   ]
+  },
+  {
+   "title": "BPF [MEMORY MANAGEMENT EXTENSIONS]",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Roman Gushchin",
+     "email": "roman.gushchin@linux.dev"
+    },
+    {
+     "name": "JP Kobryn",
+     "email": "jp.kobryn@linux.dev"
+    },
+    {
+     "name": "Shakeel Butt",
+     "email": "shakeel.butt@linux.dev"
+    }
+   ],
+   "lists": [
+    "bpf@vger.kernel.org",
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "mm/bpf_memcontrol.c"
+   ]
+  },
+  {
+   "title": "BSG (block layer generic sg v4 driver)",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "FUJITA Tomonori",
+     "email": "fujita.tomonori@lab.ntt.co.jp"
+    }
+   ],
+   "lists": [
+    "linux-scsi@vger.kernel.org"
+   ],
+   "files": [
+    "block/bsg.c",
+    "include/linux/bsg.h",
+    "include/uapi/linux/bsg.h"
+   ]
+  },
+  {
+   "title": "CONTROL GROUP - BLOCK IO CONTROLLER (BLKIO)",
+   "maintainers": [
+    {
+     "name": "Tejun Heo",
+     "email": "tj@kernel.org"
+    },
+    {
+     "name": "Josef Bacik",
+     "email": "josef@toxicpanda.com"
+    },
+    {
+     "name": "Jens Axboe",
+     "email": "axboe@kernel.dk"
+    }
+   ],
+   "lists": [
+    "cgroups@vger.kernel.org",
+    "linux-block@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git"
+   ],
+   "files": [
+    "Documentation/admin-guide/cgroup-v1/blkio-controller.rst",
+    "block/bfq-cgroup.c",
+    "block/blk-cgroup.c",
+    "block/blk-iocost.c",
+    "block/blk-iolatency.c",
+    "block/blk-throttle.c",
+    "include/linux/blk-cgroup.h"
+   ]
+  },
+  {
+   "title": "CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Johannes Weiner",
+     "email": "hannes@cmpxchg.org"
+    },
+    {
+     "name": "Michal Hocko",
+     "email": "mhocko@kernel.org"
+    },
+    {
+     "name": "Roman Gushchin",
+     "email": "roman.gushchin@linux.dev"
+    },
+    {
+     "name": "Shakeel Butt",
+     "email": "shakeel.butt@linux.dev"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Muchun Song",
+     "email": "muchun.song@linux.dev"
+    }
+   ],
+   "lists": [
+    "cgroups@vger.kernel.org",
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/admin-guide/cgroup-v1/memory.rst",
+    "include/linux/memcontrol.h",
+    "include/linux/page_counter.h",
+    "include/trace/events/memcg.h",
+    "mm/memcontrol-v1.c",
+    "mm/memcontrol-v1.h",
+    "mm/memcontrol.c",
+    "mm/page_counter.c",
+    "samples/cgroup/*",
+    "tools/testing/selftests/cgroup/memcg_protection.m",
+    "tools/testing/selftests/cgroup/test_hugetlb_memcg.c",
+    "tools/testing/selftests/cgroup/test_kmem.c",
+    "tools/testing/selftests/cgroup/test_memcontrol.c"
+   ]
+  },
+  {
+   "title": "DAMON",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "SJ Park",
+     "email": "sj@kernel.org"
+    }
+   ],
+   "lists": [
+    "damon@lists.linux.dev",
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm",
+    "quilt git://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new",
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon/next"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-damon",
+    "Documentation/admin-guide/mm/damon/",
+    "Documentation/mm/damon/",
+    "include/linux/damon.h",
+    "include/trace/events/damon.h",
+    "mm/damon/",
+    "samples/damon/",
+    "tools/testing/selftests/damon/"
+   ]
+  },
+  {
+   "title": "EXEC & BINFMT API, ELF",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Kees Cook",
+     "email": "kees@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux.git for-next/execve"
+   ],
+   "files": [
+    "Documentation/userspace-api/ELF.rst",
+    "fs/*binfmt_*.c",
+    "fs/Kconfig.binfmt",
+    "fs/exec.c",
+    "fs/tests/binfmt_*_kunit.c",
+    "fs/tests/exec_kunit.c",
+    "include/linux/binfmts.h",
+    "include/linux/elf.h",
+    "include/uapi/linux/auxvec.h",
+    "include/uapi/linux/binfmts.h",
+    "include/uapi/linux/elf.h",
+    "kernel/fork.c",
+    "mm/vma_exec.c",
+    "tools/testing/selftests/exec/"
+   ]
+  },
+  {
+   "title": "EXT4 FILE SYSTEM",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Theodore Ts'o",
+     "email": "tytso@mit.edu"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Andreas Dilger",
+     "email": "adilger.kernel@dilger.ca"
+    },
+    {
+     "name": "Baokun Li",
+     "email": "libaokun@linux.alibaba.com"
+    },
+    {
+     "name": "Jan Kara",
+     "email": "jack@suse.cz"
+    },
+    {
+     "name": "Ojaswin Mujoo",
+     "email": "ojaswin@linux.ibm.com"
+    },
+    {
+     "name": "Ritesh Harjani (IBM)",
+     "email": "ritesh.list@gmail.com"
+    },
+    {
+     "name": "Zhang Yi",
+     "email": "yi.zhang@huawei.com"
+    }
+   ],
+   "lists": [
+    "linux-ext4@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev"
+   ],
+   "files": [
+    "Documentation/filesystems/ext4/",
+    "fs/ext4/",
+    "include/trace/events/ext4.h",
+    "include/uapi/linux/ext4.h"
+   ]
+  },
+  {
+   "title": "FILE LOCKING (flock() and fcntl()/lockf())",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Jeff Layton",
+     "email": "jlayton@kernel.org"
+    },
+    {
+     "name": "Chuck Lever",
+     "email": "cel@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Alexander Aring",
+     "email": "alex.aring@gmail.com"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org"
+   ],
+   "files": [
+    "fs/fcntl.c",
+    "fs/locks.c",
+    "include/linux/fcntl.h",
+    "include/uapi/linux/fcntl.h"
+   ]
+  },
+  {
+   "title": "FILESYSTEM DIRECT ACCESS (DAX)",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Dan Williams",
+     "email": "djbw@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Matthew Wilcox",
+     "email": "willy@infradead.org"
+    },
+    {
+     "name": "Jan Kara",
+     "email": "jack@suse.cz"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org",
+    "nvdimm@lists.linux.dev"
+   ],
+   "files": [
+    "fs/dax.c",
+    "include/linux/dax.h",
+    "include/trace/events/fs_dax.h"
+   ]
+  },
+  {
+   "title": "FILESYSTEMS (VFS and infrastructure)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Alexander Viro",
+     "email": "viro@zeniv.linux.org.uk"
+    },
+    {
+     "name": "Christian Brauner",
+     "email": "brauner@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Jan Kara",
+     "email": "jack@suse.cz"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org"
+   ],
+   "trees": [
+    "git https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git"
+   ],
+   "files": [
+    "fs/*",
+    "include/linux/fs.h",
+    "include/linux/fs_types.h",
+    "include/uapi/linux/fs.h",
+    "include/uapi/linux/openat2.h",
+    "rust/kernel/fs.rs",
+    "rust/kernel/fs/",
+    "rust/kernel/seq_file.rs",
+    "rust/kernel/sync/poll.rs",
+    "Documentation/driver-api/early-userspace/buffer-format.rst",
+    "init/do_mounts*",
+    "init/*initramfs*"
+   ]
+  },
+  {
+   "title": "FILESYSTEMS [EXPORTFS]",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Chuck Lever",
+     "email": "cel@kernel.org"
+    },
+    {
+     "name": "Jeff Layton",
+     "email": "jlayton@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Amir Goldstein",
+     "email": "amir73il@gmail.com"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org",
+    "linux-nfs@vger.kernel.org"
+   ],
+   "files": [
+    "Documentation/filesystems/nfs/exporting.rst",
+    "fs/exportfs/",
+    "fs/fhandle.c",
+    "include/linux/exportfs*.h"
+   ]
+  },
+  {
+   "title": "FILESYSTEMS [IDMAPPED MOUNTS]",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Christian Brauner",
+     "email": "brauner@kernel.org"
+    },
+    {
+     "name": "Seth Forshee",
+     "email": "sforshee@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org"
+   ],
+   "files": [
+    "Documentation/filesystems/idmappings.rst",
+    "fs/mnt_idmapping.c",
+    "include/linux/mnt_idmapping.*",
+    "tools/testing/selftests/mount_setattr/"
+   ]
+  },
+  {
+   "title": "FILESYSTEMS [STACKABLE]",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Miklos Szeredi",
+     "email": "miklos@szeredi.hu"
+    },
+    {
+     "name": "Amir Goldstein",
+     "email": "amir73il@gmail.com"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org",
+    "linux-unionfs@vger.kernel.org"
+   ],
+   "files": [
+    "fs/backing-file.c",
+    "include/linux/backing-file.h"
+   ]
+  },
+  {
+   "title": "GUID PARTITION TABLE (GPT)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Davidlohr Bueso",
+     "email": "dave@stgolabs.net"
+    }
+   ],
+   "lists": [
+    "linux-efi@vger.kernel.org"
+   ],
+   "files": [
+    "block/partitions/efi.*"
+   ]
+  },
+  {
+   "title": "HMM - Heterogeneous Memory Management",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Jason Gunthorpe",
+     "email": "jgg@nvidia.com"
+    },
+    {
+     "name": "Leon Romanovsky",
+     "email": "leonro@nvidia.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/mm/hmm.rst",
+    "include/linux/hmm*",
+    "lib/test_hmm*",
+    "mm/hmm*",
+    "tools/testing/selftests/mm/*hmm*"
+   ]
+  },
+  {
+   "title": "HUGETLB SUBSYSTEM",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Muchun Song",
+     "email": "muchun.song@linux.dev"
+    },
+    {
+     "name": "Oscar Salvador",
+     "email": "osalvador@suse.de"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-hugepages",
+    "Documentation/admin-guide/cgroup-v1/hugetlb.rst",
+    "Documentation/admin-guide/mm/hugetlbpage.rst",
+    "Documentation/mm/hugetlbfs_reserv.rst",
+    "Documentation/mm/vmemmap_dedup.rst",
+    "fs/hugetlbfs/",
+    "include/linux/hugetlb*",
+    "include/linux/vmemmap-optimization.h",
+    "include/trace/events/hugetlbfs.h",
+    "mm/hugetlb.c",
+    "mm/hugetlb_cgroup.c",
+    "mm/hugetlb_cma.c",
+    "mm/hugetlb_cma.h",
+    "mm/hugetlb_internal.h",
+    "mm/hugetlb_sysctl.c",
+    "mm/hugetlb_sysfs.c",
+    "mm/hugetlb_vmemmap.c",
+    "mm/hugetlb_vmemmap.h",
+    "tools/testing/selftests/cgroup/test_hugetlb_memcg.c"
+   ]
+  },
+  {
+   "title": "HWPOISON MEMORY FAILURE HANDLING",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Miaohe Lin",
+     "email": "linmiaohe@huawei.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Naoya Horiguchi",
+     "email": "nao.horiguchi@gmail.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-memory-page-offline",
+    "include/linux/memory-failure.h",
+    "include/trace/events/memory-failure.h",
+    "mm/hwpoison-inject.c",
+    "mm/memory-failure.c",
+    "tools/testing/selftests/mm/memory-failure.c"
+   ]
+  },
+  {
+   "title": "KASAN",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrey Ryabinin",
+     "email": "ryabinin.a.a@gmail.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Alexander Potapenko",
+     "email": "glider@google.com"
+    },
+    {
+     "name": "Andrey Konovalov",
+     "email": "andreyknvl@gmail.com"
+    },
+    {
+     "name": "Dmitry Vyukov",
+     "email": "dvyukov@google.com"
+    },
+    {
+     "name": "Vincenzo Frascino",
+     "email": "vincenzo.frascino@arm.com"
+    }
+   ],
+   "lists": [
+    "kasan-dev@googlegroups.com"
+   ],
+   "files": [
+    "Documentation/dev-tools/kasan.rst",
+    "arch/*/include/asm/*kasan.h",
+    "arch/*/mm/kasan_init*",
+    "include/linux/kasan*.h",
+    "lib/Kconfig.kasan",
+    "mm/kasan/",
+    "scripts/Makefile.kasan"
+   ]
+  },
+  {
+   "title": "KERNEL HARDENING (not covered by other areas)",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Kees Cook",
+     "email": "kees@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Gustavo A. R. Silva",
+     "email": "gustavoars@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-hardening@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux.git for-next/hardening"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-oops_count",
+    "Documentation/ABI/testing/sysfs-kernel-warn_count",
+    "arch/*/configs/hardening.config",
+    "include/linux/kstack_erase.h",
+    "include/linux/overflow.h",
+    "include/linux/randomize_kstack.h",
+    "include/linux/ucopysize.h",
+    "kernel/configs/hardening.config",
+    "kernel/kstack_erase.c",
+    "lib/tests/randstruct_kunit.c",
+    "lib/tests/stackinit_kunit.c",
+    "lib/tests/usercopy_kunit.c",
+    "mm/usercopy.c",
+    "scripts/Makefile.kstack_erase",
+    "scripts/Makefile.randstruct",
+    "security/Kconfig.hardening"
+   ]
+  },
+  {
+   "title": "KFENCE",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Alexander Potapenko",
+     "email": "glider@google.com"
+    },
+    {
+     "name": "Marco Elver",
+     "email": "elver@google.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Dmitry Vyukov",
+     "email": "dvyukov@google.com"
+    }
+   ],
+   "lists": [
+    "kasan-dev@googlegroups.com"
+   ],
+   "files": [
+    "Documentation/dev-tools/kfence.rst",
+    "arch/*/include/asm/kfence.h",
+    "include/linux/kfence.h",
+    "lib/Kconfig.kfence",
+    "mm/kfence/"
+   ]
+  },
+  {
+   "title": "KMEMLEAK",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Catalin Marinas",
+     "email": "catalin.marinas@arm.com"
+    }
+   ],
+   "files": [
+    "Documentation/dev-tools/kmemleak.rst",
+    "include/linux/kmemleak.h",
+    "mm/kmemleak.c",
+    "samples/kmemleak/kmemleak-test.c"
+   ]
+  },
+  {
+   "title": "KMSAN",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Alexander Potapenko",
+     "email": "glider@google.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Marco Elver",
+     "email": "elver@google.com"
+    },
+    {
+     "name": "Dmitry Vyukov",
+     "email": "dvyukov@google.com"
+    }
+   ],
+   "lists": [
+    "kasan-dev@googlegroups.com"
+   ],
+   "files": [
+    "Documentation/dev-tools/kmsan.rst",
+    "arch/*/include/asm/kmsan.h",
+    "arch/*/mm/kmsan_*",
+    "include/linux/kmsan*.h",
+    "lib/Kconfig.kmsan",
+    "mm/kmsan/",
+    "scripts/Makefile.kmsan"
+   ]
+  },
+  {
+   "title": "LANDLOCK SECURITY MODULE",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Mickaël Salaün",
+     "email": "mic@digikod.net"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Günther Noack",
+     "email": "gnoack@google.com"
+    }
+   ],
+   "lists": [
+    "linux-security-module@vger.kernel.org"
+   ],
+   "trees": [
+    "git https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git"
+   ],
+   "files": [
+    "Documentation/admin-guide/LSM/landlock.rst",
+    "Documentation/security/landlock.rst",
+    "Documentation/trace/events-landlock.rst",
+    "Documentation/userspace-api/landlock.rst",
+    "fs/ioctl.c",
+    "include/linux/landlock.h",
+    "include/trace/events/landlock.h",
+    "include/uapi/linux/landlock.h",
+    "samples/landlock/",
+    "security/landlock/",
+    "tools/testing/selftests/landlock/"
+   ]
+  },
+  {
+   "title": "LIVE UPDATE",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Pasha Tatashin",
+     "email": "pasha.tatashin@soleen.com"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    },
+    {
+     "name": "Pratyush Yadav",
+     "email": "pratyush@kernel.org"
+    }
+   ],
+   "lists": [
+    "kexec@lists.infradead.org",
+    "linux-kernel@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git"
+   ],
+   "files": [
+    "Documentation/core-api/liveupdate.rst",
+    "Documentation/mm/memfd_preservation.rst",
+    "Documentation/userspace-api/liveupdate.rst",
+    "include/linux/kho/abi/",
+    "include/linux/liveupdate.h",
+    "include/uapi/linux/liveupdate.h",
+    "kernel/liveupdate/",
+    "lib/tests/liveupdate.c",
+    "mm/memfd_luo.c",
+    "tools/testing/selftests/liveupdate/"
+   ]
+  },
+  {
+   "title": "LOGICAL DISK MANAGER SUPPORT (LDM, Windows 2000/XP/Vista Dynamic Disks)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Richard Russon (FlatCap)",
+     "email": "ldm@flatcap.org"
+    }
+   ],
+   "lists": [
+    "linux-ntfs-dev@lists.sourceforge.net"
+   ],
+   "files": [
+    "Documentation/admin-guide/ldm.rst",
+    "block/partitions/ldm.*"
+   ]
+  },
+  {
+   "title": "MEMBLOCK AND MEMORY MANAGEMENT INITIALIZATION",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memblock.git for-next",
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memblock.git fixes"
+   ],
+   "files": [
+    "Documentation/core-api/boot-time-mm.rst",
+    "include/linux/kho/abi/memblock.h",
+    "include/linux/memblock.h",
+    "mm/arch_numa.c",
+    "mm/memblock.c",
+    "mm/memtest.c",
+    "mm/mm_init.c",
+    "mm/mm_init.h",
+    "mm/rodata_test.c",
+    "tools/testing/memblock/"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm",
+    "quilt git://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new"
+   ],
+   "files": [
+    "mm/",
+    "tools/mm/"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - ALLOCATION PROFILING (ALLOC TAG)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Suren Baghdasaryan",
+     "email": "surenb@google.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Hao Ge",
+     "email": "hao.ge@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/mm/allocation-profiling.rst",
+    "include/linux/alloc_tag.h",
+    "include/linux/pgalloc_tag.h",
+    "include/uapi/linux/alloc_tag.h",
+    "mm/alloc_tag.c",
+    "tools/testing/selftests/alloc_tag/"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - BALLOON",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org",
+    "virtualization@lists.linux.dev"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "include/linux/balloon.h",
+    "mm/balloon.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - CORE",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Liam R. Howlett",
+     "email": "liam@infradead.org"
+    },
+    {
+     "name": "Vlastimil Babka",
+     "email": "vbabka@kernel.org"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    },
+    {
+     "name": "Michal Hocko",
+     "email": "mhocko@suse.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/admin-guide/sysctl/vm.rst",
+    "Documentation/core-api/gfp_mask-from-fs-io.rst",
+    "fs/proc/meminfo.c",
+    "include/linux/cacheflush.h",
+    "include/linux/folio_batch.h",
+    "include/linux/gfp.h",
+    "include/linux/gfp_types.h",
+    "include/linux/highmem-internal.h",
+    "include/linux/highmem.h",
+    "include/linux/leafops.h",
+    "include/linux/memory.h",
+    "include/linux/mm.h",
+    "include/linux/mm_*.h",
+    "include/linux/mmdebug.h",
+    "include/linux/mmu_notifier.h",
+    "include/linux/mmzone.h",
+    "include/linux/pagewalk.h",
+    "include/linux/pfn.h",
+    "include/linux/pgalloc.h",
+    "include/linux/pgtable.h",
+    "include/linux/ptdump.h",
+    "include/linux/sched/mm.h",
+    "include/linux/vm_event_item.h",
+    "include/linux/vmpressure.h",
+    "include/linux/vmstat.h",
+    "include/trace/events/mmflags.h",
+    "include/trace/events/pagemap.h",
+    "kernel/fork.c",
+    "mm/Kconfig",
+    "mm/debug.c",
+    "mm/folio-compat.c",
+    "mm/folio.c",
+    "mm/highmem.c",
+    "mm/init-mm.c",
+    "mm/internal.h",
+    "mm/maccess.c",
+    "mm/memory.c",
+    "mm/mmu_notifier.c",
+    "mm/mmzone.c",
+    "mm/pagewalk.c",
+    "mm/pgtable-generic.c",
+    "mm/ptdump.c",
+    "mm/util.c",
+    "mm/vmpressure.c",
+    "mm/vmstat.c",
+    "scripts/gdb/linux/mm.py"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - EXECMEM",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "include/linux/execmem.h",
+    "mm/execmem.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - GUP (GET USER PAGES)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Jason Gunthorpe",
+     "email": "jgg@nvidia.com"
+    },
+    {
+     "name": "John Hubbard",
+     "email": "jhubbard@nvidia.com"
+    },
+    {
+     "name": "Peter Xu",
+     "email": "peterx@redhat.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/core-api/pin_user_pages.rst",
+    "mm/gup.c",
+    "mm/gup_test.c",
+    "mm/gup_test.h",
+    "tools/mm/gup_bench.c",
+    "tools/testing/selftests/mm/gup.c",
+    "tools/testing/selftests/mm/gup_longterm.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - KSM (Kernel Samepage Merging)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Xu Xin",
+     "email": "xu.xin@linux.dev"
+    },
+    {
+     "name": "Chengming Zhou",
+     "email": "chengming.zhou@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-ksm",
+    "Documentation/admin-guide/mm/ksm.rst",
+    "Documentation/mm/ksm.rst",
+    "include/linux/ksm.h",
+    "include/trace/events/ksm.h",
+    "mm/ksm.c",
+    "mm/mm_slot.h"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - MEMORY HOT(UN)PLUG",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    },
+    {
+     "name": "Oscar Salvador",
+     "email": "osalvador@suse.de"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org",
+    "linux-cxl@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-devices-memory",
+    "Documentation/admin-guide/mm/memory-hotplug.rst",
+    "Documentation/core-api/memory-hotplug.rst",
+    "drivers/base/memory.c",
+    "include/linux/memory_hotplug.h",
+    "include/linux/memremap.h",
+    "mm/memory_hotplug.c",
+    "mm/memremap.c",
+    "tools/testing/selftests/memory-hotplug/"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - MEMORY MAP",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Muchun Song",
+     "email": "muchun.song@linux.dev"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    },
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/mm/memory-model.rst",
+    "arch/*/include/asm/sparsemem.h",
+    "include/asm-generic/memory_model.h",
+    "mm/sparse-vmemmap.c",
+    "mm/sparse.c",
+    "mm/sparse.h"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Kairui Song",
+     "email": "kasong@tencent.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Barry Song",
+     "email": "baohua@kernel.org"
+    },
+    {
+     "name": "Qi Zheng",
+     "email": "qi.zheng@linux.dev"
+    },
+    {
+     "name": "Shakeel Butt",
+     "email": "shakeel.butt@linux.dev"
+    },
+    {
+     "name": "Axel Rasmussen",
+     "email": "axelrasmussen@google.com"
+    },
+    {
+     "name": "Yuanchu Xie",
+     "email": "yuanchu@google.com"
+    },
+    {
+     "name": "Wei Xu",
+     "email": "weixugc@google.com"
+    },
+    {
+     "name": "Baoquan He",
+     "email": "baoquan.he@linux.dev"
+    },
+    {
+     "name": "Baolin Wang",
+     "email": "baolin.wang@linux.alibaba.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm"
+   ],
+   "files": [
+    "Documentation/admin-guide/mm/multigen_lru.rst",
+    "Documentation/mm/multigen_lru.rst",
+    "include/linux/mm_inline.h",
+    "include/linux/mmzone.h",
+    "mm/vmscan.c",
+    "mm/workingset.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - MIGRATION",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Zi Yan",
+     "email": "ziy@nvidia.com"
+    },
+    {
+     "name": "Matthew Brost",
+     "email": "matthew.brost@intel.com"
+    },
+    {
+     "name": "Joshua Hahn",
+     "email": "joshua.hahnjy@gmail.com"
+    },
+    {
+     "name": "Byungchul Park",
+     "email": "byungchul@sk.com"
+    },
+    {
+     "name": "Gregory Price",
+     "email": "gourry@gourry.net"
+    },
+    {
+     "name": "Ying Huang",
+     "email": "ying.huang@linux.alibaba.com"
+    },
+    {
+     "name": "Alistair Popple",
+     "email": "apopple@nvidia.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "include/linux/migrate.h",
+    "include/linux/migrate_mode.h",
+    "include/trace/events/migrate.h",
+    "mm/migrate.c",
+    "mm/migrate_device.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - MISC",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Liam R. Howlett",
+     "email": "liam@infradead.org"
+    },
+    {
+     "name": "Vlastimil Babka",
+     "email": "vbabka@kernel.org"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    },
+    {
+     "name": "Michal Hocko",
+     "email": "mhocko@suse.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm",
+    "Documentation/ABI/testing/sysfs-kernel-mm-cma",
+    "Documentation/ABI/testing/sysfs-kernel-mm-numa",
+    "Documentation/admin-guide/mm/",
+    "Documentation/core-api/memory-allocation.rst",
+    "Documentation/core-api/mm-api.rst",
+    "Documentation/mm/",
+    "fs/proc/page.c",
+    "include/linux/backing-dev-defs.h",
+    "include/linux/backing-dev.h",
+    "include/linux/cma.h",
+    "include/linux/dmapool.h",
+    "include/linux/ioremap.h",
+    "include/linux/kernel-page-flags.h",
+    "include/linux/page_idle.h",
+    "include/trace/events/cma.h",
+    "include/uapi/linux/kernel-page-flags.h",
+    "mm/backing-dev.c",
+    "mm/char-mem.c",
+    "mm/cma.c",
+    "mm/cma.h",
+    "mm/cma_debug.c",
+    "mm/cma_sysfs.c",
+    "mm/dmapool.c",
+    "mm/dmapool_test.c",
+    "mm/early_ioremap.c",
+    "mm/fadvise.c",
+    "mm/ioremap.c",
+    "mm/mapping_dirty_helpers.c",
+    "mm/page_idle.c",
+    "mm/pgalloc-track.h",
+    "mm/process_vm_access.c",
+    "tools/lib/mm/",
+    "tools/mm/",
+    "tools/testing/selftests/mm/"
+   ],
+   "excludes": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-damon",
+    "Documentation/admin-guide/mm/damon/",
+    "Documentation/mm/damon/"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - NUMA MEMBLOCKS AND NUMA EMULATION",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/rppt/memblock.git"
+   ],
+   "files": [
+    "include/linux/numa.h",
+    "include/linux/numa_memblks.h",
+    "mm/numa.c",
+    "mm/numa_emulation.c",
+    "mm/numa_memblks.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - NUMA PLACEMENT",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    },
+    {
+     "name": "Gregory Price",
+     "email": "gourry@gourry.net"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Zi Yan",
+     "email": "ziy@nvidia.com"
+    },
+    {
+     "name": "Joshua Hahn",
+     "email": "joshua.hahnjy@gmail.com"
+    },
+    {
+     "name": "Rakie Kim",
+     "email": "rakie.kim@sk.com"
+    },
+    {
+     "name": "Ying Huang",
+     "email": "ying.huang@linux.alibaba.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-memory-tiers",
+    "Documentation/ABI/testing/sysfs-kernel-mm-mempolicy",
+    "Documentation/ABI/testing/sysfs-kernel-mm-mempolicy-weighted-interleave",
+    "Documentation/admin-guide/numastat.rst",
+    "include/linux/memory-tiers.h",
+    "include/linux/mempolicy.h",
+    "include/uapi/linux/mempolicy.h",
+    "mm/memory-tiers.c",
+    "mm/mempolicy.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - OOM KILLER",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Michal Hocko",
+     "email": "mhocko@suse.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "David Rientjes",
+     "email": "rientjes@google.com"
+    },
+    {
+     "name": "Shakeel Butt",
+     "email": "shakeel.butt@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "include/linux/oom.h",
+    "include/trace/events/oom.h",
+    "include/uapi/linux/oom.h",
+    "mm/oom_kill.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - PAGE ALLOCATOR",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Vlastimil Babka",
+     "email": "vbabka@kernel.org"
+    },
+    {
+     "name": "Johannes Weiner",
+     "email": "hannes@cmpxchg.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Suren Baghdasaryan",
+     "email": "surenb@google.com"
+    },
+    {
+     "name": "Michal Hocko",
+     "email": "mhocko@suse.com"
+    },
+    {
+     "name": "Brendan Jackman",
+     "email": "brendan.jackman@linux.dev"
+    },
+    {
+     "name": "Zi Yan",
+     "email": "ziy@nvidia.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc.git page_alloc/for-next"
+   ],
+   "files": [
+    "include/linux/compaction.h",
+    "include/linux/gfp.h",
+    "include/linux/page-isolation.h",
+    "include/linux/pageblock-flags.h",
+    "include/linux/page_ext.h",
+    "include/trace/events/compaction.h",
+    "include/trace/events/page_isolation.h",
+    "include/trace/events/page_ref.h",
+    "mm/compaction.c",
+    "mm/debug_page_alloc.c",
+    "mm/debug_page_ref.c",
+    "mm/fail_page_alloc.c",
+    "mm/page_alloc.c",
+    "mm/page_alloc.h",
+    "mm/page_ext.c",
+    "mm/page_frag_cache.c",
+    "mm/page_isolation.c",
+    "mm/page_owner.c",
+    "mm/page_poison.c",
+    "mm/page_reporting.c",
+    "mm/page_reporting.h",
+    "mm/show_mem.c",
+    "mm/shuffle.c",
+    "mm/shuffle.h",
+    "scripts/gdb/linux/page_owner.py",
+    "tools/mm/page_owner_filter.c",
+    "tools/mm/page_owner_sort.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - RECLAIM",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Johannes Weiner",
+     "email": "hannes@cmpxchg.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Michal Hocko",
+     "email": "mhocko@kernel.org"
+    },
+    {
+     "name": "Qi Zheng",
+     "email": "qi.zheng@linux.dev"
+    },
+    {
+     "name": "Shakeel Butt",
+     "email": "shakeel.butt@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "include/trace/events/vmscan.h",
+    "mm/vmscan.c",
+    "mm/workingset.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - RMAP (REVERSE MAPPING)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    },
+    {
+     "name": "Lorenzo Stoakes",
+     "email": "ljs@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Rik van Riel",
+     "email": "riel@surriel.com"
+    },
+    {
+     "name": "Liam R. Howlett",
+     "email": "liam@infradead.org"
+    },
+    {
+     "name": "Vlastimil Babka",
+     "email": "vbabka@kernel.org"
+    },
+    {
+     "name": "Harry Yoo",
+     "email": "harry@kernel.org"
+    },
+    {
+     "name": "Jann Horn",
+     "email": "jannh@google.com"
+    },
+    {
+     "name": "Lance Yang",
+     "email": "lance.yang@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "include/linux/rmap.h",
+    "mm/interval_tree.c",
+    "mm/page_vma_mapped.c",
+    "mm/rmap.c",
+    "tools/testing/selftests/mm/rmap.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - SECRETMEM",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "include/linux/secretmem.h",
+    "mm/secretmem.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - SHARED MEMORY (SHMEM/TMPFS/MEMFD)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Hugh Dickins",
+     "email": "hughd@google.com"
+    },
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Baolin Wang",
+     "email": "baolin.wang@linux.alibaba.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/filesystems/tmpfs.rst",
+    "Documentation/mm/shmfs.rst",
+    "Documentation/userspace-api/mfd_noexec.rst",
+    "include/linux/memfd.h",
+    "include/linux/shmem_fs.h",
+    "include/uapi/linux/memfd.h",
+    "mm/memfd.c",
+    "mm/shmem.c",
+    "mm/shmem_quota.c",
+    "tools/testing/selftests/memfd/",
+    "tools/testing/selftests/tmpfs/"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - SLAB ALLOCATOR",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Vlastimil Babka",
+     "email": "vbabka@kernel.org"
+    },
+    {
+     "name": "Harry Yoo",
+     "email": "harry@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Hao Li",
+     "email": "hao.li@linux.dev"
+    },
+    {
+     "name": "Christoph Lameter",
+     "email": "cl@gentwo.org"
+    },
+    {
+     "name": "David Rientjes",
+     "email": "rientjes@google.com"
+    },
+    {
+     "name": "Roman Gushchin",
+     "email": "roman.gushchin@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git slab/for-next"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-slab",
+    "Documentation/admin-guide/mm/slab.rst",
+    "Documentation/mm/slab.rst",
+    "include/linux/mempool.h",
+    "include/linux/slab.h",
+    "include/trace/events/kmem.h",
+    "lib/tests/slub_kunit.c",
+    "mm/failslab.c",
+    "mm/mempool.c",
+    "mm/slab.h",
+    "mm/slab_common.c",
+    "mm/slub.c",
+    "scripts/gdb/linux/slab.py",
+    "tools/cgroup/memcg_slabinfo.py",
+    "tools/include/linux/slab.h",
+    "tools/lib/slab.c",
+    "tools/mm/slabinfo-gnuplot.sh",
+    "tools/mm/slabinfo.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - SWAP",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Chris Li",
+     "email": "chrisl@kernel.org"
+    },
+    {
+     "name": "Kairui Song",
+     "email": "kasong@tencent.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Kemeng Shi",
+     "email": "shikemeng@huaweicloud.com"
+    },
+    {
+     "name": "Nhat Pham",
+     "email": "nphamcs@gmail.com"
+    },
+    {
+     "name": "Baoquan He",
+     "email": "baoquan.he@linux.dev"
+    },
+    {
+     "name": "Barry Song",
+     "email": "baohua@kernel.org"
+    },
+    {
+     "name": "Youngjun Park",
+     "email": "youngjun.park@lge.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-swap",
+    "Documentation/mm/swap-table.rst",
+    "include/linux/swap.h",
+    "include/linux/swap_ops.h",
+    "include/linux/swapfile.h",
+    "include/linux/swapops.h",
+    "mm/page_io.c",
+    "mm/swap.h",
+    "mm/swap_state.c",
+    "mm/swap_table.h",
+    "mm/swapfile.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - THP (TRANSPARENT HUGE PAGE)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    },
+    {
+     "name": "Zi Yan",
+     "email": "ziy@nvidia.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Baolin Wang",
+     "email": "baolin.wang@linux.alibaba.com"
+    },
+    {
+     "name": "Liam R. Howlett",
+     "email": "liam@infradead.org"
+    },
+    {
+     "name": "Nico Pache",
+     "email": "nico.pache@linux.dev"
+    },
+    {
+     "name": "Ryan Roberts",
+     "email": "ryan.roberts@arm.com"
+    },
+    {
+     "name": "Dev Jain",
+     "email": "dev.jain@arm.com"
+    },
+    {
+     "name": "Barry Song",
+     "email": "baohua@kernel.org"
+    },
+    {
+     "name": "Lance Yang",
+     "email": "lance.yang@linux.dev"
+    },
+    {
+     "name": "Usama Arif",
+     "email": "usama.arif@linux.dev"
+    },
+    {
+     "name": "Kiryl Shutsemau",
+     "email": "kas@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next"
+   ],
+   "files": [
+    "Documentation/ABI/testing/sysfs-kernel-mm-transparent-hugepage",
+    "Documentation/admin-guide/mm/transhuge.rst",
+    "include/linux/huge_mm.h",
+    "include/linux/khugepaged.h",
+    "include/trace/events/huge_memory.h",
+    "include/trace/events/thp.h",
+    "mm/collapse.h",
+    "mm/huge_memory.c",
+    "mm/khugepaged.c",
+    "mm/mm_slot.h",
+    "tools/mm/thpmaps",
+    "tools/testing/selftests/mm/khugepaged.c",
+    "tools/testing/selftests/mm/split_huge_page_test.c",
+    "tools/testing/selftests/mm/transhuge-stress.c"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - USERFAULTFD",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Mike Rapoport",
+     "email": "rppt@kernel.org"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Peter Xu",
+     "email": "peterx@redhat.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/admin-guide/mm/userfaultfd.rst",
+    "include/asm-generic/pgtable_uffd.h",
+    "include/linux/userfaultfd_k.h",
+    "include/uapi/linux/userfaultfd.h",
+    "mm/userfaultfd.c",
+    "tools/testing/selftests/mm/uffd-*.[ch]"
+   ]
+  },
+  {
+   "title": "MEMORY MANAGEMENT - VMA",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Lorenzo Stoakes",
+     "email": "ljs@kernel.org"
+    },
+    {
+     "name": "Liam R. Howlett",
+     "email": "liam@infradead.org"
+    },
+    {
+     "name": "Suren Baghdasaryan",
+     "email": "surenb@google.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Vlastimil Babka",
+     "email": "vbabka@kernel.org"
+    },
+    {
+     "name": "Shakeel Butt",
+     "email": "shakeel.butt@linux.dev"
+    },
+    {
+     "name": "Pedro Falcato",
+     "email": "pfalcato@suse.de"
+    },
+    {
+     "name": "David Hildenbrand",
+     "email": "david@kernel.org"
+    },
+    {
+     "name": "Jann Horn",
+     "email": "jannh@google.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/mm/vma.git for-next"
+   ],
+   "files": [
+    "Documentation/core-api/protection-keys.rst",
+    "Documentation/filesystems/mmap_prepare.rst",
+    "Documentation/mm/process_addrs.rst",
+    "Documentation/userspace-api/mseal.rst",
+    "fs/proc/task_mmu.c",
+    "fs/proc/task_nommu.c",
+    "include/linux/mman.h",
+    "include/linux/mmap_lock.h",
+    "include/linux/pkeys.h",
+    "include/trace/events/mmap.h",
+    "include/trace/events/mmap_lock.h",
+    "include/uapi/asm-generic/mman-common.h",
+    "include/uapi/linux/mman.h",
+    "mm/char-mem.c",
+    "mm/madvise.c",
+    "mm/mincore.c",
+    "mm/mlock.c",
+    "mm/mmap.c",
+    "mm/mmap_lock.c",
+    "mm/mprotect.c",
+    "mm/mremap.c",
+    "mm/mseal.c",
+    "mm/msync.c",
+    "mm/nommu.c",
+    "mm/vma.c",
+    "mm/vma.h",
+    "mm/vma_exec.c",
+    "mm/vma_init.c",
+    "mm/vma_internal.h",
+    "tools/testing/selftests/mm/merge.c",
+    "tools/testing/vma/"
+   ]
+  },
+  {
+   "title": "MMU GATHER AND TLB INVALIDATION",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Will Deacon",
+     "email": "will@kernel.org"
+    },
+    {
+     "name": "Aneesh Kumar K.V",
+     "email": "aneesh.kumar@kernel.org"
+    },
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Nick Piggin",
+     "email": "npiggin@gmail.com"
+    },
+    {
+     "name": "Peter Zijlstra",
+     "email": "peterz@infradead.org"
+    }
+   ],
+   "lists": [
+    "linux-arch@vger.kernel.org",
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/core-api/cachetlb.rst",
+    "arch/*/include/asm/tlb.h",
+    "include/asm-generic/tlb.h",
+    "include/trace/events/tlb.h",
+    "mm/mmu_gather.c"
+   ]
+  },
+  {
+   "title": "PAGE CACHE",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Matthew Wilcox (Oracle)",
+     "email": "willy@infradead.org"
+    },
+    {
+     "name": "Jan Kara",
+     "email": "jack@suse.cz"
+    }
+   ],
+   "lists": [
+    "linux-fsdevel@vger.kernel.org",
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.infradead.org/users/willy/pagecache.git"
+   ],
+   "files": [
+    "Documentation/filesystems/locking.rst",
+    "Documentation/filesystems/vfs.rst",
+    "include/linux/pagemap.h",
+    "include/linux/writeback.h",
+    "include/trace/events/filemap.h",
+    "include/trace/events/readahead.h",
+    "include/trace/events/writeback.h",
+    "mm/filemap.c",
+    "mm/page-writeback.c",
+    "mm/readahead.c",
+    "mm/truncate.c"
+   ]
+  },
+  {
+   "title": "PAGE TABLE CHECK",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Pasha Tatashin",
+     "email": "pasha.tatashin@soleen.com"
+    },
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/mm/page_table_check.rst",
+    "include/linux/page_table_check.h",
+    "mm/page_table_check.c"
+   ]
+  },
+  {
+   "title": "PER-CPU MEMORY ALLOCATOR",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Dennis Zhou",
+     "email": "dennis@kernel.org"
+    },
+    {
+     "name": "Tejun Heo",
+     "email": "tj@kernel.org"
+    },
+    {
+     "name": "Christoph Lameter",
+     "email": "cl@gentwo.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/dennis/percpu.git"
+   ],
+   "files": [
+    "arch/*/include/asm/percpu.h",
+    "include/linux/percpu*.h",
+    "include/trace/events/percpu.h",
+    "lib/percpu*.c",
+    "mm/percpu*.c",
+    "mm/percpu-internal.h"
+   ]
+  },
+  {
+   "title": "POSIX CLOCKS and TIMERS",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Anna-Maria Behnsen",
+     "email": "anna-maria@linutronix.de"
+    },
+    {
+     "name": "Frederic Weisbecker",
+     "email": "frederic@kernel.org"
+    },
+    {
+     "name": "Thomas Gleixner",
+     "email": "tglx@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-kernel@vger.kernel.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git timers/core"
+   ],
+   "files": [
+    "fs/timerfd.c",
+    "include/linux/time_namespace.h",
+    "include/linux/timerfd.h",
+    "include/uapi/linux/time.h",
+    "include/uapi/linux/timerfd.h",
+    "include/trace/events/timer*",
+    "kernel/time/itimer.c",
+    "kernel/time/posix-*",
+    "kernel/time/namespace.c",
+    "kernel/time/namespace_vdso.c"
+   ]
+  },
+  {
+   "title": "S390 DASD DRIVER",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Stefan Haberland",
+     "email": "sth@linux.ibm.com"
+    },
+    {
+     "name": "Jan Hoeppner",
+     "email": "hoeppner@linux.ibm.com"
+    }
+   ],
+   "lists": [
+    "linux-s390@vger.kernel.org"
+   ],
+   "files": [
+    "block/partitions/ibm.c",
+    "drivers/s390/block/dasd*",
+    "include/linux/dasd_mod.h"
+   ]
+  },
+  {
+   "title": "SECURE ENCRYPTING DEVICE (SED) OPAL DRIVER",
+   "status": "Supported",
+   "maintainers": [
+    {
+     "name": "Jonathan Derrick",
+     "email": "jonathan.derrick@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-block@vger.kernel.org"
+   ],
+   "files": [
+    "block/opal_proto.h",
+    "block/sed*",
+    "include/linux/sed*",
+    "include/uapi/linux/sed*"
+   ]
+  },
+  {
+   "title": "SHRINKER",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Dave Chinner",
+     "email": "david@fromorbit.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Qi Zheng",
+     "email": "qi.zheng@linux.dev"
+    },
+    {
+     "name": "Roman Gushchin",
+     "email": "roman.gushchin@linux.dev"
+    },
+    {
+     "name": "Muchun Song",
+     "email": "muchun.song@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/admin-guide/mm/shrinker_debugfs.rst",
+    "include/linux/list_lru.h",
+    "include/linux/shrinker.h",
+    "mm/list_lru.c",
+    "mm/shrinker.c",
+    "mm/shrinker_debug.c",
+    "tools/cgroup/memcg_shrinker.py"
+   ]
+  },
+  {
+   "title": "VMALLOC",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Andrew Morton",
+     "email": "akpm@linux-foundation.org"
+    },
+    {
+     "name": "Uladzislau Rezki",
+     "email": "urezki@gmail.com"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "trees": [
+    "git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm"
+   ],
+   "files": [
+    "include/linux/vmalloc.h",
+    "include/trace/events/vmalloc.h",
+    "lib/test_vmalloc.c",
+    "mm/vmalloc.c",
+    "mm/vmalloc.h",
+    "scripts/gdb/linux/vmalloc.py"
+   ]
+  },
+  {
+   "title": "ZONED BLOCK DEVICE (BLOCK LAYER)",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Damien Le Moal",
+     "email": "dlemoal@kernel.org"
+    }
+   ],
+   "lists": [
+    "linux-block@vger.kernel.org"
+   ],
+   "files": [
+    "block/blk-zoned.c",
+    "include/uapi/linux/blkzoned.h"
+   ]
+  },
+  {
+   "title": "ZSMALLOC COMPRESSED SLAB MEMORY ALLOCATOR",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Minchan Kim",
+     "email": "minchan@kernel.org"
+    },
+    {
+     "name": "Sergey Senozhatsky",
+     "email": "senozhatsky@chromium.org"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/mm/zsmalloc.rst",
+    "include/linux/zsmalloc.h",
+    "mm/zpdesc.h",
+    "mm/zsmalloc.c"
+   ]
+  },
+  {
+   "title": "ZSWAP COMPRESSED SWAP CACHING",
+   "status": "Maintained",
+   "maintainers": [
+    {
+     "name": "Johannes Weiner",
+     "email": "hannes@cmpxchg.org"
+    },
+    {
+     "name": "Yosry Ahmed",
+     "email": "yosry@kernel.org"
+    },
+    {
+     "name": "Nhat Pham",
+     "email": "nphamcs@gmail.com"
+    }
+   ],
+   "reviewers": [
+    {
+     "name": "Chengming Zhou",
+     "email": "chengming.zhou@linux.dev"
+    }
+   ],
+   "lists": [
+    "linux-mm@kvack.org"
+   ],
+   "files": [
+    "Documentation/admin-guide/mm/zswap.rst",
+    "include/linux/zswap.h",
+    "mm/zswap.c",
+    "tools/testing/selftests/cgroup/test_zswap.c"
+   ]
+  }
+ ],
+ "kconfig": [
+  {
+   "name": "EXT4_FS",
+   "type": "tristate",
+   "defined_in": "fs/ext4/Kconfig",
+   "line": 2,
+   "prompt": "The Extended 4 (ext4) filesystem"
+  },
+  {
+   "name": "EXT4_USE_FOR_EXT2",
+   "type": "bool",
+   "defined_in": "fs/ext4/Kconfig",
+   "line": 35,
+   "prompt": "Use ext4 for ext2 file systems",
+   "depends_on": "EXT4_FS && EXT2_FS=n"
+  },
+  {
+   "name": "EXT4_FS_POSIX_ACL",
+   "type": "bool",
+   "defined_in": "fs/ext4/Kconfig",
+   "line": 46,
+   "prompt": "Ext4 POSIX Access Control Lists",
+   "depends_on": "EXT4_FS"
+  },
+  {
+   "name": "EXT4_FS_SECURITY",
+   "type": "bool",
+   "defined_in": "fs/ext4/Kconfig",
+   "line": 56,
+   "prompt": "Ext4 Security Labels",
+   "depends_on": "EXT4_FS"
+  },
+  {
+   "name": "EXT4_DEBUG",
+   "type": "bool",
+   "defined_in": "fs/ext4/Kconfig",
+   "line": 68,
+   "prompt": "Ext4 debugging support",
+   "depends_on": "EXT4_FS"
+  },
+  {
+   "name": "EXT4_KUNIT_TESTS",
+   "type": "tristate",
+   "defined_in": "fs/ext4/Kconfig",
+   "line": 77,
+   "prompt": "KUnit tests for ext4",
+   "depends_on": "EXT4_FS && KUNIT"
+  },
+  {
+   "name": "BLOCK",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 5,
+   "prompt": "Enable the block layer"
+  },
+  {
+   "name": "BLOCK_LEGACY_AUTOLOAD",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 29,
+   "prompt": "Legacy autoloading support"
+  },
+  {
+   "name": "BLK_RQ_ALLOC_TIME",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 39
+  },
+  {
+   "name": "BLK_CGROUP_RWSTAT",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 42
+  },
+  {
+   "name": "BLK_CGROUP_PUNT_BIO",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 45
+  },
+  {
+   "name": "BLK_DEV_BSG_COMMON",
+   "type": "tristate",
+   "defined_in": "block/Kconfig",
+   "line": 48
+  },
+  {
+   "name": "BLK_ICQ",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 51
+  },
+  {
+   "name": "BLK_DEV_BSGLIB",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 54,
+   "prompt": "Block layer SG support v4 helper lib"
+  },
+  {
+   "name": "BLK_DEV_INTEGRITY",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 63,
+   "prompt": "Block layer data integrity support"
+  },
+  {
+   "name": "BLK_DEV_WRITE_MOUNTED",
+   "type": "int",
+   "defined_in": "block/Kconfig",
+   "line": 77,
+   "prompt": "Allow writing to mounted block devices"
+  },
+  {
+   "name": "BLK_DEV_ZONED",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 97,
+   "prompt": "Zoned block device support"
+  },
+  {
+   "name": "BLK_DEV_THROTTLING",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 106,
+   "prompt": "Block layer bio throttling support",
+   "depends_on": "BLK_CGROUP"
+  },
+  {
+   "name": "BLK_WBT",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 118,
+   "prompt": "Enable support for block device writeback throttling"
+  },
+  {
+   "name": "BLK_WBT_MQ",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 127,
+   "prompt": "Enable writeback throttling by default",
+   "depends_on": "BLK_WBT"
+  },
+  {
+   "name": "BLK_CGROUP_IOLATENCY",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 134,
+   "prompt": "Enable support for latency based cgroup IO protection",
+   "depends_on": "BLK_CGROUP"
+  },
+  {
+   "name": "BLK_CGROUP_FC_APPID",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 145,
+   "prompt": "Enable support to track FC I/O Traffic across cgroup applications",
+   "depends_on": "BLK_CGROUP && NVME_FC"
+  },
+  {
+   "name": "BLK_CGROUP_IOCOST",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 154,
+   "prompt": "Enable support for cost model based cgroup IO controller",
+   "depends_on": "BLK_CGROUP"
+  },
+  {
+   "name": "BLK_CGROUP_IOPRIO",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 164,
+   "prompt": "Cgroup I/O controller for assigning an I/O priority class",
+   "depends_on": "BLK_CGROUP"
+  },
+  {
+   "name": "BLK_DEBUG_FS",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 173,
+   "prompt": "Block layer debugging information in debugfs",
+   "depends_on": "DEBUG_FS"
+  },
+  {
+   "name": "BLK_SED_OPAL",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 185,
+   "prompt": "Logic for interfacing with Opal enabled SEDs",
+   "depends_on": "KEYS"
+  },
+  {
+   "name": "BLK_INLINE_ENCRYPTION",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 195,
+   "prompt": "Enable inline encryption support in block layer"
+  },
+  {
+   "name": "BLK_INLINE_ENCRYPTION_FALLBACK",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 202,
+   "prompt": "Enable crypto API fallback for blk-crypto",
+   "depends_on": "BLK_INLINE_ENCRYPTION"
+  },
+  {
+   "name": "BLK_PM",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 214
+  },
+  {
+   "name": "BLOCK_HOLDER_DEPRECATED",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 218
+  },
+  {
+   "name": "BLK_MQ_STACKING",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 221
+  },
+  {
+   "name": "BLK_ERROR_INJECTION",
+   "type": "bool",
+   "defined_in": "block/Kconfig",
+   "line": 224,
+   "prompt": "Enable block layer error injection"
+  }
+ ]
+}

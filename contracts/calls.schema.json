@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/calls.schema.json",
+  "title": "Kernel City calls",
+  "description": "Call edges between functions for one build configuration. T7 writes direct edges, T8 adds indirect (function-pointer) edges, T13 may mark indirect edges confirmed by a trace. Callers and callees refer to symbol ids from symbols.json.",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "build", "generated_by", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": "calls" },
+    "schema_version": { "$ref": "#/$defs/schema_version" },
+    "kernel": { "$ref": "#/$defs/kernel" },
+    "build": { "$ref": "#/$defs/build" },
+    "generated_by": { "$ref": "#/$defs/generated_by" },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "type": "string" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["arch", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "arch": { "type": "string" },
+        "config": { "type": "string" },
+        "compiler": { "type": "string" },
+        "extractor": { "enum": ["libclang", "clang-plugin", "regex"] }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "tool": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    },
+    "symbol_id": { "type": "string", "pattern": "^[^:]+:[A-Za-z_][A-Za-z0-9_]*(@[0-9]+)?$" },
+    "edge": {
+      "type": "object",
+      "required": ["caller", "callee", "callee_name", "kind", "confidence", "file", "line", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "caller": { "$ref": "#/$defs/symbol_id" },
+        "callee": {
+          "description": "Symbol id of the target, or null when the target is not in symbols.json (e.g. not built in this config, or an extern outside scope).",
+          "oneOf": [{ "$ref": "#/$defs/symbol_id" }, { "type": "null" }]
+        },
+        "callee_name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "kind": { "enum": ["direct", "indirect"] },
+        "confidence": {
+          "description": "direct edges are 'confirmed'. Indirect edges from initialiser scans are 'unconfirmed' (drawn dashed) until a trace or a stronger analysis confirms them.",
+          "enum": ["confirmed", "unconfirmed"]
+        },
+        "file": { "description": "File containing the call site", "type": "string" },
+        "line": { "description": "1-based line of the call site", "type": "integer", "minimum": 1 },
+        "count": { "description": "Number of call sites from caller to callee collapsed into this edge (default 1; line is the first)", "type": "integer", "minimum": 1 },
+        "via": {
+          "description": "For indirect edges: the ops-table assignment that links the call site to the callee.",
+          "type": "object",
+          "required": ["field"],
+          "additionalProperties": false,
+          "properties": {
+            "struct": { "description": "Struct type of the ops table, e.g. file_operations", "type": "string" },
+            "field": { "description": "Member called through, e.g. read_iter", "type": "string" },
+            "table": { "description": "Symbol name of the initialised table, e.g. ext4_file_operations", "type": "string" },
+            "table_file": { "type": "string" },
+            "table_line": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "source": { "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex"] },
+        "confirmed_by": { "description": "For indirect edges confirmed later: e.g. a trace file name", "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "indirect" } } }, "then": { "required": ["via"] } },
+        { "if": { "properties": { "kind": { "const": "direct" } } }, "then": { "properties": { "confidence": { "const": "confirmed" } } } }
+      ]
+    }
+  }
+}

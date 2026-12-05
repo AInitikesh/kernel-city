@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/symbols.schema.json",
+  "title": "Kernel City symbols",
+  "description": "Function definitions with line ranges and export status, for one build configuration. Produced by T7 (data/symbols.json).",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "build", "generated_by", "symbols"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": "symbols" },
+    "schema_version": { "$ref": "#/$defs/schema_version" },
+    "kernel": { "$ref": "#/$defs/kernel" },
+    "build": { "$ref": "#/$defs/build" },
+    "generated_by": { "$ref": "#/$defs/generated_by" },
+    "symbols": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/symbol" }
+    }
+  },
+  "$defs": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "type": "string" }
+      }
+    },
+    "build": {
+      "description": "The configuration the symbols were extracted for. Default: arm64 defconfig, LLVM=1, libclang after the build.",
+      "type": "object",
+      "required": ["arch", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "arch": { "description": "Kernel ARCH value, e.g. arm64", "type": "string" },
+        "config": { "description": "Config name, e.g. defconfig, or a path to a .config", "type": "string" },
+        "compiler": { "description": "e.g. clang 19.1 (LLVM=1)", "type": "string" },
+        "extractor": { "description": "libclang | clang-plugin | regex (fixtures only)", "enum": ["libclang", "clang-plugin", "regex"] }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "tool": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    },
+    "symbol_id": {
+      "description": "Stable id: '<path>:<name>'. If one file defines the same name more than once (e.g. under different #ifdefs), later definitions get '@<start_line>' appended.",
+      "type": "string",
+      "pattern": "^[^:]+:[A-Za-z_][A-Za-z0-9_]*(@[0-9]+)?$"
+    },
+    "symbol": {
+      "type": "object",
+      "required": ["id", "name", "kind", "file", "start_line", "end_line", "static", "exported"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/symbol_id" },
+        "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "kind": { "enum": ["function"] },
+        "file": { "description": "Repo-relative path of the defining file", "type": "string" },
+        "start_line": { "description": "1-based line of the first line of the declaration (return type)", "type": "integer", "minimum": 1 },
+        "end_line": { "description": "1-based line of the closing brace", "type": "integer", "minimum": 1 },
+        "static": { "type": "boolean" },
+        "inline": { "type": "boolean" },
+        "exported": {
+          "description": "Export macro used, or null if not exported.",
+          "enum": [null, "EXPORT_SYMBOL", "EXPORT_SYMBOL_GPL", "EXPORT_SYMBOL_NS", "EXPORT_SYMBOL_NS_GPL", "EXPORT_SYMBOL_FOR_MODULES"]
+        },
+        "kernel_doc": { "description": "True if a /** kernel-doc comment directly precedes the definition", "type": "boolean" },
+        "signature": { "description": "Declaration text up to the opening brace, whitespace-collapsed", "type": "string" }
+      }
+    }
+  }
+}

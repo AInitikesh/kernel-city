@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Check that every kernel path and symbol a document mentions exists (DoD item 3).
+
+    python3 tools/check_refs.py                # all fixtures/samples and data/ documents
+    python3 tools/check_refs.py doc.json ...   # specific documents
+
+Known paths come from data/tree.json if present, else fixtures/samples/tree.sample.json.
+Known symbols come from data/symbols.json if present, else fixtures/samples/symbols.sample.json.
+For symbols defined in a vendored file (fixtures/src/<path>), the name must also
+appear on the symbol's start..end lines of that file.
+
+Front-end tasks can import known_paths() / known_symbols() from here in tests.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "fixtures"
+DATA = ROOT / "data"
+
+
+def _load(real: str, fixture: str) -> dict:
+    p = DATA / real
+    return json.loads((p if p.exists() else FIXTURES / "samples" / fixture).read_text())
+
+
+@lru_cache(maxsize=None)
+def known_paths() -> frozenset[str]:
+    tree = _load("tree.json", "tree.sample.json")
+    return frozenset([f["path"] for f in tree["files"]] + [d["path"] for d in tree["dirs"]])
+
+
+@lru_cache(maxsize=None)
+def known_symbols() -> dict[str, dict]:
+    syms = _load("symbols.json", "symbols.sample.json")
+    return {s["id"]: s for s in syms["symbols"]}
+
+
+def check_symbol_in_source(sym: dict) -> str | None:
+    src = FIXTURES / "src" / sym["file"]
+    if not src.exists():
+        return None
+    lines = src.read_text(errors="replace").split("\n")
+    span = "\n".join(lines[sym["start_line"] - 1: sym["end_line"]])
+    if sym["name"] + "(" not in span.replace(" (", "("):
+        return f"{sym['id']}: name not found in {sym['file']}:{sym['start_line']}-{sym['end_line']}"
+    return None
+
+
+def check_doc(doc: dict) -> list[str]:
+    paths, syms = known_paths(), known_symbols()
+    errs: list[str] = []
+
+    def path(p: str, where: str):
+        if p not in paths:
+            errs.append(f"{where}: unknown path {p!r}")
+
+    def sym(s: str | None, where: str):
+        if s is not None and s not in syms:
+            errs.append(f"{where}: unknown symbol {s!r}")
+
+    c = doc.get("contract")
+    if c == "tree":
+        for i, f in enumerate(doc["files"]):
+            for m in f.get("maintainers", []):
+                if m >= len(doc.get("maintainers", [])):
+                    errs.append(f"files/{i}: maintainer index {m} out of range")
+    elif c == "symbols":
+        for i, s in enumerate(doc["symbols"]):
+            path(s["file"], f"symbols/{i}")
+            if s["end_line"] < s["start_line"]:
+                errs.append(f"symbols/{i}: end_line before start_line")
+            e = check_symbol_in_source(s)
+            if e:
+                errs.append(e)
+    elif c == "calls":
+        for i, e in enumerate(doc["edges"]):
+            sym(e["caller"], f"edges/{i}.caller")
+            sym(e["callee"], f"edges/{i}.callee")
+            path(e["file"], f"edges/{i}.file")
+            if e["callee"] and syms.get(e["callee"], {}).get("name", e["callee_name"]) != e["callee_name"]:
+                errs.append(f"edges/{i}: callee_name does not match callee")
+    elif c == "layout":
+        for i, b in enumerate(doc["buildings"]):
+            path(b["path"], f"buildings/{i}")
+        for i, d in enumerate(doc["districts"]):
+            path(d["path"], f"districts/{i}")
+    elif c == "overlay":
+        for i, f in enumerate(doc.get("files", [])):
+            path(f["path"], f"files/{i}")
+        for i, s in enumerate(doc.get("symbols", [])):
+            sym(s["id"], f"symbols/{i}")
+        for i, ev in enumerate(doc.get("events", [])):
+            sym(ev.get("symbol"), f"events/{i}")
+            if ev.get("symbol") and syms[ev["symbol"]]["name"] != ev["name"]:
+                errs.append(f"events/{i}: name does not match symbol")
+    return errs
+
+
+def main(argv: list[str]) -> int:
+    targets = [Path(a) for a in argv] or sorted((FIXTURES / "samples").glob("*.json")) + (
+        sorted(DATA.rglob("*.json")) if DATA.is_dir() else [])
+    bad = 0
+    for t in targets:
+        errs = check_doc(json.loads(t.read_text()))
+        print(("FAIL " if errs else "ok   ") + str(t.relative_to(ROOT) if t.is_relative_to(ROOT) else t))
+        for e in errs[:20]:
+            print("     " + e)
+        bad += bool(errs)
+    print(f"{len(targets) - bad}/{len(targets)} reference-clean")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

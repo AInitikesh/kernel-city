@@ -1,0 +1,4297 @@
+{
+ "contract": "layout",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "generated_by": {
+  "task": "T0",
+  "tool": "pipeline/T0/cut_fixtures.py",
+  "provenance": "Placeholder shelf packing of the tree sample: footprint sqrt(lines)/6, height lines/100. For T4 to render; T6 replaces it."
+ },
+ "bounds": {
+  "min_x": 0.0,
+  "min_z": 0.0,
+  "max_x": 198.21,
+  "max_z": 192.4
+ },
+ "districts": [
+  {
+   "path": "block",
+   "x": 122.85,
+   "z": 99.39,
+   "w": 74.36,
+   "d": 57.02,
+   "depth": 1
+  },
+  {
+   "path": "block/partitions",
+   "x": 123.85,
+   "z": 100.39,
+   "w": 25.53,
+   "d": 19.19,
+   "depth": 2
+  },
+  {
+   "path": "fs",
+   "x": 1.0,
+   "z": 99.39,
+   "w": 120.85,
+   "d": 92.01,
+   "depth": 1
+  },
+  {
+   "path": "fs/ext4",
+   "x": 2.0,
+   "z": 100.39,
+   "w": 81.88,
+   "d": 59.9,
+   "depth": 2
+  },
+  {
+   "path": "mm",
+   "x": 1.0,
+   "z": 1.0,
+   "w": 128.15,
+   "d": 97.39,
+   "depth": 1
+  },
+  {
+   "path": "mm/damon",
+   "x": 2.0,
+   "z": 2.0,
+   "w": 35.57,
+   "d": 30.57,
+   "depth": 2
+  },
+  {
+   "path": "mm/damon/tests",
+   "x": 3.0,
+   "z": 3.0,
+   "w": 14.22,
+   "d": 13.22,
+   "depth": 3
+  },
+  {
+   "path": "mm/kasan",
+   "x": 38.57,
+   "z": 2.0,
+   "w": 26.42,
+   "d": 19.79,
+   "depth": 2
+  },
+  {
+   "path": "mm/kfence",
+   "x": 92.62,
+   "z": 33.57,
+   "w": 14.02,
+   "d": 12.32,
+   "depth": 2
+  },
+  {
+   "path": "mm/kmsan",
+   "x": 33.35,
+   "z": 33.57,
+   "w": 16.0,
+   "d": 14.06,
+   "depth": 2
+  },
+  {
+   "path": "mm/tests",
+   "x": 73.18,
+   "z": 86.95,
+   "w": 3.42,
+   "d": 3.42,
+   "depth": 2
+  }
+ ],
+ "buildings": [
+  {
+   "path": "block/Kconfig",
+   "x": 136.23,
+   "z": 151.74,
+   "w": 2.55,
+   "d": 2.55,
+   "height": 2.34,
+   "district": "block"
+  },
+  {
+   "path": "block/Kconfig.iosched",
+   "x": 194.32,
+   "z": 151.03,
+   "w": 1.14,
+   "d": 1.14,
+   "height": 0.5,
+   "district": "block"
+  },
+  {
+   "path": "block/Makefile",
+   "x": 124.38,
+   "z": 154.88,
+   "w": 1.07,
+   "d": 1.07,
+   "height": 0.5,
+   "district": "block"
+  },
+  {
+   "path": "block/badblocks.c",
+   "x": 189.61,
+   "z": 123.86,
+   "w": 6.56,
+   "d": 6.56,
+   "height": 15.5,
+   "district": "block"
+  },
+  {
+   "path": "block/bdev.c",
+   "x": 134.42,
+   "z": 134.92,
+   "w": 6.36,
+   "d": 6.36,
+   "height": 14.57,
+   "district": "block"
+  },
+  {
+   "path": "block/bfq-cgroup.c",
+   "x": 127.04,
+   "z": 134.94,
+   "w": 6.39,
+   "d": 6.39,
+   "height": 14.68,
+   "district": "block"
+  },
+  {
+   "path": "block/bfq-iosched.c",
+   "x": 157.68,
+   "z": 107.69,
+   "w": 14.6,
+   "d": 14.6,
+   "height": 76.78,
+   "district": "block"
+  },
+  {
+   "path": "block/bfq-iosched.h",
+   "x": 155.4,
+   "z": 134.63,
+   "w": 5.78,
+   "d": 5.78,
+   "height": 12.02,
+   "district": "block"
+  },
+  {
+   "path": "block/bfq-wf2q.c",
+   "x": 174.23,
+   "z": 124.02,
+   "w": 6.87,
+   "d": 6.87,
+   "height": 17.01,
+   "district": "block"
+  },
+  {
+   "path": "block/bio-integrity-auto.c",
+   "x": 181.53,
+   "z": 151.4,
+   "w": 1.88,
+   "d": 1.88,
+   "height": 1.27,
+   "district": "block"
+  },
+  {
+   "path": "block/bio-integrity-fs.c",
+   "x": 189.71,
+   "z": 151.24,
+   "w": 1.56,
+   "d": 1.56,
+   "height": 0.88,
+   "district": "block"
+  },
+  {
+   "path": "block/bio-integrity.c",
+   "x": 194.22,
+   "z": 141.12,
+   "w": 3.99,
+   "d": 3.99,
+   "height": 5.74,
+   "district": "block"
+  },
+  {
+   "path": "block/bio.c",
+   "x": 157.56,
+   "z": 124.48,
+   "w": 7.81,
+   "d": 7.81,
+   "height": 21.97,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-cgroup-fc-appid.c",
+   "x": 192.12,
+   "z": 151.09,
+   "w": 1.26,
+   "d": 1.26,
+   "height": 0.57,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-cgroup-rwstat.c",
+   "x": 184.4,
+   "z": 151.4,
+   "w": 1.87,
+   "d": 1.87,
+   "height": 1.26,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-cgroup-rwstat.h",
+   "x": 172.65,
+   "z": 151.48,
+   "w": 2.04,
+   "d": 2.04,
+   "height": 1.5,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-cgroup.c",
+   "x": 148.68,
+   "z": 124.56,
+   "w": 7.97,
+   "d": 7.97,
+   "height": 22.89,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-cgroup.h",
+   "x": 135.62,
+   "z": 147.4,
+   "w": 3.81,
+   "d": 3.81,
+   "height": 5.23,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-core.c",
+   "x": 141.64,
+   "z": 134.78,
+   "w": 6.09,
+   "d": 6.09,
+   "height": 13.35,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-crypto-fallback.c",
+   "x": 168.11,
+   "z": 141.31,
+   "w": 4.35,
+   "d": 4.35,
+   "height": 6.82,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-crypto-internal.h",
+   "x": 132.66,
+   "z": 151.76,
+   "w": 2.6,
+   "d": 2.6,
+   "height": 2.43,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-crypto-profile.c",
+   "x": 184.03,
+   "z": 141.24,
+   "w": 4.22,
+   "d": 4.22,
+   "height": 6.42,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-crypto-sysfs.c",
+   "x": 146.71,
+   "z": 151.66,
+   "w": 2.4,
+   "d": 2.4,
+   "height": 2.08,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-crypto.c",
+   "x": 189.18,
+   "z": 141.17,
+   "w": 4.08,
+   "d": 4.08,
+   "height": 5.98,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-flush.c",
+   "x": 130.76,
+   "z": 147.44,
+   "w": 3.89,
+   "d": 3.89,
+   "height": 5.46,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-ia-ranges.c",
+   "x": 188.31,
+   "z": 146.97,
+   "w": 2.95,
+   "d": 2.95,
+   "height": 3.14,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-integrity.c",
+   "x": 180.34,
+   "z": 147.03,
+   "w": 3.08,
+   "d": 3.08,
+   "height": 3.42,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-ioc.c",
+   "x": 154.32,
+   "z": 147.24,
+   "w": 3.5,
+   "d": 3.5,
+   "height": 4.42,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-iocost.c",
+   "x": 128.93,
+   "z": 125.66,
+   "w": 10.16,
+   "d": 10.16,
+   "height": 37.17,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-iolatency.c",
+   "x": 162.04,
+   "z": 134.49,
+   "w": 5.5,
+   "d": 5.5,
+   "height": 10.9,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-ioprio.c",
+   "x": 160.06,
+   "z": 151.58,
+   "w": 2.23,
+   "d": 2.23,
+   "height": 1.79,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-ioprio.h",
+   "x": 126.42,
+   "z": 154.84,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-lib.c",
+   "x": 176.22,
+   "z": 147.06,
+   "w": 3.15,
+   "d": 3.15,
+   "height": 3.57,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-map.c",
+   "x": 173.46,
+   "z": 141.31,
+   "w": 4.35,
+   "d": 4.35,
+   "height": 6.82,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-merge.c",
+   "x": 148.6,
+   "z": 134.65,
+   "w": 5.82,
+   "d": 5.82,
+   "height": 12.2,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-cpumap.c",
+   "x": 178.63,
+   "z": 151.42,
+   "w": 1.91,
+   "d": 1.91,
+   "height": 1.32,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-debugfs.c",
+   "x": 157.09,
+   "z": 141.53,
+   "w": 4.8,
+   "d": 4.8,
+   "height": 8.29,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-debugfs.h",
+   "x": 187.13,
+   "z": 151.25,
+   "w": 1.59,
+   "d": 1.59,
+   "height": 0.91,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-dma.c",
+   "x": 158.81,
+   "z": 147.24,
+   "w": 3.49,
+   "d": 3.49,
+   "height": 4.39,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-sched.c",
+   "x": 162.71,
+   "z": 141.35,
+   "w": 4.44,
+   "d": 4.44,
+   "height": 7.1,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-sched.h",
+   "x": 175.67,
+   "z": 151.47,
+   "w": 2.01,
+   "d": 2.01,
+   "height": 1.45,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-sysfs.c",
+   "x": 125.29,
+   "z": 151.9,
+   "w": 2.88,
+   "d": 2.88,
+   "height": 2.98,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq-tag.c",
+   "x": 178.78,
+   "z": 141.28,
+   "w": 4.29,
+   "d": 4.29,
+   "height": 6.62,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq.c",
+   "x": 172.09,
+   "z": 106.5,
+   "w": 12.23,
+   "d": 12.23,
+   "height": 53.87,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-mq.h",
+   "x": 149.77,
+   "z": 147.29,
+   "w": 3.6,
+   "d": 3.6,
+   "height": 4.67,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-pm.c",
+   "x": 153.47,
+   "z": 151.62,
+   "w": 2.32,
+   "d": 2.32,
+   "height": 1.94,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-pm.h",
+   "x": 128.42,
+   "z": 154.84,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-rq-qos.c",
+   "x": 172.04,
+   "z": 147.1,
+   "w": 3.22,
+   "d": 3.22,
+   "height": 3.74,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-rq-qos.h",
+   "x": 156.78,
+   "z": 151.62,
+   "w": 2.31,
+   "d": 2.31,
+   "height": 1.92,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-settings.c",
+   "x": 174.97,
+   "z": 134.46,
+   "w": 5.43,
+   "d": 5.43,
+   "height": 10.63,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-stat.c",
+   "x": 139.77,
+   "z": 151.72,
+   "w": 2.52,
+   "d": 2.52,
+   "height": 2.28,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-stat.h",
+   "x": 163.28,
+   "z": 151.57,
+   "w": 2.22,
+   "d": 2.22,
+   "height": 1.77,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-sysfs.c",
+   "x": 168.53,
+   "z": 134.48,
+   "w": 5.47,
+   "d": 5.47,
+   "height": 10.76,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-throttle.c",
+   "x": 166.13,
+   "z": 124.25,
+   "w": 7.33,
+   "d": 7.33,
+   "height": 19.33,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-throttle.h",
+   "x": 150.11,
+   "z": 151.66,
+   "w": 2.4,
+   "d": 2.4,
+   "height": 2.07,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-timeout.c",
+   "x": 166.47,
+   "z": 151.54,
+   "w": 2.16,
+   "d": 2.16,
+   "height": 1.68,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-wbt.c",
+   "x": 181.38,
+   "z": 134.44,
+   "w": 5.39,
+   "d": 5.39,
+   "height": 10.45,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-wbt.h",
+   "x": 130.42,
+   "z": 154.84,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "block"
+  },
+  {
+   "path": "block/blk-zoned.c",
+   "x": 139.35,
+   "z": 124.92,
+   "w": 8.68,
+   "d": 8.68,
+   "height": 27.12,
+   "district": "block"
+  },
+  {
+   "path": "block/blk.h",
+   "x": 151.27,
+   "z": 141.55,
+   "w": 4.84,
+   "d": 4.84,
+   "height": 8.42,
+   "district": "block"
+  },
+  {
+   "path": "block/bsg-lib.c",
+   "x": 167.72,
+   "z": 147.2,
+   "w": 3.41,
+   "d": 3.41,
+   "height": 4.19,
+   "district": "block"
+  },
+  {
+   "path": "block/bsg.c",
+   "x": 192.26,
+   "z": 146.96,
+   "w": 2.94,
+   "d": 2.94,
+   "height": 3.11,
+   "district": "block"
+  },
+  {
+   "path": "block/disk-events.c",
+   "x": 145.12,
+   "z": 147.34,
+   "w": 3.69,
+   "d": 3.69,
+   "height": 4.9,
+   "district": "block"
+  },
+  {
+   "path": "block/early-lookup.c",
+   "x": 184.36,
+   "z": 146.97,
+   "w": 2.96,
+   "d": 2.96,
+   "height": 3.16,
+   "district": "block"
+  },
+  {
+   "path": "block/elevator.c",
+   "x": 145.34,
+   "z": 141.63,
+   "w": 5.01,
+   "d": 5.01,
+   "height": 9.04,
+   "district": "block"
+  },
+  {
+   "path": "block/elevator.h",
+   "x": 143.27,
+   "z": 151.7,
+   "w": 2.48,
+   "d": 2.48,
+   "height": 2.21,
+   "district": "block"
+  },
+  {
+   "path": "block/error-injection.c",
+   "x": 163.29,
+   "z": 147.22,
+   "w": 3.46,
+   "d": 3.46,
+   "height": 4.3,
+   "district": "block"
+  },
+  {
+   "path": "block/error-injection.h",
+   "x": 132.42,
+   "z": 154.84,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "block"
+  },
+  {
+   "path": "block/fops.c",
+   "x": 187.77,
+   "z": 134.44,
+   "w": 5.39,
+   "d": 5.39,
+   "height": 10.47,
+   "district": "block"
+  },
+  {
+   "path": "block/genhd.c",
+   "x": 182.0,
+   "z": 123.91,
+   "w": 6.66,
+   "d": 6.66,
+   "height": 15.96,
+   "district": "block"
+  },
+  {
+   "path": "block/holder.c",
+   "x": 169.59,
+   "z": 151.5,
+   "w": 2.08,
+   "d": 2.08,
+   "height": 1.56,
+   "district": "block"
+  },
+  {
+   "path": "block/ioctl.c",
+   "x": 139.2,
+   "z": 141.77,
+   "w": 5.28,
+   "d": 5.28,
+   "height": 10.05,
+   "district": "block"
+  },
+  {
+   "path": "block/ioprio.c",
+   "x": 129.04,
+   "z": 151.78,
+   "w": 2.63,
+   "d": 2.63,
+   "height": 2.49,
+   "district": "block"
+  },
+  {
+   "path": "block/kyber-iosched.c",
+   "x": 126.53,
+   "z": 141.81,
+   "w": 5.36,
+   "d": 5.36,
+   "height": 10.36,
+   "district": "block"
+  },
+  {
+   "path": "block/mq-deadline.c",
+   "x": 132.89,
+   "z": 141.81,
+   "w": 5.35,
+   "d": 5.35,
+   "height": 10.3,
+   "district": "block"
+  },
+  {
+   "path": "block/opal_proto.h",
+   "x": 140.4,
+   "z": 147.37,
+   "w": 3.76,
+   "d": 3.76,
+   "height": 5.09,
+   "district": "block"
+  },
+  {
+   "path": "block/sed-opal.c",
+   "x": 184.29,
+   "z": 105.47,
+   "w": 10.17,
+   "d": 10.17,
+   "height": 37.27,
+   "district": "block"
+  },
+  {
+   "path": "block/t10-pi.c",
+   "x": 125.83,
+   "z": 147.48,
+   "w": 3.97,
+   "d": 3.97,
+   "height": 5.67,
+   "district": "block"
+  },
+  {
+   "path": "block/partitions/Kconfig",
+   "x": 143.62,
+   "z": 110.22,
+   "w": 2.8,
+   "d": 2.8,
+   "height": 2.82,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/Makefile",
+   "x": 136.81,
+   "z": 117.54,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/acorn.c",
+   "x": 126.8,
+   "z": 110.77,
+   "w": 3.9,
+   "d": 3.9,
+   "height": 5.47,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/aix.c",
+   "x": 139.8,
+   "z": 110.24,
+   "w": 2.85,
+   "d": 2.85,
+   "height": 2.93,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/amiga.c",
+   "x": 147.2,
+   "z": 110.0,
+   "w": 2.36,
+   "d": 2.36,
+   "height": 2.01,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/atari.c",
+   "x": 132.3,
+   "z": 114.76,
+   "w": 2.08,
+   "d": 2.08,
+   "height": 1.56,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/atari.h",
+   "x": 138.81,
+   "z": 117.54,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/check.h",
+   "x": 128.07,
+   "z": 117.73,
+   "w": 1.37,
+   "d": 1.37,
+   "height": 0.68,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/cmdline.c",
+   "x": 135.74,
+   "z": 110.45,
+   "w": 3.26,
+   "d": 3.26,
+   "height": 3.83,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/core.c",
+   "x": 140.12,
+   "z": 103.64,
+   "w": 4.51,
+   "d": 4.51,
+   "height": 7.33,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/efi.c",
+   "x": 134.57,
+   "z": 103.69,
+   "w": 4.59,
+   "d": 4.59,
+   "height": 7.57,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/efi.h",
+   "x": 140.85,
+   "z": 114.59,
+   "w": 1.74,
+   "d": 1.74,
+   "height": 1.09,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/ibm.c",
+   "x": 131.43,
+   "z": 110.5,
+   "w": 3.36,
+   "d": 3.36,
+   "height": 4.07,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/karma.c",
+   "x": 130.41,
+   "z": 117.69,
+   "w": 1.29,
+   "d": 1.29,
+   "height": 0.6,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/ldm.c",
+   "x": 128.06,
+   "z": 104.61,
+   "w": 6.43,
+   "d": 6.43,
+   "height": 14.87,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/ldm.h",
+   "x": 126.01,
+   "z": 114.88,
+   "w": 2.32,
+   "d": 2.32,
+   "height": 1.93,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/mac.c",
+   "x": 129.21,
+   "z": 114.77,
+   "w": 2.09,
+   "d": 2.09,
+   "height": 1.57,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/mac.h",
+   "x": 134.75,
+   "z": 117.6,
+   "w": 1.11,
+   "d": 1.11,
+   "height": 0.5,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/msdos.c",
+   "x": 145.58,
+   "z": 103.59,
+   "w": 4.4,
+   "d": 4.4,
+   "height": 6.96,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/of.c",
+   "x": 138.1,
+   "z": 114.6,
+   "w": 1.76,
+   "d": 1.76,
+   "height": 1.11,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/osf.c",
+   "x": 146.09,
+   "z": 114.5,
+   "w": 1.55,
+   "d": 1.55,
+   "height": 0.87,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/sgi.c",
+   "x": 125.62,
+   "z": 117.81,
+   "w": 1.54,
+   "d": 1.54,
+   "height": 0.85,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/sun.c",
+   "x": 135.28,
+   "z": 114.66,
+   "w": 1.88,
+   "d": 1.88,
+   "height": 1.27,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/sysv68.c",
+   "x": 143.52,
+   "z": 114.52,
+   "w": 1.6,
+   "d": 1.6,
+   "height": 0.92,
+   "district": "block/partitions"
+  },
+  {
+   "path": "block/partitions/ultrix.c",
+   "x": 132.62,
+   "z": 117.62,
+   "w": 1.15,
+   "d": 1.15,
+   "height": 0.5,
+   "district": "block/partitions"
+  },
+  {
+   "path": "fs/Kconfig",
+   "x": 100.28,
+   "z": 182.69,
+   "w": 3.46,
+   "d": 3.46,
+   "height": 4.31,
+   "district": "fs"
+  },
+  {
+   "path": "fs/Kconfig.binfmt",
+   "x": 51.1,
+   "z": 188.3,
+   "w": 2.42,
+   "d": 2.42,
+   "height": 2.1,
+   "district": "fs"
+  },
+  {
+   "path": "fs/Makefile",
+   "x": 73.4,
+   "z": 188.03,
+   "w": 1.89,
+   "d": 1.89,
+   "height": 1.29,
+   "district": "fs"
+  },
+  {
+   "path": "fs/aio.c",
+   "x": 68.73,
+   "z": 165.47,
+   "w": 8.35,
+   "d": 8.35,
+   "height": 25.13,
+   "district": "fs"
+  },
+  {
+   "path": "fs/anon_inodes.c",
+   "x": 24.82,
+   "z": 188.66,
+   "w": 3.15,
+   "d": 3.15,
+   "height": 3.58,
+   "district": "fs"
+  },
+  {
+   "path": "fs/attr.c",
+   "x": 62.88,
+   "z": 182.95,
+   "w": 3.97,
+   "d": 3.97,
+   "height": 5.67,
+   "district": "fs"
+  },
+  {
+   "path": "fs/backing-file.c",
+   "x": 109.13,
+   "z": 182.66,
+   "w": 3.39,
+   "d": 3.39,
+   "height": 4.13,
+   "district": "fs"
+  },
+  {
+   "path": "fs/bad_inode.c",
+   "x": 44.11,
+   "z": 188.41,
+   "w": 2.64,
+   "d": 2.64,
+   "height": 2.51,
+   "district": "fs"
+  },
+  {
+   "path": "fs/binfmt_elf.c",
+   "x": 104.87,
+   "z": 165.15,
+   "w": 7.72,
+   "d": 7.72,
+   "height": 21.46,
+   "district": "fs"
+  },
+  {
+   "path": "fs/binfmt_elf_fdpic.c",
+   "x": 54.09,
+   "z": 175.87,
+   "w": 6.82,
+   "d": 6.82,
+   "height": 16.74,
+   "district": "fs"
+  },
+  {
+   "path": "fs/binfmt_flat.c",
+   "x": 4.56,
+   "z": 183.53,
+   "w": 5.13,
+   "d": 5.13,
+   "height": 9.46,
+   "district": "fs"
+  },
+  {
+   "path": "fs/binfmt_misc.c",
+   "x": 38.4,
+   "z": 175.9,
+   "w": 6.87,
+   "d": 6.87,
+   "height": 17.0,
+   "district": "fs"
+  },
+  {
+   "path": "fs/binfmt_misc_bpf.c",
+   "x": 86.7,
+   "z": 182.75,
+   "w": 3.59,
+   "d": 3.59,
+   "height": 4.63,
+   "district": "fs"
+  },
+  {
+   "path": "fs/binfmt_script.c",
+   "x": 67.34,
+   "z": 188.14,
+   "w": 2.1,
+   "d": 2.1,
+   "height": 1.59,
+   "district": "fs"
+  },
+  {
+   "path": "fs/bpf_fs_kfuncs.c",
+   "x": 47.86,
+   "z": 183.0,
+   "w": 4.08,
+   "d": 4.08,
+   "height": 5.98,
+   "district": "fs"
+  },
+  {
+   "path": "fs/buffer.c",
+   "x": 58.98,
+   "z": 165.87,
+   "w": 9.16,
+   "d": 9.16,
+   "height": 30.18,
+   "district": "fs"
+  },
+  {
+   "path": "fs/char_dev.c",
+   "x": 32.17,
+   "z": 183.15,
+   "w": 4.38,
+   "d": 4.38,
+   "height": 6.91,
+   "district": "fs"
+  },
+  {
+   "path": "fs/compat_binfmt_elf.c",
+   "x": 70.42,
+   "z": 188.12,
+   "w": 2.07,
+   "d": 2.07,
+   "height": 1.54,
+   "district": "fs"
+  },
+  {
+   "path": "fs/coredump.c",
+   "x": 5.75,
+   "z": 176.21,
+   "w": 7.5,
+   "d": 7.5,
+   "height": 20.24,
+   "district": "fs"
+  },
+  {
+   "path": "fs/d_path.c",
+   "x": 91.27,
+   "z": 182.73,
+   "w": 3.54,
+   "d": 3.54,
+   "height": 4.5,
+   "district": "fs"
+  },
+  {
+   "path": "fs/dax.c",
+   "x": 96.03,
+   "z": 165.27,
+   "w": 7.95,
+   "d": 7.95,
+   "height": 22.75,
+   "district": "fs"
+  },
+  {
+   "path": "fs/dcache.c",
+   "x": 7.08,
+   "z": 166.38,
+   "w": 10.17,
+   "d": 10.17,
+   "height": 37.26,
+   "district": "fs"
+  },
+  {
+   "path": "fs/direct-io.c",
+   "x": 84.31,
+   "z": 175.49,
+   "w": 6.05,
+   "d": 6.05,
+   "height": 13.16,
+   "district": "fs"
+  },
+  {
+   "path": "fs/drop_caches.c",
+   "x": 81.64,
+   "z": 187.91,
+   "w": 1.65,
+   "d": 1.65,
+   "height": 0.98,
+   "district": "fs"
+  },
+  {
+   "path": "fs/eventfd.c",
+   "x": 104.73,
+   "z": 182.68,
+   "w": 3.43,
+   "d": 3.43,
+   "height": 4.23,
+   "district": "fs"
+  },
+  {
+   "path": "fs/eventpoll.c",
+   "x": 48.8,
+   "z": 165.89,
+   "w": 9.2,
+   "d": 9.2,
+   "height": 30.44,
+   "district": "fs"
+  },
+  {
+   "path": "fs/exec.c",
+   "x": 113.56,
+   "z": 165.13,
+   "w": 7.67,
+   "d": 7.67,
+   "height": 21.16,
+   "district": "fs"
+  },
+  {
+   "path": "fs/failfs.c",
+   "x": 64.22,
+   "z": 188.16,
+   "w": 2.15,
+   "d": 2.15,
+   "height": 1.66,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fcntl.c",
+   "x": 105.15,
+   "z": 175.33,
+   "w": 5.74,
+   "d": 5.74,
+   "height": 11.86,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fhandle.c",
+   "x": 82.07,
+   "z": 182.8,
+   "w": 3.68,
+   "d": 3.68,
+   "height": 4.88,
+   "district": "fs"
+  },
+  {
+   "path": "fs/file.c",
+   "x": 46.25,
+   "z": 175.89,
+   "w": 6.85,
+   "d": 6.85,
+   "height": 16.89,
+   "district": "fs"
+  },
+  {
+   "path": "fs/file_attr.c",
+   "x": 77.39,
+   "z": 182.81,
+   "w": 3.69,
+   "d": 3.69,
+   "height": 4.91,
+   "district": "fs"
+  },
+  {
+   "path": "fs/file_table.c",
+   "x": 37.52,
+   "z": 183.12,
+   "w": 4.31,
+   "d": 4.31,
+   "height": 6.68,
+   "district": "fs"
+  },
+  {
+   "path": "fs/filesystems.c",
+   "x": 113.52,
+   "z": 182.66,
+   "w": 3.39,
+   "d": 3.39,
+   "height": 4.13,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fs-writeback.c",
+   "x": 38.54,
+   "z": 165.95,
+   "w": 9.32,
+   "d": 9.32,
+   "height": 31.24,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fs_context.c",
+   "x": 57.9,
+   "z": 182.96,
+   "w": 3.99,
+   "d": 3.99,
+   "height": 5.72,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fs_dirent.c",
+   "x": 78.97,
+   "z": 187.94,
+   "w": 1.71,
+   "d": 1.71,
+   "height": 1.05,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fs_parser.c",
+   "x": 7.96,
+   "z": 188.74,
+   "w": 3.29,
+   "d": 3.29,
+   "height": 3.9,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fs_pin.c",
+   "x": 76.23,
+   "z": 187.97,
+   "w": 1.76,
+   "d": 1.76,
+   "height": 1.11,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fs_struct.c",
+   "x": 40.47,
+   "z": 188.41,
+   "w": 2.65,
+   "d": 2.65,
+   "height": 2.52,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fserror.c",
+   "x": 54.47,
+   "z": 188.25,
+   "w": 2.32,
+   "d": 2.32,
+   "height": 1.94,
+   "district": "fs"
+  },
+  {
+   "path": "fs/fsopen.c",
+   "x": 72.69,
+   "z": 182.81,
+   "w": 3.7,
+   "d": 3.7,
+   "height": 4.94,
+   "district": "fs"
+  },
+  {
+   "path": "fs/init.c",
+   "x": 47.66,
+   "z": 188.32,
+   "w": 2.46,
+   "d": 2.46,
+   "height": 2.18,
+   "district": "fs"
+  },
+  {
+   "path": "fs/inode.c",
+   "x": 28.21,
+   "z": 165.96,
+   "w": 9.34,
+   "d": 9.34,
+   "height": 31.38,
+   "district": "fs"
+  },
+  {
+   "path": "fs/internal.h",
+   "x": 16.45,
+   "z": 188.69,
+   "w": 3.2,
+   "d": 3.2,
+   "height": 3.69,
+   "district": "fs"
+  },
+  {
+   "path": "fs/ioctl.c",
+   "x": 21.38,
+   "z": 183.17,
+   "w": 4.42,
+   "d": 4.42,
+   "height": 7.03,
+   "district": "fs"
+  },
+  {
+   "path": "fs/kernel_read_file.c",
+   "x": 61.02,
+   "z": 188.21,
+   "w": 2.24,
+   "d": 2.24,
+   "height": 1.8,
+   "district": "fs"
+  },
+  {
+   "path": "fs/libfs.c",
+   "x": 87.07,
+   "z": 165.28,
+   "w": 7.98,
+   "d": 7.98,
+   "height": 22.9,
+   "district": "fs"
+  },
+  {
+   "path": "fs/locks.c",
+   "x": 17.86,
+   "z": 165.98,
+   "w": 9.37,
+   "d": 9.37,
+   "height": 31.63,
+   "district": "fs"
+  },
+  {
+   "path": "fs/mbcache.c",
+   "x": 95.8,
+   "z": 182.72,
+   "w": 3.51,
+   "d": 3.51,
+   "height": 4.44,
+   "district": "fs"
+  },
+  {
+   "path": "fs/mnt_idmapping.c",
+   "x": 3.66,
+   "z": 188.75,
+   "w": 3.31,
+   "d": 3.31,
+   "height": 3.94,
+   "district": "fs"
+  },
+  {
+   "path": "fs/mount.h",
+   "x": 36.73,
+   "z": 188.5,
+   "w": 2.83,
+   "d": 2.83,
+   "height": 2.88,
+   "district": "fs"
+  },
+  {
+   "path": "fs/mpage.c",
+   "x": 26.78,
+   "z": 183.16,
+   "w": 4.39,
+   "d": 4.39,
+   "height": 6.93,
+   "district": "fs"
+  },
+  {
+   "path": "fs/namei.c",
+   "x": 106.38,
+   "z": 107.16,
+   "w": 13.54,
+   "d": 13.54,
+   "height": 65.99,
+   "district": "fs"
+  },
+  {
+   "path": "fs/namespace.c",
+   "x": 91.74,
+   "z": 107.25,
+   "w": 13.73,
+   "d": 13.73,
+   "height": 67.87,
+   "district": "fs"
+  },
+  {
+   "path": "fs/nsfs.c",
+   "x": 15.94,
+   "z": 183.19,
+   "w": 4.45,
+   "d": 4.45,
+   "height": 7.13,
+   "district": "fs"
+  },
+  {
+   "path": "fs/nullfs.c",
+   "x": 57.77,
+   "z": 188.22,
+   "w": 2.27,
+   "d": 2.27,
+   "height": 1.86,
+   "district": "fs"
+  },
+  {
+   "path": "fs/open.c",
+   "x": 61.91,
+   "z": 175.87,
+   "w": 6.81,
+   "d": 6.81,
+   "height": 16.71,
+   "district": "fs"
+  },
+  {
+   "path": "fs/pidfs.c",
+   "x": 98.31,
+   "z": 175.43,
+   "w": 5.93,
+   "d": 5.93,
+   "height": 12.65,
+   "district": "fs"
+  },
+  {
+   "path": "fs/pipe.c",
+   "x": 69.64,
+   "z": 175.78,
+   "w": 6.65,
+   "d": 6.65,
+   "height": 15.92,
+   "district": "fs"
+  },
+  {
+   "path": "fs/pnode.c",
+   "x": 10.42,
+   "z": 183.25,
+   "w": 4.59,
+   "d": 4.59,
+   "height": 7.59,
+   "district": "fs"
+  },
+  {
+   "path": "fs/pnode.h",
+   "x": 86.59,
+   "z": 187.76,
+   "w": 1.34,
+   "d": 1.34,
+   "height": 0.65,
+   "district": "fs"
+  },
+  {
+   "path": "fs/posix_acl.c",
+   "x": 91.34,
+   "z": 175.47,
+   "w": 6.02,
+   "d": 6.02,
+   "height": 13.03,
+   "district": "fs"
+  },
+  {
+   "path": "fs/proc_namespace.c",
+   "x": 28.92,
+   "z": 188.62,
+   "w": 3.06,
+   "d": 3.06,
+   "height": 3.37,
+   "district": "fs"
+  },
+  {
+   "path": "fs/read_write.c",
+   "x": 22.42,
+   "z": 176.01,
+   "w": 7.1,
+   "d": 7.1,
+   "height": 18.17,
+   "district": "fs"
+  },
+  {
+   "path": "fs/readdir.c",
+   "x": 52.91,
+   "z": 182.97,
+   "w": 4.01,
+   "d": 4.01,
+   "height": 5.78,
+   "district": "fs"
+  },
+  {
+   "path": "fs/remap_range.c",
+   "x": 67.86,
+   "z": 182.95,
+   "w": 3.97,
+   "d": 3.97,
+   "height": 5.67,
+   "district": "fs"
+  },
+  {
+   "path": "fs/select.c",
+   "x": 77.12,
+   "z": 175.62,
+   "w": 6.32,
+   "d": 6.32,
+   "height": 14.38,
+   "district": "fs"
+  },
+  {
+   "path": "fs/seq_file.c",
+   "x": 111.83,
+   "z": 175.28,
+   "w": 5.63,
+   "d": 5.63,
+   "height": 11.43,
+   "district": "fs"
+  },
+  {
+   "path": "fs/signalfd.c",
+   "x": 20.64,
+   "z": 188.69,
+   "w": 3.19,
+   "d": 3.19,
+   "height": 3.67,
+   "district": "fs"
+  },
+  {
+   "path": "fs/splice.c",
+   "x": 14.19,
+   "z": 176.15,
+   "w": 7.37,
+   "d": 7.37,
+   "height": 19.54,
+   "district": "fs"
+  },
+  {
+   "path": "fs/stack.c",
+   "x": 84.19,
+   "z": 187.81,
+   "w": 1.45,
+   "d": 1.45,
+   "height": 0.76,
+   "district": "fs"
+  },
+  {
+   "path": "fs/stat.c",
+   "x": 118.25,
+   "z": 175.06,
+   "w": 5.2,
+   "d": 5.2,
+   "height": 9.72,
+   "district": "fs"
+  },
+  {
+   "path": "fs/statfs.c",
+   "x": 117.89,
+   "z": 182.64,
+   "w": 3.35,
+   "d": 3.35,
+   "height": 4.05,
+   "district": "fs"
+  },
+  {
+   "path": "fs/super.c",
+   "x": 77.99,
+   "z": 165.38,
+   "w": 8.17,
+   "d": 8.17,
+   "height": 24.02,
+   "district": "fs"
+  },
+  {
+   "path": "fs/sync.c",
+   "x": 12.23,
+   "z": 188.72,
+   "w": 3.25,
+   "d": 3.25,
+   "height": 3.8,
+   "district": "fs"
+  },
+  {
+   "path": "fs/sysctls.c",
+   "x": 88.77,
+   "z": 187.59,
+   "w": 1.01,
+   "d": 1.01,
+   "height": 0.5,
+   "district": "fs"
+  },
+  {
+   "path": "fs/timerfd.c",
+   "x": 42.75,
+   "z": 183.03,
+   "w": 4.15,
+   "d": 4.15,
+   "height": 6.21,
+   "district": "fs"
+  },
+  {
+   "path": "fs/utimes.c",
+   "x": 32.88,
+   "z": 188.52,
+   "w": 2.86,
+   "d": 2.86,
+   "height": 2.94,
+   "district": "fs"
+  },
+  {
+   "path": "fs/xattr.c",
+   "x": 30.46,
+   "z": 175.96,
+   "w": 6.99,
+   "d": 6.99,
+   "height": 17.61,
+   "district": "fs"
+  },
+  {
+   "path": "fs/ext4/.kunitconfig",
+   "x": 10.11,
+   "z": 158.57,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/Kconfig",
+   "x": 72.76,
+   "z": 154.26,
+   "w": 1.6,
+   "d": 1.6,
+   "height": 0.92,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/Makefile",
+   "x": 12.11,
+   "z": 158.57,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/acl.c",
+   "x": 39.14,
+   "z": 154.92,
+   "w": 2.91,
+   "d": 2.91,
+   "height": 3.04,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/acl.h",
+   "x": 75.27,
+   "z": 154.18,
+   "w": 1.43,
+   "d": 1.43,
+   "height": 0.74,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/balloc-test.c",
+   "x": 26.0,
+   "z": 133.42,
+   "w": 8.17,
+   "d": 8.17,
+   "height": 24.03,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/balloc.c",
+   "x": 11.98,
+   "z": 149.78,
+   "w": 5.31,
+   "d": 5.31,
+   "height": 10.16,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/bitmap.c",
+   "x": 70.11,
+   "z": 154.31,
+   "w": 1.7,
+   "d": 1.7,
+   "height": 1.04,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/block_validity-test.c",
+   "x": 30.24,
+   "z": 142.34,
+   "w": 6.66,
+   "d": 6.66,
+   "height": 15.98,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/block_validity.c",
+   "x": 22.68,
+   "z": 155.08,
+   "w": 3.24,
+   "d": 3.24,
+   "height": 3.79,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/crypto.c",
+   "x": 46.84,
+   "z": 154.81,
+   "w": 2.69,
+   "d": 2.69,
+   "height": 2.61,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/dir-test.c",
+   "x": 18.27,
+   "z": 149.76,
+   "w": 5.26,
+   "d": 5.26,
+   "height": 9.95,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/dir.c",
+   "x": 46.75,
+   "z": 149.41,
+   "w": 4.56,
+   "d": 4.56,
+   "height": 7.47,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ext4.h",
+   "x": 70.42,
+   "z": 106.93,
+   "w": 11.08,
+   "d": 11.08,
+   "height": 44.17,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ext4_extents.h",
+   "x": 43.05,
+   "z": 154.91,
+   "w": 2.9,
+   "d": 2.9,
+   "height": 3.02,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ext4_jbd2.c",
+   "x": 4.8,
+   "z": 155.27,
+   "w": 3.61,
+   "d": 3.61,
+   "height": 4.7,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ext4_jbd2.h",
+   "x": 14.0,
+   "z": 155.25,
+   "w": 3.58,
+   "d": 3.58,
+   "height": 4.62,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/extents-test.c",
+   "x": 31.11,
+   "z": 122.41,
+   "w": 9.94,
+   "d": 9.94,
+   "height": 35.57,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/extents.c",
+   "x": 57.1,
+   "z": 108.17,
+   "w": 13.56,
+   "d": 13.56,
+   "height": 66.15,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/extents_status-test.c",
+   "x": 22.53,
+   "z": 142.39,
+   "w": 6.76,
+   "d": 6.76,
+   "height": 16.46,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/extents_status.c",
+   "x": 16.8,
+   "z": 133.45,
+   "w": 8.23,
+   "d": 8.23,
+   "height": 24.41,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/extents_status.h",
+   "x": 50.52,
+   "z": 154.79,
+   "w": 2.66,
+   "d": 2.66,
+   "height": 2.55,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fast_commit-test.c",
+   "x": 7.34,
+   "z": 133.67,
+   "w": 8.68,
+   "d": 8.68,
+   "height": 27.14,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fast_commit.c",
+   "x": 52.19,
+   "z": 121.97,
+   "w": 9.07,
+   "d": 9.07,
+   "height": 29.61,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fast_commit.h",
+   "x": 60.96,
+   "z": 154.61,
+   "w": 2.29,
+   "d": 2.29,
+   "height": 1.89,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/file.c",
+   "x": 79.95,
+   "z": 141.76,
+   "w": 5.51,
+   "d": 5.51,
+   "height": 10.91,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fsmap-test.c",
+   "x": 24.25,
+   "z": 149.48,
+   "w": 4.7,
+   "d": 4.7,
+   "height": 7.96,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fsmap.c",
+   "x": 29.95,
+   "z": 149.48,
+   "w": 4.7,
+   "d": 4.7,
+   "height": 7.95,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fsmap.h",
+   "x": 80.0,
+   "z": 154.09,
+   "w": 1.25,
+   "d": 1.25,
+   "height": 0.56,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/fsync.c",
+   "x": 64.21,
+   "z": 154.56,
+   "w": 2.21,
+   "d": 2.21,
+   "height": 1.76,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/hash-test.c",
+   "x": 78.83,
+   "z": 149.12,
+   "w": 3.98,
+   "d": 3.98,
+   "height": 5.7,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/hash.c",
+   "x": 31.05,
+   "z": 155.01,
+   "w": 3.1,
+   "d": 3.1,
+   "height": 3.47,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ialloc-test.c",
+   "x": 72.08,
+   "z": 121.8,
+   "w": 8.71,
+   "d": 8.71,
+   "height": 27.31,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ialloc.c",
+   "x": 14.64,
+   "z": 142.52,
+   "w": 7.03,
+   "d": 7.03,
+   "height": 17.81,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/indirect-test.c",
+   "x": 66.44,
+   "z": 142.0,
+   "w": 5.99,
+   "d": 5.99,
+   "height": 12.93,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/indirect.c",
+   "x": 37.81,
+   "z": 142.25,
+   "w": 6.47,
+   "d": 6.47,
+   "height": 15.05,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/inline-test.c",
+   "x": 79.07,
+   "z": 132.93,
+   "w": 7.2,
+   "d": 7.2,
+   "height": 18.68,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/inline.c",
+   "x": 70.68,
+   "z": 133.12,
+   "w": 7.58,
+   "d": 7.58,
+   "height": 20.7,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/inode-test.c",
+   "x": 20.02,
+   "z": 122.56,
+   "w": 10.25,
+   "d": 10.25,
+   "height": 37.85,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/inode.c",
+   "x": 10.53,
+   "z": 108.92,
+   "w": 15.05,
+   "d": 15.05,
+   "height": 81.58,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ioctl-test.c",
+   "x": 73.32,
+   "z": 141.89,
+   "w": 5.77,
+   "d": 5.77,
+   "height": 11.98,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/ioctl.c",
+   "x": 62.03,
+   "z": 133.19,
+   "w": 7.71,
+   "d": 7.71,
+   "height": 21.4,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/mballoc-test.c",
+   "x": 62.23,
+   "z": 121.94,
+   "w": 9.0,
+   "d": 9.0,
+   "height": 29.18,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/mballoc.c",
+   "x": 42.12,
+   "z": 108.59,
+   "w": 14.39,
+   "d": 14.39,
+   "height": 74.59,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/mballoc.h",
+   "x": 35.14,
+   "z": 155.0,
+   "w": 3.09,
+   "d": 3.09,
+   "height": 3.43,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/migrate-test.c",
+   "x": 45.14,
+   "z": 142.11,
+   "w": 6.2,
+   "d": 6.2,
+   "height": 13.84,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/migrate.c",
+   "x": 52.26,
+   "z": 149.36,
+   "w": 4.46,
+   "d": 4.46,
+   "height": 7.16,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/mmp-test.c",
+   "x": 73.7,
+   "z": 149.27,
+   "w": 4.28,
+   "d": 4.28,
+   "height": 6.61,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/mmp.c",
+   "x": 9.41,
+   "z": 155.26,
+   "w": 3.6,
+   "d": 3.6,
+   "height": 4.66,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/move_extent-test.c",
+   "x": 5.67,
+   "z": 149.79,
+   "w": 5.33,
+   "d": 5.33,
+   "height": 10.23,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/move_extent.c",
+   "x": 57.68,
+   "z": 149.32,
+   "w": 4.38,
+   "d": 4.38,
+   "height": 6.91,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/namei-test.c",
+   "x": 44.24,
+   "z": 133.37,
+   "w": 8.08,
+   "d": 8.08,
+   "height": 23.49,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/namei.c",
+   "x": 8.45,
+   "z": 122.88,
+   "w": 10.89,
+   "d": 10.89,
+   "height": 42.66,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/namei.h",
+   "x": 57.6,
+   "z": 154.68,
+   "w": 2.43,
+   "d": 2.43,
+   "height": 2.13,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/orphan-test.c",
+   "x": 35.14,
+   "z": 133.39,
+   "w": 8.12,
+   "d": 8.12,
+   "height": 23.72,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/orphan.c",
+   "x": 63.05,
+   "z": 149.31,
+   "w": 4.35,
+   "d": 4.35,
+   "height": 6.8,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/page-io.c",
+   "x": 35.6,
+   "z": 149.43,
+   "w": 4.6,
+   "d": 4.6,
+   "height": 7.63,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/readpage.c",
+   "x": 18.43,
+   "z": 155.09,
+   "w": 3.27,
+   "d": 3.27,
+   "height": 3.86,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/resize-test.c",
+   "x": 59.4,
+   "z": 142.05,
+   "w": 6.09,
+   "d": 6.09,
+   "height": 13.36,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/resize.c",
+   "x": 53.23,
+   "z": 133.28,
+   "w": 7.9,
+   "d": 7.9,
+   "height": 22.48,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/super-test.c",
+   "x": 52.3,
+   "z": 142.06,
+   "w": 6.11,
+   "d": 6.11,
+   "height": 13.45,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/super.c",
+   "x": 26.49,
+   "z": 108.83,
+   "w": 14.88,
+   "d": 14.88,
+   "height": 79.7,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/symlink.c",
+   "x": 67.29,
+   "z": 154.43,
+   "w": 1.94,
+   "d": 1.94,
+   "height": 1.36,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/sysfs-test.c",
+   "x": 68.39,
+   "z": 149.3,
+   "w": 4.34,
+   "d": 4.34,
+   "height": 6.79,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/sysfs.c",
+   "x": 41.19,
+   "z": 149.41,
+   "w": 4.57,
+   "d": 4.57,
+   "height": 7.53,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/truncate.h",
+   "x": 5.82,
+   "z": 158.67,
+   "w": 1.2,
+   "d": 1.2,
+   "height": 0.52,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/verity.c",
+   "x": 26.9,
+   "z": 155.06,
+   "w": 3.2,
+   "d": 3.2,
+   "height": 3.69,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr-test.c",
+   "x": 6.56,
+   "z": 142.57,
+   "w": 7.12,
+   "d": 7.12,
+   "height": 18.25,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr.c",
+   "x": 41.87,
+   "z": 122.23,
+   "w": 9.58,
+   "d": 9.58,
+   "height": 33.04,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr.h",
+   "x": 54.12,
+   "z": 154.73,
+   "w": 2.54,
+   "d": 2.54,
+   "height": 2.33,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr_hurd.c",
+   "x": 82.25,
+   "z": 154.09,
+   "w": 1.25,
+   "d": 1.25,
+   "height": 0.56,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr_security.c",
+   "x": 77.68,
+   "z": 154.16,
+   "w": 1.39,
+   "d": 1.39,
+   "height": 0.7,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr_trusted.c",
+   "x": 8.02,
+   "z": 158.66,
+   "w": 1.19,
+   "d": 1.19,
+   "height": 0.51,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "fs/ext4/xattr_user.c",
+   "x": 3.61,
+   "z": 158.68,
+   "w": 1.22,
+   "d": 1.22,
+   "height": 0.54,
+   "district": "fs/ext4"
+  },
+  {
+   "path": "mm/Kconfig",
+   "x": 53.39,
+   "z": 75.56,
+   "w": 6.53,
+   "d": 6.53,
+   "height": 15.36,
+   "district": "mm"
+  },
+  {
+   "path": "mm/Kconfig.debug",
+   "x": 3.46,
+   "z": 93.47,
+   "w": 2.93,
+   "d": 2.93,
+   "height": 3.09,
+   "district": "mm"
+  },
+  {
+   "path": "mm/Makefile",
+   "x": 80.98,
+   "z": 93.03,
+   "w": 2.05,
+   "d": 2.05,
+   "height": 1.51,
+   "district": "mm"
+  },
+  {
+   "path": "mm/alloc_tag.c",
+   "x": 67.91,
+   "z": 75.38,
+   "w": 6.16,
+   "d": 6.16,
+   "height": 13.67,
+   "district": "mm"
+  },
+  {
+   "path": "mm/arch_numa.c",
+   "x": 87.93,
+   "z": 88.58,
+   "w": 3.26,
+   "d": 3.26,
+   "height": 3.83,
+   "district": "mm"
+  },
+  {
+   "path": "mm/backing-dev.c",
+   "x": 81.8,
+   "z": 75.22,
+   "w": 5.83,
+   "d": 5.83,
+   "height": 12.25,
+   "district": "mm"
+  },
+  {
+   "path": "mm/balloon.c",
+   "x": 112.92,
+   "z": 88.49,
+   "w": 3.09,
+   "d": 3.09,
+   "height": 3.44,
+   "district": "mm"
+  },
+  {
+   "path": "mm/bpf_memcontrol.c",
+   "x": 30.26,
+   "z": 93.34,
+   "w": 2.67,
+   "d": 2.67,
+   "height": 2.56,
+   "district": "mm"
+  },
+  {
+   "path": "mm/char-mem.c",
+   "x": 82.74,
+   "z": 82.91,
+   "w": 4.68,
+   "d": 4.68,
+   "height": 7.87,
+   "district": "mm"
+  },
+  {
+   "path": "mm/cma.c",
+   "x": 108.67,
+   "z": 75.13,
+   "w": 5.67,
+   "d": 5.67,
+   "height": 11.59,
+   "district": "mm"
+  },
+  {
+   "path": "mm/cma.h",
+   "x": 118.71,
+   "z": 92.87,
+   "w": 1.72,
+   "d": 1.72,
+   "height": 1.07,
+   "district": "mm"
+  },
+  {
+   "path": "mm/cma_debug.c",
+   "x": 58.39,
+   "z": 93.22,
+   "w": 2.43,
+   "d": 2.43,
+   "height": 2.13,
+   "district": "mm"
+  },
+  {
+   "path": "mm/cma_sysfs.c",
+   "x": 84.03,
+   "z": 93.03,
+   "w": 2.05,
+   "d": 2.05,
+   "height": 1.51,
+   "district": "mm"
+  },
+  {
+   "path": "mm/collapse.h",
+   "x": 104.78,
+   "z": 92.92,
+   "w": 1.83,
+   "d": 1.83,
+   "height": 1.21,
+   "district": "mm"
+  },
+  {
+   "path": "mm/compaction.c",
+   "x": 99.92,
+   "z": 54.19,
+   "w": 9.67,
+   "d": 9.67,
+   "height": 33.66,
+   "district": "mm"
+  },
+  {
+   "path": "mm/debug.c",
+   "x": 100.53,
+   "z": 88.53,
+   "w": 3.17,
+   "d": 3.17,
+   "height": 3.61,
+   "district": "mm"
+  },
+  {
+   "path": "mm/debug_page_alloc.c",
+   "x": 34.76,
+   "z": 96.53,
+   "w": 1.19,
+   "d": 1.19,
+   "height": 0.51,
+   "district": "mm"
+  },
+  {
+   "path": "mm/debug_page_ref.c",
+   "x": 19.22,
+   "z": 96.56,
+   "w": 1.24,
+   "d": 1.24,
+   "height": 0.55,
+   "district": "mm"
+  },
+  {
+   "path": "mm/debug_vm_pgtable.c",
+   "x": 60.74,
+   "z": 75.38,
+   "w": 6.17,
+   "d": 6.17,
+   "height": 13.71,
+   "district": "mm"
+  },
+  {
+   "path": "mm/dmapool.c",
+   "x": 28.7,
+   "z": 88.86,
+   "w": 3.83,
+   "d": 3.83,
+   "height": 5.27,
+   "district": "mm"
+  },
+  {
+   "path": "mm/dmapool_test.c",
+   "x": 87.06,
+   "z": 93.02,
+   "w": 2.03,
+   "d": 2.03,
+   "height": 1.49,
+   "district": "mm"
+  },
+  {
+   "path": "mm/early_ioremap.c",
+   "x": 125.07,
+   "z": 88.43,
+   "w": 2.96,
+   "d": 2.96,
+   "height": 3.15,
+   "district": "mm"
+  },
+  {
+   "path": "mm/execmem.c",
+   "x": 9.08,
+   "z": 88.97,
+   "w": 4.05,
+   "d": 4.05,
+   "height": 5.91,
+   "district": "mm"
+  },
+  {
+   "path": "mm/fadvise.c",
+   "x": 48.01,
+   "z": 93.25,
+   "w": 2.49,
+   "d": 2.49,
+   "height": 2.24,
+   "district": "mm"
+  },
+  {
+   "path": "mm/fail_page_alloc.c",
+   "x": 9.99,
+   "z": 96.63,
+   "w": 1.38,
+   "d": 1.38,
+   "height": 0.69,
+   "district": "mm"
+  },
+  {
+   "path": "mm/failslab.c",
+   "x": 2.73,
+   "z": 96.66,
+   "w": 1.45,
+   "d": 1.45,
+   "height": 0.76,
+   "district": "mm"
+  },
+  {
+   "path": "mm/filemap.c",
+   "x": 20.45,
+   "z": 55.15,
+   "w": 11.6,
+   "d": 11.6,
+   "height": 48.48,
+   "district": "mm"
+  },
+  {
+   "path": "mm/folio-compat.c",
+   "x": 124.06,
+   "z": 92.79,
+   "w": 1.56,
+   "d": 1.56,
+   "height": 0.88,
+   "district": "mm"
+  },
+  {
+   "path": "mm/folio.c",
+   "x": 88.58,
+   "z": 75.17,
+   "w": 5.74,
+   "d": 5.74,
+   "height": 11.86,
+   "district": "mm"
+  },
+  {
+   "path": "mm/gup.c",
+   "x": 78.36,
+   "z": 54.37,
+   "w": 10.04,
+   "d": 10.04,
+   "height": 36.26,
+   "district": "mm"
+  },
+  {
+   "path": "mm/gup_test.c",
+   "x": 66.0,
+   "z": 88.67,
+   "w": 3.45,
+   "d": 3.45,
+   "height": 4.29,
+   "district": "mm"
+  },
+  {
+   "path": "mm/gup_test.h",
+   "x": 39.08,
+   "z": 96.5,
+   "w": 1.12,
+   "d": 1.12,
+   "height": 0.5,
+   "district": "mm"
+  },
+  {
+   "path": "mm/highmem.c",
+   "x": 71.21,
+   "z": 82.96,
+   "w": 4.79,
+   "d": 4.79,
+   "height": 8.26,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hmm.c",
+   "x": 4.69,
+   "z": 83.26,
+   "w": 5.38,
+   "d": 5.38,
+   "height": 10.41,
+   "district": "mm"
+  },
+  {
+   "path": "mm/huge_memory.c",
+   "x": 113.74,
+   "z": 39.67,
+   "w": 12.2,
+   "d": 12.2,
+   "height": 53.54,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb.c",
+   "x": 25.07,
+   "z": 40.86,
+   "w": 14.57,
+   "d": 14.57,
+   "height": 76.42,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_cgroup.c",
+   "x": 29.79,
+   "z": 83.14,
+   "w": 5.15,
+   "d": 5.15,
+   "height": 9.56,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_cma.c",
+   "x": 79.29,
+   "z": 88.64,
+   "w": 3.38,
+   "d": 3.38,
+   "height": 4.11,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_cma.h",
+   "x": 32.56,
+   "z": 96.54,
+   "w": 1.2,
+   "d": 1.2,
+   "height": 0.52,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_internal.h",
+   "x": 107.6,
+   "z": 92.91,
+   "w": 1.8,
+   "d": 1.8,
+   "height": 1.17,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_sysctl.c",
+   "x": 90.08,
+   "z": 93.01,
+   "w": 2.01,
+   "d": 2.01,
+   "height": 1.45,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_sysfs.c",
+   "x": 38.31,
+   "z": 88.81,
+   "w": 3.73,
+   "d": 3.73,
+   "height": 5.01,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_vmemmap.c",
+   "x": 99.46,
+   "z": 82.8,
+   "w": 4.46,
+   "d": 4.46,
+   "height": 7.17,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hugetlb_vmemmap.h",
+   "x": 126.62,
+   "z": 92.79,
+   "w": 1.56,
+   "d": 1.56,
+   "height": 0.88,
+   "district": "mm"
+  },
+  {
+   "path": "mm/hwpoison-inject.c",
+   "x": 61.8,
+   "z": 93.2,
+   "w": 2.39,
+   "d": 2.39,
+   "height": 2.05,
+   "district": "mm"
+  },
+  {
+   "path": "mm/init-mm.c",
+   "x": 16.96,
+   "z": 96.58,
+   "w": 1.27,
+   "d": 1.27,
+   "height": 0.58,
+   "district": "mm"
+  },
+  {
+   "path": "mm/internal.h",
+   "x": 38.09,
+   "z": 75.73,
+   "w": 6.87,
+   "d": 6.87,
+   "height": 16.98,
+   "district": "mm"
+  },
+  {
+   "path": "mm/interval_tree.c",
+   "x": 33.87,
+   "z": 93.29,
+   "w": 2.56,
+   "d": 2.56,
+   "height": 2.36,
+   "district": "mm"
+  },
+  {
+   "path": "mm/ioremap.c",
+   "x": 5.17,
+   "z": 96.66,
+   "w": 1.43,
+   "d": 1.43,
+   "height": 0.74,
+   "district": "mm"
+  },
+  {
+   "path": "mm/khugepaged.c",
+   "x": 110.58,
+   "z": 54.17,
+   "w": 9.64,
+   "d": 9.64,
+   "height": 33.45,
+   "district": "mm"
+  },
+  {
+   "path": "mm/kmemleak.c",
+   "x": 56.49,
+   "z": 66.27,
+   "w": 8.54,
+   "d": 8.54,
+   "height": 26.25,
+   "district": "mm"
+  },
+  {
+   "path": "mm/ksm.c",
+   "x": 44.3,
+   "z": 54.69,
+   "w": 10.67,
+   "d": 10.67,
+   "height": 41.0,
+   "district": "mm"
+  },
+  {
+   "path": "mm/list_lru.c",
+   "x": 93.97,
+   "z": 82.83,
+   "w": 4.52,
+   "d": 4.52,
+   "height": 7.34,
+   "district": "mm"
+  },
+  {
+   "path": "mm/maccess.c",
+   "x": 37.43,
+   "z": 93.29,
+   "w": 2.56,
+   "d": 2.56,
+   "height": 2.36,
+   "district": "mm"
+  },
+  {
+   "path": "mm/madvise.c",
+   "x": 102.45,
+   "z": 65.97,
+   "w": 7.94,
+   "d": 7.94,
+   "height": 22.7,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mapping_dirty_helpers.c",
+   "x": 117.0,
+   "z": 88.48,
+   "w": 3.07,
+   "d": 3.07,
+   "height": 3.39,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memblock.c",
+   "x": 27.03,
+   "z": 66.53,
+   "w": 9.06,
+   "d": 9.06,
+   "height": 29.55,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memcontrol-v1.c",
+   "x": 111.35,
+   "z": 65.92,
+   "w": 7.85,
+   "d": 7.85,
+   "height": 22.18,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memcontrol-v1.h",
+   "x": 101.93,
+   "z": 92.95,
+   "w": 1.88,
+   "d": 1.88,
+   "height": 1.27,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memcontrol.c",
+   "x": 57.09,
+   "z": 40.3,
+   "w": 13.47,
+   "d": 13.47,
+   "height": 65.28,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memfd.c",
+   "x": 23.87,
+   "z": 88.87,
+   "w": 3.84,
+   "d": 3.84,
+   "height": 5.31,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memfd_luo.c",
+   "x": 120.95,
+   "z": 82.64,
+   "w": 4.15,
+   "d": 4.15,
+   "height": 6.21,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memory-failure.c",
+   "x": 16.9,
+   "z": 66.6,
+   "w": 9.2,
+   "d": 9.2,
+   "height": 30.47,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memory-tiers.c",
+   "x": 17.36,
+   "z": 83.21,
+   "w": 5.29,
+   "d": 5.29,
+   "height": 10.07,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memory.c",
+   "x": 9.39,
+   "z": 40.96,
+   "w": 14.78,
+   "d": 14.78,
+   "height": 78.65,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memory_hotplug.c",
+   "x": 65.96,
+   "z": 66.19,
+   "w": 8.39,
+   "d": 8.39,
+   "height": 25.33,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mempolicy.c",
+   "x": 55.89,
+   "z": 54.61,
+   "w": 10.51,
+   "d": 10.51,
+   "height": 39.8,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mempool.c",
+   "x": 88.4,
+   "z": 82.88,
+   "w": 4.63,
+   "d": 4.63,
+   "height": 7.72,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memremap.c",
+   "x": 33.53,
+   "z": 88.86,
+   "w": 3.83,
+   "d": 3.83,
+   "height": 5.29,
+   "district": "mm"
+  },
+  {
+   "path": "mm/memtest.c",
+   "x": 96.06,
+   "z": 92.99,
+   "w": 1.96,
+   "d": 1.96,
+   "height": 1.39,
+   "district": "mm"
+  },
+  {
+   "path": "mm/migrate.c",
+   "x": 37.02,
+   "z": 66.46,
+   "w": 8.92,
+   "d": 8.92,
+   "height": 28.62,
+   "district": "mm"
+  },
+  {
+   "path": "mm/migrate_device.c",
+   "x": 45.83,
+   "z": 75.6,
+   "w": 6.6,
+   "d": 6.6,
+   "height": 15.69,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mincore.c",
+   "x": 108.83,
+   "z": 88.5,
+   "w": 3.11,
+   "d": 3.11,
+   "height": 3.48,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mlock.c",
+   "x": 77.0,
+   "z": 82.96,
+   "w": 4.79,
+   "d": 4.79,
+   "height": 8.25,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mm_init.c",
+   "x": 46.85,
+   "z": 66.37,
+   "w": 8.74,
+   "d": 8.74,
+   "height": 27.48,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mm_init.h",
+   "x": 113.19,
+   "z": 92.9,
+   "w": 1.79,
+   "d": 1.79,
+   "height": 1.15,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mm_slot.h",
+   "x": 12.36,
+   "z": 96.61,
+   "w": 1.35,
+   "d": 1.35,
+   "height": 0.66,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mmap.c",
+   "x": 13.89,
+   "z": 75.92,
+   "w": 7.25,
+   "d": 7.25,
+   "height": 18.94,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mmap_lock.c",
+   "x": 110.34,
+   "z": 82.76,
+   "w": 4.38,
+   "d": 4.38,
+   "height": 6.92,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mmu_gather.c",
+   "x": 19.02,
+   "z": 88.88,
+   "w": 3.86,
+   "d": 3.86,
+   "height": 5.37,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mmu_notifier.c",
+   "x": 115.34,
+   "z": 75.13,
+   "w": 5.67,
+   "d": 5.67,
+   "height": 11.58,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mmzone.c",
+   "x": 110.4,
+   "z": 92.91,
+   "w": 1.8,
+   "d": 1.8,
+   "height": 1.16,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mprotect.c",
+   "x": 121.91,
+   "z": 75.03,
+   "w": 5.47,
+   "d": 5.47,
+   "height": 10.78,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mremap.c",
+   "x": 120.1,
+   "z": 65.83,
+   "w": 7.65,
+   "d": 7.65,
+   "height": 21.09,
+   "district": "mm"
+  },
+  {
+   "path": "mm/mseal.c",
+   "x": 93.09,
+   "z": 93.0,
+   "w": 1.99,
+   "d": 1.99,
+   "height": 1.43,
+   "district": "mm"
+  },
+  {
+   "path": "mm/msync.c",
+   "x": 115.97,
+   "z": 92.89,
+   "w": 1.76,
+   "d": 1.76,
+   "height": 1.12,
+   "district": "mm"
+  },
+  {
+   "path": "mm/nommu.c",
+   "x": 22.14,
+   "z": 75.92,
+   "w": 7.25,
+   "d": 7.25,
+   "height": 18.94,
+   "district": "mm"
+  },
+  {
+   "path": "mm/numa.c",
+   "x": 14.68,
+   "z": 96.59,
+   "w": 1.3,
+   "d": 1.3,
+   "height": 0.61,
+   "district": "mm"
+  },
+  {
+   "path": "mm/numa_emulation.c",
+   "x": 126.09,
+   "z": 82.63,
+   "w": 4.12,
+   "d": 4.12,
+   "height": 6.11,
+   "district": "mm"
+  },
+  {
+   "path": "mm/numa_memblks.c",
+   "x": 4.03,
+   "z": 88.98,
+   "w": 4.06,
+   "d": 4.06,
+   "height": 5.93,
+   "district": "mm"
+  },
+  {
+   "path": "mm/oom_kill.c",
+   "x": 74.93,
+   "z": 75.24,
+   "w": 5.89,
+   "d": 5.89,
+   "height": 12.5,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page-writeback.c",
+   "x": 6.65,
+   "z": 66.65,
+   "w": 9.3,
+   "d": 9.3,
+   "height": 31.12,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_alloc.c",
+   "x": 107.55,
+   "z": 9.53,
+   "w": 15.05,
+   "d": 15.05,
+   "height": 81.51,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_alloc.h",
+   "x": 121.06,
+   "z": 88.47,
+   "w": 3.05,
+   "d": 3.05,
+   "height": 3.35,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_counter.c",
+   "x": 43.03,
+   "z": 88.8,
+   "w": 3.7,
+   "d": 3.7,
+   "height": 4.94,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_ext.c",
+   "x": 14.1,
+   "z": 88.94,
+   "w": 3.98,
+   "d": 3.98,
+   "height": 5.71,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_frag_cache.c",
+   "x": 68.35,
+   "z": 93.11,
+   "w": 2.21,
+   "d": 2.21,
+   "height": 1.76,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_idle.c",
+   "x": 44.51,
+   "z": 93.26,
+   "w": 2.5,
+   "d": 2.5,
+   "height": 2.25,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_io.c",
+   "x": 104.92,
+   "z": 82.8,
+   "w": 4.46,
+   "d": 4.46,
+   "height": 7.17,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_isolation.c",
+   "x": 115.7,
+   "z": 82.74,
+   "w": 4.35,
+   "d": 4.35,
+   "height": 6.82,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_owner.c",
+   "x": 95.3,
+   "z": 75.16,
+   "w": 5.71,
+   "d": 5.71,
+   "height": 11.74,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_poison.c",
+   "x": 121.42,
+   "z": 92.86,
+   "w": 1.71,
+   "d": 1.71,
+   "height": 1.05,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_reporting.c",
+   "x": 70.45,
+   "z": 88.67,
+   "w": 3.45,
+   "d": 3.45,
+   "height": 4.29,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_reporting.h",
+   "x": 28.14,
+   "z": 96.55,
+   "w": 1.21,
+   "d": 1.21,
+   "height": 0.53,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_table_check.c",
+   "x": 11.27,
+   "z": 93.44,
+   "w": 2.86,
+   "d": 2.86,
+   "height": 2.94,
+   "district": "mm"
+  },
+  {
+   "path": "mm/page_vma_mapped.c",
+   "x": 83.64,
+   "z": 88.61,
+   "w": 3.32,
+   "d": 3.32,
+   "height": 3.96,
+   "district": "mm"
+  },
+  {
+   "path": "mm/pagewalk.c",
+   "x": 11.05,
+   "z": 83.24,
+   "w": 5.34,
+   "d": 5.34,
+   "height": 10.28,
+   "district": "mm"
+  },
+  {
+   "path": "mm/percpu-internal.h",
+   "x": 15.11,
+   "z": 93.42,
+   "w": 2.83,
+   "d": 2.83,
+   "height": 2.88,
+   "district": "mm"
+  },
+  {
+   "path": "mm/percpu-km.c",
+   "x": 99.01,
+   "z": 92.98,
+   "w": 1.95,
+   "d": 1.95,
+   "height": 1.37,
+   "district": "mm"
+  },
+  {
+   "path": "mm/percpu-stats.c",
+   "x": 40.99,
+   "z": 93.28,
+   "w": 2.55,
+   "d": 2.55,
+   "height": 2.34,
+   "district": "mm"
+  },
+  {
+   "path": "mm/percpu-vm.c",
+   "x": 61.55,
+   "z": 88.68,
+   "w": 3.46,
+   "d": 3.46,
+   "height": 4.31,
+   "district": "mm"
+  },
+  {
+   "path": "mm/percpu.c",
+   "x": 89.23,
+   "z": 54.2,
+   "w": 9.71,
+   "d": 9.71,
+   "height": 33.92,
+   "district": "mm"
+  },
+  {
+   "path": "mm/pgalloc-track.h",
+   "x": 25.93,
+   "z": 96.55,
+   "w": 1.22,
+   "d": 1.22,
+   "height": 0.54,
+   "district": "mm"
+  },
+  {
+   "path": "mm/pgtable-generic.c",
+   "x": 47.71,
+   "z": 88.78,
+   "w": 3.67,
+   "d": 3.67,
+   "height": 4.86,
+   "district": "mm"
+  },
+  {
+   "path": "mm/process_vm_access.c",
+   "x": 7.38,
+   "z": 93.46,
+   "w": 2.91,
+   "d": 2.91,
+   "height": 3.05,
+   "district": "mm"
+  },
+  {
+   "path": "mm/ptdump.c",
+   "x": 51.49,
+   "z": 93.24,
+   "w": 2.47,
+   "d": 2.47,
+   "height": 2.19,
+   "district": "mm"
+  },
+  {
+   "path": "mm/readahead.c",
+   "x": 47.95,
+   "z": 83.01,
+   "w": 4.89,
+   "d": 4.89,
+   "height": 8.61,
+   "district": "mm"
+  },
+  {
+   "path": "mm/rmap.c",
+   "x": 121.12,
+   "z": 54.08,
+   "w": 9.45,
+   "d": 9.45,
+   "height": 32.12,
+   "district": "mm"
+  },
+  {
+   "path": "mm/rodata_test.c",
+   "x": 30.36,
+   "z": 96.55,
+   "w": 1.21,
+   "d": 1.21,
+   "height": 0.53,
+   "district": "mm"
+  },
+  {
+   "path": "mm/secretmem.c",
+   "x": 96.35,
+   "z": 88.54,
+   "w": 3.19,
+   "d": 3.19,
+   "height": 3.66,
+   "district": "mm"
+  },
+  {
+   "path": "mm/shmem.c",
+   "x": 71.44,
+   "z": 40.2,
+   "w": 13.25,
+   "d": 13.25,
+   "height": 63.2,
+   "district": "mm"
+  },
+  {
+   "path": "mm/shmem_quota.c",
+   "x": 104.69,
+   "z": 88.52,
+   "w": 3.15,
+   "d": 3.15,
+   "height": 3.58,
+   "district": "mm"
+  },
+  {
+   "path": "mm/show_mem.c",
+   "x": 57.01,
+   "z": 88.75,
+   "w": 3.61,
+   "d": 3.61,
+   "height": 4.68,
+   "district": "mm"
+  },
+  {
+   "path": "mm/shrinker.c",
+   "x": 59.62,
+   "z": 82.97,
+   "w": 4.8,
+   "d": 4.8,
+   "height": 8.31,
+   "district": "mm"
+  },
+  {
+   "path": "mm/shrinker_debug.c",
+   "x": 26.55,
+   "z": 93.38,
+   "w": 2.74,
+   "d": 2.74,
+   "height": 2.7,
+   "district": "mm"
+  },
+  {
+   "path": "mm/shuffle.c",
+   "x": 65.12,
+   "z": 93.13,
+   "w": 2.25,
+   "d": 2.25,
+   "height": 1.83,
+   "district": "mm"
+  },
+  {
+   "path": "mm/shuffle.h",
+   "x": 21.46,
+   "z": 96.56,
+   "w": 1.24,
+   "d": 1.24,
+   "height": 0.55,
+   "district": "mm"
+  },
+  {
+   "path": "mm/slab.h",
+   "x": 35.93,
+   "z": 83.13,
+   "w": 5.13,
+   "d": 5.13,
+   "height": 9.48,
+   "district": "mm"
+  },
+  {
+   "path": "mm/slab_common.c",
+   "x": 93.48,
+   "z": 66.0,
+   "w": 8.01,
+   "d": 8.01,
+   "height": 23.08,
+   "district": "mm"
+  },
+  {
+   "path": "mm/slub.c",
+   "x": 74.42,
+   "z": 10.43,
+   "w": 16.86,
+   "d": 16.86,
+   "height": 102.29,
+   "district": "mm"
+  },
+  {
+   "path": "mm/sparse-vmemmap.c",
+   "x": 65.42,
+   "z": 82.97,
+   "w": 4.8,
+   "d": 4.8,
+   "height": 8.3,
+   "district": "mm"
+  },
+  {
+   "path": "mm/sparse.c",
+   "x": 18.95,
+   "z": 93.42,
+   "w": 2.83,
+   "d": 2.83,
+   "height": 2.88,
+   "district": "mm"
+  },
+  {
+   "path": "mm/sparse.h",
+   "x": 7.59,
+   "z": 96.65,
+   "w": 1.42,
+   "d": 1.42,
+   "height": 0.73,
+   "district": "mm"
+  },
+  {
+   "path": "mm/swap.h",
+   "x": 52.38,
+   "z": 88.78,
+   "w": 3.66,
+   "d": 3.66,
+   "height": 4.82,
+   "district": "mm"
+  },
+  {
+   "path": "mm/swap_state.c",
+   "x": 102.0,
+   "z": 75.14,
+   "w": 5.68,
+   "d": 5.68,
+   "height": 11.61,
+   "district": "mm"
+  },
+  {
+   "path": "mm/swap_table.h",
+   "x": 92.16,
+   "z": 88.55,
+   "w": 3.2,
+   "d": 3.2,
+   "height": 3.69,
+   "district": "mm"
+  },
+  {
+   "path": "mm/swapfile.c",
+   "x": 32.61,
+   "z": 54.7,
+   "w": 10.71,
+   "d": 10.71,
+   "height": 41.33,
+   "district": "mm"
+  },
+  {
+   "path": "mm/truncate.c",
+   "x": 23.61,
+   "z": 83.17,
+   "w": 5.21,
+   "d": 5.21,
+   "height": 9.76,
+   "district": "mm"
+  },
+  {
+   "path": "mm/usercopy.c",
+   "x": 22.77,
+   "z": 93.42,
+   "w": 2.82,
+   "d": 2.82,
+   "height": 2.87,
+   "district": "mm"
+  },
+  {
+   "path": "mm/userfaultfd.c",
+   "x": 7.83,
+   "z": 55.18,
+   "w": 11.65,
+   "d": 11.65,
+   "height": 48.85,
+   "district": "mm"
+  },
+  {
+   "path": "mm/util.c",
+   "x": 30.21,
+   "z": 75.74,
+   "w": 6.89,
+   "d": 6.89,
+   "height": 17.1,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vma.c",
+   "x": 67.24,
+   "z": 54.45,
+   "w": 10.2,
+   "d": 10.2,
+   "height": 37.43,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vma.h",
+   "x": 42.0,
+   "z": 83.07,
+   "w": 5.0,
+   "d": 5.0,
+   "height": 9.01,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vma_exec.c",
+   "x": 74.75,
+   "z": 93.1,
+   "w": 2.19,
+   "d": 2.19,
+   "height": 1.73,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vma_init.c",
+   "x": 77.9,
+   "z": 93.06,
+   "w": 2.11,
+   "d": 2.11,
+   "height": 1.6,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vma_internal.h",
+   "x": 23.7,
+   "z": 96.56,
+   "w": 1.24,
+   "d": 1.24,
+   "height": 0.55,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vmalloc.c",
+   "x": 85.34,
+   "z": 39.84,
+   "w": 12.55,
+   "d": 12.55,
+   "height": 56.66,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vmalloc.h",
+   "x": 36.94,
+   "z": 96.52,
+   "w": 1.17,
+   "d": 1.17,
+   "height": 0.5,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vmpressure.c",
+   "x": 54.95,
+   "z": 93.23,
+   "w": 2.45,
+   "d": 2.45,
+   "height": 2.16,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vmscan.c",
+   "x": 91.43,
+   "z": 9.59,
+   "w": 15.17,
+   "d": 15.17,
+   "height": 82.89,
+   "district": "mm"
+  },
+  {
+   "path": "mm/vmstat.c",
+   "x": 75.28,
+   "z": 66.13,
+   "w": 8.26,
+   "d": 8.26,
+   "height": 24.58,
+   "district": "mm"
+  },
+  {
+   "path": "mm/workingset.c",
+   "x": 53.8,
+   "z": 82.98,
+   "w": 4.83,
+   "d": 4.83,
+   "height": 8.41,
+   "district": "mm"
+  },
+  {
+   "path": "mm/zpdesc.h",
+   "x": 71.55,
+   "z": 93.11,
+   "w": 2.2,
+   "d": 2.2,
+   "height": 1.74,
+   "district": "mm"
+  },
+  {
+   "path": "mm/zsmalloc.c",
+   "x": 84.44,
+   "z": 66.03,
+   "w": 8.06,
+   "d": 8.06,
+   "height": 23.39,
+   "district": "mm"
+  },
+  {
+   "path": "mm/zswap.c",
+   "x": 5.63,
+   "z": 75.94,
+   "w": 7.27,
+   "d": 7.27,
+   "height": 19.03,
+   "district": "mm"
+  },
+  {
+   "path": "mm/damon/Kconfig",
+   "x": 25.15,
+   "z": 28.59,
+   "w": 1.86,
+   "d": 1.86,
+   "height": 1.24,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/Makefile",
+   "x": 34.07,
+   "z": 28.16,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/core.c",
+   "x": 23.7,
+   "z": 8.48,
+   "w": 10.97,
+   "d": 10.97,
+   "height": 43.3,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/lru_sort.c",
+   "x": 4.96,
+   "z": 29.62,
+   "w": 3.91,
+   "d": 3.91,
+   "height": 5.5,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/modules-common.c",
+   "x": 32.05,
+   "z": 28.18,
+   "w": 1.05,
+   "d": 1.05,
+   "height": 0.5,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/modules-common.h",
+   "x": 29.95,
+   "z": 28.23,
+   "w": 1.14,
+   "d": 1.14,
+   "height": 0.5,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/ops-common.c",
+   "x": 32.38,
+   "z": 19.22,
+   "w": 4.01,
+   "d": 4.01,
+   "height": 5.78,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/ops-common.h",
+   "x": 36.07,
+   "z": 28.16,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/paddr.c",
+   "x": 9.73,
+   "z": 29.48,
+   "w": 3.65,
+   "d": 3.65,
+   "height": 4.79,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/reclaim.c",
+   "x": 14.37,
+   "z": 29.47,
+   "w": 3.62,
+   "d": 3.62,
+   "height": 4.73,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/stat.c",
+   "x": 18.7,
+   "z": 29.18,
+   "w": 3.03,
+   "d": 3.03,
+   "height": 3.3,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/sysfs-common.c",
+   "x": 22.21,
+   "z": 28.66,
+   "w": 2.01,
+   "d": 2.01,
+   "height": 1.45,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/sysfs-common.h",
+   "x": 27.73,
+   "z": 28.31,
+   "w": 1.3,
+   "d": 1.3,
+   "height": 0.61,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/sysfs-schemes.c",
+   "x": 7.72,
+   "z": 21.94,
+   "w": 9.44,
+   "d": 9.44,
+   "height": 32.06,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/sysfs.c",
+   "x": 18.05,
+   "z": 21.83,
+   "w": 9.22,
+   "d": 9.22,
+   "height": 30.59,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/vaddr.c",
+   "x": 26.52,
+   "z": 20.08,
+   "w": 5.72,
+   "d": 5.72,
+   "height": 11.77,
+   "district": "mm/damon"
+  },
+  {
+   "path": "mm/damon/tests/.kunitconfig",
+   "x": 7.32,
+   "z": 13.9,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/damon/tests"
+  },
+  {
+   "path": "mm/damon/tests/core-kunit.h",
+   "x": 8.2,
+   "z": 8.2,
+   "w": 8.4,
+   "d": 8.4,
+   "height": 25.39,
+   "district": "mm/damon/tests"
+  },
+  {
+   "path": "mm/damon/tests/sysfs-kunit.h",
+   "x": 4.91,
+   "z": 14.31,
+   "w": 1.82,
+   "d": 1.82,
+   "height": 1.19,
+   "district": "mm/damon/tests"
+  },
+  {
+   "path": "mm/damon/tests/vaddr-kunit.h",
+   "x": 14.81,
+   "z": 5.41,
+   "w": 2.82,
+   "d": 2.82,
+   "height": 2.86,
+   "district": "mm/damon/tests"
+  },
+  {
+   "path": "mm/kasan/Makefile",
+   "x": 58.54,
+   "z": 18.11,
+   "w": 1.3,
+   "d": 1.3,
+   "height": 0.61,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/common.c",
+   "x": 41.69,
+   "z": 14.35,
+   "w": 4.23,
+   "d": 4.23,
+   "height": 6.44,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/generic.c",
+   "x": 46.84,
+   "z": 14.28,
+   "w": 4.09,
+   "d": 4.09,
+   "height": 6.03,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/hw_tags.c",
+   "x": 56.35,
+   "z": 13.98,
+   "w": 3.5,
+   "d": 3.5,
+   "height": 4.41,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/init.c",
+   "x": 51.74,
+   "z": 14.09,
+   "w": 3.71,
+   "d": 3.71,
+   "height": 4.96,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/kasan.h",
+   "x": 56.44,
+   "z": 5.21,
+   "w": 4.41,
+   "d": 4.41,
+   "height": 7.01,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/kasan_test_c.c",
+   "x": 43.69,
+   "z": 7.12,
+   "w": 8.23,
+   "d": 8.23,
+   "height": 24.36,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/kasan_test_rust.rs",
+   "x": 60.69,
+   "z": 17.96,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/quarantine.c",
+   "x": 60.82,
+   "z": 13.95,
+   "w": 3.43,
+   "d": 3.43,
+   "height": 4.24,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/report.c",
+   "x": 61.81,
+   "z": 5.17,
+   "w": 4.35,
+   "d": 4.35,
+   "height": 6.8,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/report_generic.c",
+   "x": 41.23,
+   "z": 19.12,
+   "w": 3.33,
+   "d": 3.33,
+   "height": 3.99,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/report_hw_tags.c",
+   "x": 56.19,
+   "z": 18.16,
+   "w": 1.4,
+   "d": 1.4,
+   "height": 0.71,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/report_sw_tags.c",
+   "x": 53.68,
+   "z": 18.27,
+   "w": 1.62,
+   "d": 1.62,
+   "height": 0.95,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/report_tags.c",
+   "x": 51.01,
+   "z": 18.32,
+   "w": 1.72,
+   "d": 1.72,
+   "height": 1.07,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/shadow.c",
+   "x": 51.02,
+   "z": 5.21,
+   "w": 4.43,
+   "d": 4.43,
+   "height": 7.06,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/sw_tags.c",
+   "x": 45.01,
+   "z": 18.57,
+   "w": 2.22,
+   "d": 2.22,
+   "height": 1.78,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kasan/tags.c",
+   "x": 48.14,
+   "z": 18.48,
+   "w": 2.03,
+   "d": 2.03,
+   "height": 1.48,
+   "district": "mm/kasan"
+  },
+  {
+   "path": "mm/kfence/.kunitconfig",
+   "x": 101.44,
+   "z": 42.16,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/kfence"
+  },
+  {
+   "path": "mm/kfence/Makefile",
+   "x": 103.44,
+   "z": 42.16,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/kfence"
+  },
+  {
+   "path": "mm/kfence/core.c",
+   "x": 96.66,
+   "z": 37.62,
+   "w": 6.09,
+   "d": 6.09,
+   "height": 13.37,
+   "district": "mm/kfence"
+  },
+  {
+   "path": "mm/kfence/kfence.h",
+   "x": 98.89,
+   "z": 42.7,
+   "w": 2.09,
+   "d": 2.09,
+   "height": 1.57,
+   "district": "mm/kfence"
+  },
+  {
+   "path": "mm/kfence/kfence_test.c",
+   "x": 103.17,
+   "z": 37.03,
+   "w": 4.93,
+   "d": 4.93,
+   "height": 8.74,
+   "district": "mm/kfence"
+  },
+  {
+   "path": "mm/kfence/report.c",
+   "x": 95.23,
+   "z": 43.27,
+   "w": 3.23,
+   "d": 3.23,
+   "height": 3.75,
+   "district": "mm/kfence"
+  },
+  {
+   "path": "mm/kmsan/Makefile",
+   "x": 38.13,
+   "z": 44.85,
+   "w": 1.0,
+   "d": 1.0,
+   "height": 0.5,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/core.c",
+   "x": 46.26,
+   "z": 36.2,
+   "w": 3.27,
+   "d": 3.27,
+   "height": 3.85,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/hooks.c",
+   "x": 41.86,
+   "z": 36.33,
+   "w": 3.52,
+   "d": 3.52,
+   "height": 4.47,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/init.c",
+   "x": 43.58,
+   "z": 41.6,
+   "w": 2.57,
+   "d": 2.57,
+   "height": 2.37,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/instrumentation.c",
+   "x": 35.87,
+   "z": 41.84,
+   "w": 3.03,
+   "d": 3.03,
+   "height": 3.3,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/kmsan.h",
+   "x": 35.49,
+   "z": 45.49,
+   "w": 2.28,
+   "d": 2.28,
+   "height": 1.87,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/kmsan_test.c",
+   "x": 36.73,
+   "z": 36.95,
+   "w": 4.75,
+   "d": 4.75,
+   "height": 8.13,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/report.c",
+   "x": 47.11,
+   "z": 41.56,
+   "w": 2.48,
+   "d": 2.48,
+   "height": 2.21,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/kmsan/shadow.c",
+   "x": 39.84,
+   "z": 41.78,
+   "w": 2.92,
+   "d": 2.92,
+   "height": 3.08,
+   "district": "mm/kmsan"
+  },
+  {
+   "path": "mm/tests/lazy_mmu_mode_kunit.c",
+   "x": 74.89,
+   "z": 88.66,
+   "w": 1.42,
+   "d": 1.42,
+   "height": 0.73,
+   "district": "mm/tests"
+  }
+ ]
+}

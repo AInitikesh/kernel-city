@@ -1,0 +1,130 @@
+{
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "remote": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
+ "slice": [
+  "mm/",
+  "block/",
+  "fs/ext4/",
+  "fs/* (files directly in fs/, no subdirectories)"
+ ],
+ "slice_files": 465,
+ "slice_lines": 513166,
+ "vendored": [
+  {
+   "path": "fs/read_write.c",
+   "blob": "e74f350d13b887162bca2cc8cfe91f6860534787",
+   "lines": 1817,
+   "bytes": 44937
+  },
+  {
+   "path": "fs/ext4/file.c",
+   "blob": "097196e8c6fe2d6c7eb92846c0fc313d872ebb6f",
+   "lines": 1091,
+   "bytes": 30239
+  },
+  {
+   "path": "fs/ext4/readpage.c",
+   "blob": "c7b6cdb2e124336d4c6279aed722830eff1ba957",
+   "lines": 386,
+   "bytes": 10211
+  },
+  {
+   "path": "mm/filemap.c",
+   "blob": "5895c9a7bd4ca5481b623b2b923113b202f326e2",
+   "lines": 4848,
+   "bytes": 140938
+  },
+  {
+   "path": "mm/readahead.c",
+   "blob": "6e5563290287ed0940859ff0ae06d6106943bcd8",
+   "lines": 861,
+   "bytes": 28014
+  },
+  {
+   "path": "block/blk-core.c",
+   "blob": "2ee079c1ce150e98dc677342dad54864acf43c52",
+   "lines": 1335,
+   "bytes": 36844
+  },
+  {
+   "path": "mm/Makefile",
+   "blob": "2a3ec53d62eef629486b87736d560b1fa1798096",
+   "lines": 151,
+   "bytes": 5507
+  },
+  {
+   "path": "block/Makefile",
+   "blob": "e7bd320e3d6971a8abf584f5de42776bb54e8216",
+   "lines": 41,
+   "bytes": 1708
+  },
+  {
+   "path": "fs/Makefile",
+   "blob": "16f1108b64e1ab64340f1691bef744718fb5efe3",
+   "lines": 129,
+   "bytes": 4434
+  },
+  {
+   "path": "fs/ext4/Makefile",
+   "blob": "a427f6f361e5ac728be7e378c8582d789068386d",
+   "lines": 31,
+   "bytes": 1178
+  },
+  {
+   "path": "fs/ext4/Kconfig",
+   "blob": "01873c2a34ad2734eda869495ecc2fce42964606",
+   "lines": 92,
+   "bytes": 3221
+  },
+  {
+   "path": "block/Kconfig",
+   "blob": "70e4a66d941ff66ecb0ec34f4f7eff7fd1e4be40",
+   "lines": 234,
+   "bytes": 7763
+  }
+ ],
+ "maintainers_excerpt": {
+  "file": "MAINTAINERS.slice",
+  "sections": 66,
+  "source_blob": "0308f4f17cd8ad8824d786fc86de5d46c5d0462f"
+ },
+ "churn_window": "v7.4-rc4..28a23309c8e40d651faf4cc3cc9b71458a11b987",
+ "scan_skipped": [
+  "fs/read_write.c:392: macro-defined function SYSCALL_DEFINE3(...)",
+  "fs/read_write.c:398: macro-defined function COMPAT_SYSCALL_DEFINE3(...)",
+  "fs/read_write.c:406: macro-defined function SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:703: macro-defined function SYSCALL_DEFINE3(...)",
+  "fs/read_write.c:727: macro-defined function SYSCALL_DEFINE3(...)",
+  "fs/read_write.c:749: macro-defined function SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:756: macro-defined function COMPAT_SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:779: macro-defined function SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:786: macro-defined function COMPAT_SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1143: macro-defined function SYSCALL_DEFINE3(...)",
+  "fs/read_write.c:1149: macro-defined function SYSCALL_DEFINE3(...)",
+  "fs/read_write.c:1155: macro-defined function SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1163: macro-defined function SYSCALL_DEFINE6(...)",
+  "fs/read_write.c:1175: macro-defined function SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1183: macro-defined function SYSCALL_DEFINE6(...)",
+  "fs/read_write.c:1202: macro-defined function COMPAT_SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:1210: macro-defined function COMPAT_SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1220: macro-defined function COMPAT_SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1230: macro-defined function COMPAT_SYSCALL_DEFINE6(...)",
+  "fs/read_write.c:1243: macro-defined function COMPAT_SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:1251: macro-defined function COMPAT_SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1261: macro-defined function COMPAT_SYSCALL_DEFINE5(...)",
+  "fs/read_write.c:1271: macro-defined function COMPAT_SYSCALL_DEFINE6(...)",
+  "fs/read_write.c:1379: macro-defined function SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:1398: macro-defined function SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:1416: macro-defined function COMPAT_SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:1436: macro-defined function COMPAT_SYSCALL_DEFINE4(...)",
+  "fs/read_write.c:1631: macro-defined function SYSCALL_DEFINE6(...)",
+  "mm/filemap.c:4806: macro-defined function SYSCALL_DEFINE4(...)",
+  "mm/readahead.c:756: macro-defined function SYSCALL_DEFINE3(...)",
+  "mm/readahead.c:762: macro-defined function COMPAT_SYSCALL_DEFINE4(...)"
+ ],
+ "regenerate": "pipeline/T0/fetch_kernel.sh $KERNEL_REPO && python3 pipeline/T0/cut_fixtures.py --repo $KERNEL_REPO"
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/tree.schema.json",
+  "title": "Kernel City tree",
+  "description": "Files and directories of the kernel tree at the pinned commit, with line counts, MAINTAINERS sections and Kconfig symbols. Produced by T1 (data/tree.json). Paths are repo-relative, '/'-separated, no leading './'.",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "generated_by", "files", "dirs"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": "tree" },
+    "schema_version": { "$ref": "#/$defs/schema_version" },
+    "kernel": { "$ref": "#/$defs/kernel" },
+    "generated_by": { "$ref": "#/$defs/generated_by" },
+    "scope": {
+      "description": "MAINTAINERS F:-style patterns this file covers ('dir/' = recursive, 'dir/*' = direct children). Omitted or empty means the whole tree. Fixtures set this to the slice.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "files": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/file" }
+    },
+    "dirs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dir" }
+    },
+    "maintainers": {
+      "description": "MAINTAINERS sections. Files refer to them by index into this array.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/maintainer_section" }
+    },
+    "kconfig": {
+      "description": "Kconfig symbols defined in the covered tree.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/kconfig_symbol" }
+    }
+  },
+  "$defs": {
+    "schema_version": {
+      "description": "Semver of the contract this document follows. Major must match the schema's major (1).",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "description": "Makefile VERSION.PATCHLEVEL plus EXTRAVERSION, e.g. 7.4-rc5", "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "description": "git describe --tags output for the commit", "type": "string" }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "tool": { "type": "string" },
+        "provenance": { "description": "How the facts were obtained, especially for fixture-grade or synthetic data.", "type": "string" }
+      }
+    },
+    "path": { "type": "string", "minLength": 1, "pattern": "^[^/].*[^/]$|^[^/]$" },
+    "file": {
+      "type": "object",
+      "required": ["path", "dir", "lines", "bytes", "language"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "dir": { "description": "Parent directory path; '' for top-level files.", "type": "string" },
+        "lines": { "type": "integer", "minimum": 0 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "language": { "enum": ["c", "c-header", "asm", "rust", "kconfig", "makefile", "script", "doc", "dts", "other"] },
+        "maintainers": {
+          "description": "Indexes into the top-level maintainers array, most specific first.",
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "kbuild": {
+          "description": "How the file's directory Makefile selects it, if it is a compiled source.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "makefile": { "$ref": "#/$defs/path" },
+            "condition": { "description": "'y' for obj-y, otherwise the Kconfig symbol without CONFIG_ prefix, e.g. EXT4_FS", "type": "string" },
+            "object": { "description": "Object or composite object it builds into, e.g. ext4.o", "type": "string" }
+          }
+        }
+      }
+    },
+    "dir": {
+      "type": "object",
+      "required": ["path", "files", "lines"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "files": { "description": "Number of files directly or indirectly under this dir.", "type": "integer", "minimum": 0 },
+        "lines": { "description": "Total lines under this dir.", "type": "integer", "minimum": 0 },
+        "maintainers": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "maintainer_section": {
+      "type": "object",
+      "required": ["title", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "description": "Section heading as written in MAINTAINERS", "type": "string" },
+        "status": { "description": "S: line, e.g. Maintained, Supported, Odd Fixes", "type": "string" },
+        "maintainers": { "description": "M: lines", "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "reviewers": { "description": "R: lines", "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "lists": { "description": "L: lines", "type": "array", "items": { "type": "string" } },
+        "trees": { "description": "T: lines", "type": "array", "items": { "type": "string" } },
+        "files": { "description": "F: patterns, verbatim", "type": "array", "items": { "type": "string" } },
+        "excludes": { "description": "X: patterns, verbatim", "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "kconfig_symbol": {
+      "type": "object",
+      "required": ["name", "type", "defined_in"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "Symbol name without CONFIG_ prefix", "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+        "type": { "enum": ["bool", "tristate", "string", "int", "hex", "unknown"] },
+        "prompt": { "type": "string" },
+        "defined_in": { "$ref": "#/$defs/path" },
+        "line": { "type": "integer", "minimum": 1 },
+        "depends_on": { "description": "Raw 'depends on' expression(s), joined with ' && '", "type": "string" }
+      }
+    }
+  }
+}

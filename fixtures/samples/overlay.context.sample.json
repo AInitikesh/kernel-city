@@ -1,0 +1,429 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "overlay": "context",
+ "generated_by": {
+  "task": "T0",
+  "tool": "pipeline/T0/cut_fixtures.py",
+  "provenance": "Regex scan of the vendored sources in fixtures/src (column-0 braces, comments and strings blanked). Only functions defined in those files; macro-defined functions (e.g. SYSCALL_DEFINEn) skipped. Not a build: arm64 defconfig is the declared default, not evaluated. Direct markers only (no transitive propagation); 'atomic' is never inferred here."
+ },
+ "build": {
+  "arch": "arm64",
+  "config": "defconfig",
+  "extractor": "regex"
+ },
+ "symbols": [
+  {
+   "id": "fs/ext4/file.c:ext4_release_file",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "down_write",
+     "line": 178
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "down_write",
+     "line": 178,
+     "lock": "&EXT4_I(inode)->i_data_sem"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_remove_folio",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 244,
+     "lock": "&mapping->host->i_lock"
+    },
+    {
+     "primitive": "xa_lock_irq",
+     "line": 245,
+     "lock": "&mapping->i_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:delete_from_page_cache_batch",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 321,
+     "lock": "&mapping->host->i_lock"
+    },
+    {
+     "primitive": "xa_lock_irq",
+     "line": 322,
+     "lock": "&mapping->i_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_range_has_page",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 488
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__filemap_fdatawait_range",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 534
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_range_has_writeback",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 646
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:file_check_and_advance_wb_err",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 741,
+     "lock": "&file->f_lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_invalidate_lock_two",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "down_write",
+     "line": 1036
+    },
+    {
+     "marker": "down_write_nested",
+     "line": 1038
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "down_write",
+     "line": 1036,
+     "lock": "&mapping1->invalidate_lock"
+    },
+    {
+     "primitive": "down_write_nested",
+     "line": 1038,
+     "lock": "&mapping2->invalidate_lock, 1"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_wake_bit",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_irqsave",
+     "line": 1198,
+     "lock": "&q->lock, flags"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_wait_bit_common",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_irq",
+     "line": 1293,
+     "lock": "&q->lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:softleaf_entry_wait_on_locked",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_irq",
+     "line": 1439,
+     "lock": "&q->lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__folio_lock_async",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_irq",
+     "line": 1759,
+     "lock": "&q->lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_entry",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 1933
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:find_get_entries",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2168
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:find_lock_entries",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2217
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_folios_contig",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2311
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_folios_tag",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2381
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_folios_dirty",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2435
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_read_batch",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2507
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_read",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 2840
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_splice_read",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 3130
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_seek_hole_data",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 3229
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:mapping_seek_hole_data",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 3269
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_fault_recheck_pte_none",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 3546,
+     "lock": "vmf->ptl"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_map_pages",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 3947
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:generic_perform_write",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 4445
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_cachestat",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 4670
+    }
+   ]
+  },
+  {
+   "id": "mm/readahead.c:page_cache_sync_ra",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 625
+    }
+   ]
+  },
+  {
+   "id": "mm/readahead.c:page_cache_async_ra",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 700
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:blk_queue_enter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "wait_event",
+     "line": 362
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:__bio_queue_enter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "wait_event",
+     "line": 395
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:blk_alloc_queue",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_init",
+     "line": 478,
+     "lock": "&q->queue_lock"
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:submit_bio_noacct",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "might_sleep",
+     "line": 822
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:iocb_bio_iopoll",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 1056
+    }
+   ]
+  }
+ ]
+}

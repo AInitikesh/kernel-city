@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/overlay.schema.json",
+  "title": "Kernel City overlay",
+  "description": "Per-file or per-symbol data drawn on top of the city. One document holds one overlay, selected by 'overlay': config (T2/T12, data/overlay/config-<arch>-<config>.json), churn (T3, data/churn.json), context (T14, data/overlay/context.json), trace (T13, data/overlay/trace-<name>.json).",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "generated_by", "overlay"],
+  "properties": {
+    "contract": { "const": "overlay" },
+    "schema_version": { "$ref": "#/$defs/schema_version" },
+    "kernel": { "$ref": "#/$defs/kernel" },
+    "generated_by": { "$ref": "#/$defs/generated_by" },
+    "overlay": { "enum": ["config", "churn", "context", "trace"] }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/config_overlay" },
+    { "$ref": "#/$defs/churn_overlay" },
+    { "$ref": "#/$defs/context_overlay" },
+    { "$ref": "#/$defs/trace_overlay" }
+  ],
+  "$defs": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "type": "string" }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "tool": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["arch", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "arch": { "type": "string" },
+        "config": { "type": "string" },
+        "compiler": { "type": "string" },
+        "extractor": { "enum": ["libclang", "clang-plugin", "regex"] }
+      }
+    },
+    "symbol_id": { "type": "string", "pattern": "^[^:]+:[A-Za-z_][A-Za-z0-9_]*(@[0-9]+)?$" },
+
+    "config_overlay": {
+      "description": "Which files the chosen config compiles. Files absent from 'files' are treated as 'unknown'. T12 draws not_built as fog and module files as annexes.",
+      "type": "object",
+      "required": ["overlay", "build", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "contract": true, "schema_version": true, "kernel": true, "generated_by": true,
+        "overlay": { "const": "config" },
+        "build": { "$ref": "#/$defs/build" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "status": { "enum": ["builtin", "module", "not_built", "unknown"] },
+              "module": { "description": "Module name (without .ko) when status is module", "type": "string" },
+              "reason": { "description": "Why, e.g. 'in compile_commands.json' or 'obj-y in mm/Makefile'", "type": "string" }
+            }
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "files"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "files": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+
+    "churn_overlay": {
+      "description": "Commit activity per file over a window of history.",
+      "type": "object",
+      "required": ["overlay", "window", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "contract": true, "schema_version": true, "kernel": true, "generated_by": true,
+        "overlay": { "const": "churn" },
+        "window": {
+          "type": "object",
+          "required": ["from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "from": { "description": "Exclusive lower bound: tag or commit", "type": "string" },
+            "to": { "description": "Inclusive upper bound: tag or commit", "type": "string" },
+            "tags": { "description": "Release tags inside the window, oldest first", "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "commits"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "commits": { "description": "Non-merge commits touching the file in the window", "type": "integer", "minimum": 0 },
+              "lines_added": { "type": "integer", "minimum": 0 },
+              "lines_removed": { "type": "integer", "minimum": 0 },
+              "authors": { "description": "Distinct author count", "type": "integer", "minimum": 0 },
+              "first_tag": { "description": "Earliest release tag that contains the file; null if it predates the fetched history", "type": ["string", "null"] },
+              "last_tag": { "description": "Earliest release tag that contains the file's most recent change; null if that change is not yet in a tag", "type": ["string", "null"] },
+              "last_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }
+            }
+          }
+        }
+      }
+    },
+
+    "context_overlay": {
+      "description": "Execution-context hints per function, from markers in the source.",
+      "type": "object",
+      "required": ["overlay", "symbols"],
+      "additionalProperties": false,
+      "properties": {
+        "contract": true, "schema_version": true, "kernel": true, "generated_by": true,
+        "overlay": { "const": "context" },
+        "build": { "$ref": "#/$defs/build" },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "context", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/symbol_id" },
+              "context": {
+                "description": "may_sleep: contains or calls a sleeping marker. atomic: must not sleep (e.g. called under a spinlock). mixed: conflicting evidence. unknown: no evidence.",
+                "enum": ["may_sleep", "atomic", "mixed", "unknown"]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["marker", "line"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "marker": { "description": "Called primitive, e.g. might_sleep, cond_resched, mutex_lock", "type": "string" },
+                    "line": { "type": "integer", "minimum": 1 },
+                    "via": { "description": "Symbol id of a callee the marker was inherited from, if transitive", "type": "string" }
+                  }
+                }
+              },
+              "locks": {
+                "description": "Lock primitives taken in the function body",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["primitive", "line"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "primitive": { "description": "e.g. spin_lock_irqsave, mutex_lock, rcu_read_lock", "type": "string" },
+                    "line": { "type": "integer", "minimum": 1 },
+                    "lock": { "description": "Lock expression text, e.g. &mapping->i_pages", "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "trace_overlay": {
+      "description": "A function_graph trace, parsed from 'trace-cmd report', as an ordered list of entry/exit events.",
+      "type": "object",
+      "required": ["overlay", "trace", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "contract": true, "schema_version": true, "kernel": true, "generated_by": true,
+        "overlay": { "const": "trace" },
+        "trace": {
+          "type": "object",
+          "required": ["name", "synthetic"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "source": { "description": "Input file name, e.g. trace.dat or report.txt", "type": "string" },
+            "tracer": { "type": "string" },
+            "synthetic": { "description": "True if not captured from a running kernel (fixtures)", "type": "boolean" }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["t_us", "cpu", "depth", "kind", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "t_us": { "description": "Timestamp in microseconds from trace start", "type": "number", "minimum": 0 },
+              "cpu": { "type": "integer", "minimum": 0 },
+              "pid": { "type": "integer", "minimum": 0 },
+              "depth": { "description": "Call depth (function_graph indentation level)", "type": "integer", "minimum": 0 },
+              "kind": { "description": "entry '{', exit '}', or leaf 'fn();' (entry and exit in one line)", "enum": ["entry", "exit", "leaf"] },
+              "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$" },
+              "symbol": { "description": "Resolved symbol id, or null if not in symbols.json", "oneOf": [{ "$ref": "#/$defs/symbol_id" }, { "type": "null" }] },
+              "duration_us": { "description": "For exit and leaf events", "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

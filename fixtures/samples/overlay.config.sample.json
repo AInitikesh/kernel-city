@@ -1,0 +1,581 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "overlay": "config",
+ "generated_by": {
+  "task": "T0",
+  "tool": "pipeline/T0/cut_fixtures.py",
+  "provenance": "Makefile scan only. Files not listed are unknown; T2 replaces this with compile_commands.json from a real arm64 defconfig build."
+ },
+ "build": {
+  "arch": "arm64",
+  "config": "defconfig"
+ },
+ "files": [
+  {
+   "path": "block/badblocks.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/bdev.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/bio.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-core.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-flush.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-ia-ranges.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-ioc.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-lib.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-map.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-merge.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-mq-cpumap.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-mq-dma.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-mq-sched.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-mq-sysfs.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-mq-tag.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-mq.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-rq-qos.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-settings.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-stat.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-sysfs.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/blk-timeout.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/disk-events.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/early-lookup.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/elevator.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/fops.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/genhd.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/ioctl.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "block/ioprio.c",
+   "status": "builtin",
+   "reason": "obj-y in block/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/anon_inodes.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/attr.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/bad_inode.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/char_dev.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/d_path.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/dcache.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/exec.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/failfs.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fcntl.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/file.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/file_attr.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/file_table.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/filesystems.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fs-writeback.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fs_context.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fs_dirent.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fs_parser.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fs_pin.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fs_struct.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fserror.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/fsopen.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/init.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/inode.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/ioctl.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/kernel_read_file.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/libfs.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/mnt_idmapping.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/namei.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/namespace.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/nsfs.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/nullfs.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/open.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/pidfs.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/pipe.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/pnode.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/read_write.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/readdir.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/remap_range.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/select.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/seq_file.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/splice.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/stack.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/stat.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/statfs.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/super.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/sync.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/utimes.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "fs/xattr.c",
+   "status": "builtin",
+   "reason": "obj-y in fs/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/backing-dev.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/char-mem.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/compaction.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/debug.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/fadvise.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/filemap.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/folio-compat.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/folio.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/gup.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/init-mm.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/interval_tree.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/list_lru.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/maccess.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/memblock.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/mempool.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/mm_init.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/mmap_lock.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/mmzone.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/nommu.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/oom_kill.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/page-writeback.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/page_alloc.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/page_frag_cache.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/percpu.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/readahead.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/shmem.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/show_mem.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/shrinker.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/slab_common.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/slub.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/truncate.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/util.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/vma_init.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/vmscan.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/vmstat.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  },
+  {
+   "path": "mm/workingset.c",
+   "status": "builtin",
+   "reason": "obj-y in mm/Makefile (unconditional in its Makefile; .config not evaluated)"
+  }
+ ]
+}

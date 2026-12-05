@@ -1,0 +1,331 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "overlay": "trace",
+ "generated_by": {
+  "task": "T0",
+  "tool": "pipeline/T0/cut_fixtures.py",
+  "provenance": "SYNTHETIC: a depth-first walk of the sample call graph from fs/read_write.c:vfs_read, first 3 callees per function by source line (direct edges, plus one unconfirmed indirect target per call site, fs/ext4 preferred), depth <= 5, fixed 0.25 us steps. Not captured from a kernel; must not be used to confirm edges."
+ },
+ "trace": {
+  "name": "synthetic-vfs_read",
+  "tracer": "function_graph",
+  "synthetic": true
+ },
+ "events": [
+  {
+   "t_us": 0.0,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 0,
+   "kind": "entry",
+   "name": "vfs_read",
+   "symbol": "fs/read_write.c:vfs_read"
+  },
+  {
+   "t_us": 0.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 1,
+   "kind": "entry",
+   "name": "rw_verify_area",
+   "symbol": "fs/read_write.c:rw_verify_area"
+  },
+  {
+   "t_us": 0.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 2,
+   "kind": "leaf",
+   "name": "unsigned_offsets",
+   "symbol": "fs/read_write.c:unsigned_offsets",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 1.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 1,
+   "kind": "exit",
+   "name": "rw_verify_area",
+   "symbol": "fs/read_write.c:rw_verify_area",
+   "duration_us": 1.0
+  },
+  {
+   "t_us": 1.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 1,
+   "kind": "entry",
+   "name": "new_sync_read",
+   "symbol": "fs/read_write.c:new_sync_read"
+  },
+  {
+   "t_us": 1.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 2,
+   "kind": "entry",
+   "name": "ext4_file_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_file_read_iter"
+  },
+  {
+   "t_us": 1.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 3,
+   "kind": "entry",
+   "name": "ext4_dax_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_dax_read_iter"
+  },
+  {
+   "t_us": 2.0,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "entry",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter"
+  },
+  {
+   "t_us": 2.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "kiocb_write_and_wait",
+   "symbol": "mm/filemap.c:kiocb_write_and_wait",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 2.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 3.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "exit",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter",
+   "duration_us": 1.5
+  },
+  {
+   "t_us": 3.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 3,
+   "kind": "exit",
+   "name": "ext4_dax_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_dax_read_iter",
+   "duration_us": 2.0
+  },
+  {
+   "t_us": 3.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 3,
+   "kind": "entry",
+   "name": "ext4_dio_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_dio_read_iter"
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "leaf",
+   "name": "ext4_should_use_dio",
+   "symbol": "fs/ext4/file.c:ext4_should_use_dio",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 4.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "entry",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter"
+  },
+  {
+   "t_us": 4.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "kiocb_write_and_wait",
+   "symbol": "mm/filemap.c:kiocb_write_and_wait",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 5.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 6.0,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "exit",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter",
+   "duration_us": 1.5
+  },
+  {
+   "t_us": 6.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 3,
+   "kind": "exit",
+   "name": "ext4_dio_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_dio_read_iter",
+   "duration_us": 2.5
+  },
+  {
+   "t_us": 6.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 3,
+   "kind": "entry",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter"
+  },
+  {
+   "t_us": 6.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "entry",
+   "name": "kiocb_write_and_wait",
+   "symbol": "mm/filemap.c:kiocb_write_and_wait"
+  },
+  {
+   "t_us": 6.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "filemap_write_and_wait_range",
+   "symbol": "mm/filemap.c:filemap_write_and_wait_range",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 7.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "exit",
+   "name": "kiocb_write_and_wait",
+   "symbol": "mm/filemap.c:kiocb_write_and_wait",
+   "duration_us": 1.0
+  },
+  {
+   "t_us": 7.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "entry",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read"
+  },
+  {
+   "t_us": 7.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "filemap_get_pages",
+   "symbol": "mm/filemap.c:filemap_get_pages",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 8.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "pos_same_folio",
+   "symbol": "mm/filemap.c:pos_same_folio",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 8.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 5,
+   "kind": "leaf",
+   "name": "filemap_end_dropbehind_read",
+   "symbol": "mm/filemap.c:filemap_end_dropbehind_read",
+   "duration_us": 0.5
+  },
+  {
+   "t_us": 9.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 4,
+   "kind": "exit",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read",
+   "duration_us": 2.0
+  },
+  {
+   "t_us": 9.75,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 3,
+   "kind": "exit",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter",
+   "duration_us": 3.5
+  },
+  {
+   "t_us": 10.0,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 2,
+   "kind": "exit",
+   "name": "ext4_file_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_file_read_iter",
+   "duration_us": 8.5
+  },
+  {
+   "t_us": 10.25,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 1,
+   "kind": "exit",
+   "name": "new_sync_read",
+   "symbol": "fs/read_write.c:new_sync_read",
+   "duration_us": 9.0
+  },
+  {
+   "t_us": 10.5,
+   "cpu": 0,
+   "pid": 1,
+   "depth": 0,
+   "kind": "exit",
+   "name": "vfs_read",
+   "symbol": "fs/read_write.c:vfs_read",
+   "duration_us": 10.5
+  }
+ ]
+}
