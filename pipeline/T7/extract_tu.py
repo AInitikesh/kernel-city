@@ -119,13 +119,26 @@ def collapse_ws(s: str) -> str:
 _ci = None
 _seen_headers: set = set()
 _text_cache: dict = {}
+_indirect = None  # T8 hook: pipeline/T8/scan_indirect.scan, set by --indirect
 
 
-def _init(libfile: str):
+def enable_indirect():
+    """T8 hook: also run T8's function-pointer scan on every TU. The cache key gets
+    T8's scan version, so T7-only cache files stay valid next to these."""
+    global EXTRACTOR_VERSION, _indirect
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "T8"))
+    import scan_indirect
+    _indirect = scan_indirect.scan
+    EXTRACTOR_VERSION = "t7-1+" + scan_indirect.SCAN_VERSION
+
+
+def _init(libfile: str, indirect: bool = False):
     global _ci
     import clang.cindex as ci
     ci.Config.set_library_file(libfile)
     _ci = ci
+    if indirect:
+        enable_indirect()
 
 
 def _text(path: str) -> bytes:
@@ -255,6 +268,9 @@ def parse_tu(job):
     doc = {"file": rel, "version": EXTRACTOR_VERSION, "errors": errors[:20], "n_errors": len(errors),
            "functions": functions, "dropped": dropped, "exports": exports,
            "seconds": round(time.time() - t0, 2)}
+    if _indirect is not None:
+        doc["indirect"] = _indirect(ci, tu, main, rel, entry["directory"], src)
+        doc["seconds"] = round(time.time() - t0, 2)
     tmp = out.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, separators=(",", ":")))
     tmp.rename(out)
@@ -269,7 +285,10 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--only", nargs="*", help="repo-relative .c files to parse (default: all)")
     ap.add_argument("--lib", default="libclang-19.so.1")
+    ap.add_argument("--indirect", action="store_true", help="also run T8's scan (pipeline/T8)")
     a = ap.parse_args(argv)
+    if a.indirect:
+        enable_indirect()
     src = os.path.normpath(a.src)
     entries = json.loads((Path(a.build) / "compile_commands.json").read_text())
     jobs = []
@@ -284,7 +303,7 @@ def main(argv=None):
     Path(a.cache).mkdir(parents=True, exist_ok=True)
     print(f"{len(jobs)} translation units, {a.jobs} workers", flush=True)
     t0, done, bad = time.time(), 0, 0
-    with Pool(a.jobs, initializer=_init, initargs=(a.lib,), maxtasksperchild=None) as pool:
+    with Pool(a.jobs, initializer=_init, initargs=(a.lib, a.indirect), maxtasksperchild=None) as pool:
         for rel, status, secs in pool.imap_unordered(parse_tu, jobs, chunksize=4):
             done += 1
             bad += status.startswith("error")
