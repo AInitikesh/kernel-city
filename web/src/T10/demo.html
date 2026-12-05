@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kernel City T10 roads demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #11151c; color: #d8dee9; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      #city { position: fixed; inset: 0; }
+      #hud { position: fixed; left: 10px; top: 10px; background: rgba(10, 13, 18, 0.82); padding: 8px 10px; border-radius: 6px; max-width: 52em; pointer-events: none; white-space: pre-wrap; }
+      #hud b { color: #ffe08a; }
+      #banner { display: none; position: fixed; right: 10px; top: 10px; background: #8a2f2f; color: #fff; padding: 6px 10px; border-radius: 6px; font-weight: bold; }
+      #links { position: fixed; left: 10px; bottom: 10px; background: rgba(10, 13, 18, 0.82); padding: 6px 10px; border-radius: 6px; }
+      #links a { color: #8fbcff; margin-right: 1em; }
+    </style>
+  </head>
+  <body>
+    <div id="city"></div>
+    <div id="hud">loading...</div>
+    <div id="banner">SYNTHETIC CALLS AND LAYOUT: invented paths and names, not kernel data</div>
+    <div id="links">
+      <a href="?focus=fs/read_write.c">fixture: fs/read_write.c</a>
+      <a href="?focus=fs/read_write.c:vfs_read&hops=2">fixture: vfs_read, 2 hops</a>
+      <a href="?focus=mm/readahead.c&hops=3">fixture: mm/readahead.c, 3 hops</a>
+      <a href="?synthetic=1">SYNTHETIC busy file, bundled</a>
+      <a href="?synthetic=1&bundle=0">SYNTHETIC busy file, unbundled</a>
+    </div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
