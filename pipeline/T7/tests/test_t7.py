@@ -214,7 +214,8 @@ def test_real_matches_fixture_symbols():
     # the regex scan also lists #ifdef'd-out and non-defconfig variants, so not all are present
     assert len(agree) >= 0.85 * len(sample), (len(agree), len(sample))
     v = real["fs/read_write.c:vfs_read"]
-    assert not v["static"] and v["exported"] == "EXPORT_SYMBOL"
+    assert not v["static"] and v["exported"] is None  # no EXPORT_SYMBOL(vfs_read) at the pin
+    assert real["fs/read_write.c:vfs_setpos"]["exported"] == "EXPORT_SYMBOL"  # fs/read_write.c:89
 
 
 def test_real_contains_fixture_direct_edges():
