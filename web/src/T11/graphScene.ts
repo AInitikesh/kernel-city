@@ -1,0 +1,485 @@
+// The "Call graph" view: a layered caller/callee graph of the selection, drawn
+// on a Canvas 2D. Callers are to the left of the focus, callees to the right,
+// one column per hop. Dashed = indirect and unconfirmed (as T10's roads).
+//
+// The SceneSlot interface only passes file/dir picks, but the graph needs the
+// call data and the selected function. It gets them from a GraphContext:
+//   1. attach(ctx), if the shell (or a demo) calls it;
+//   2. otherwise window.kernelCity, which T5's main.ts sets to the shell
+//      (a ShellContext: data, store, select, registerCommand). Duck-typed, no
+//      import from T5.
+// Without a context it graphs the highlighted file or dir from `source`, if given.
+import type { SymbolId } from "../shared/contracts";
+import type { Focus } from "../T10/roads";
+import { buildGraph, graphSummary, layoutGraph, MAX_GRAPH_HOPS, type GEdge, type GNode, type Graph, type GraphLayout, type GraphSource } from "./graph";
+import type { ScenePick, SceneSlot, SceneStats } from "./sceneSlot";
+import { fitRect, lerpView, panBy, toScreen, toWorld, zoomAt, type View } from "./viewport";
+
+export type GraphSelection =
+  | { kind: "file"; path: string }
+  | { kind: "dir"; path: string }
+  | { kind: "symbol"; id: SymbolId }
+  | null;
+
+export interface GraphCommand {
+  id: string; title: string; key?: string; group?: string; enabled?(): boolean; run(): void;
+}
+
+/** The part of T5's ShellContext the graph uses. */
+export interface GraphContext {
+  data: GraphSource;
+  store: { get(): { selection: GraphSelection }; subscribe(l: (s: { selection: GraphSelection }, prev: { selection: GraphSelection }) => void): () => void };
+  select(sel: GraphSelection, opts?: { focus?: boolean }): void;
+  registerCommand?(cmd: GraphCommand): () => void;
+}
+
+export function isGraphContext(x: unknown): x is GraphContext {
+  const c = x as GraphContext | null;
+  return !!c && typeof c === "object" && !!c.data && typeof c.data.callers === "function" &&
+    typeof c.data.callees === "function" && !!c.store && typeof c.store.get === "function" && typeof c.select === "function";
+}
+
+export function focusOf(sel: GraphSelection): Focus | null {
+  if (!sel) return null;
+  return sel.kind === "symbol" ? { kind: "symbol", id: sel.id } : { kind: sel.kind, path: sel.path };
+}
+
+function focusKey(f: Focus | null): string {
+  return !f ? "" : f.kind === "symbol" ? `s:${f.id}` : `${f.kind}:${f.path}`;
+}
+
+export const NODE_W = 210;
+export const NODE_H = 20;
+const COL_GAP = 280;
+const ROW_GAP = 28;
+const OUT = "#ff9e4a";
+const IN = "#4ad6ff";
+
+export interface GraphSceneOptions {
+  /** Fixed context (demo/tests). Otherwise attach() or window.kernelCity. */
+  context?: GraphContext;
+  /** Data for pick-driven graphs when no context is found. */
+  source?: GraphSource;
+}
+
+export class GraphScene implements SceneSlot {
+  readonly id = "graph-2d";
+  private canvas: HTMLCanvasElement | null = null;
+  private ctx2d: CanvasRenderingContext2D | null = null;
+  private ctx: GraphContext | null;
+  private unsubs: (() => void)[] = [];
+  private cleanup: (() => void)[] = [];
+  private pick: ScenePick | null = null;
+  private hops = 1;
+  private graph: Graph | null = null;
+  private lay: GraphLayout | null = null;
+  private key = "";
+  private view: View = { cx: 0, cz: 0, scale: 1, w: 1, h: 1 };
+  private dpr = 1;
+  private raf = 0;
+  private anim: { from: View; to: View; t0: number } | null = null;
+  private hover: GNode | null = null;
+  private pickCbs = new Set<(p: ScenePick | null) => void>();
+  private hoverCbs = new Set<(p: ScenePick | null) => void>();
+  private lastMs = 0;
+  private buildMs = 0;
+  private frames: number[] = [];
+
+  constructor(private opts: GraphSceneOptions = {}) {
+    this.ctx = opts.context ?? null;
+  }
+
+  /** Give the scene the shell context (data, selection, commands). */
+  attach(ctx: GraphContext): void {
+    if (this.ctx === ctx && this.unsubs.length) return;
+    this.detach();
+    this.ctx = ctx;
+    if (this.canvas) this.bindContext();
+    this.refresh();
+  }
+
+  /* ---------- SceneSlot ---------- */
+
+  mount(el: HTMLElement): void {
+    const c = document.createElement("canvas");
+    c.className = "kc-t11-graph";
+    c.setAttribute("aria-label", "Caller and callee graph");
+    c.style.display = "block";
+    c.style.width = "100%";
+    c.style.height = "100%";
+    c.style.touchAction = "none";
+    el.append(c);
+    this.canvas = c;
+    this.ctx2d = c.getContext("2d", { alpha: false });
+    this.bindInput(c);
+    if (this.ctx) this.bindContext();
+    // T5 sets window.kernelCity right after the shell constructor, which mounts
+    // the first scene; look it up once the current task is done.
+    queueMicrotask(() => this.resolveContext());
+    this.invalidate();
+  }
+
+  unmount(): void {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.detach();
+    for (const f of this.cleanup) f();
+    this.cleanup = [];
+    this.canvas?.remove();
+    this.canvas = null;
+    this.ctx2d = null;
+    this.anim = null;
+  }
+
+  resize(width: number, height: number): void {
+    if (!this.canvas) return;
+    this.dpr = Math.min(2, globalThis.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(width * this.dpr)), h = Math.max(1, Math.round(height * this.dpr));
+    if (this.canvas.width === w && this.canvas.height === h) return;
+    this.canvas.width = w;
+    this.canvas.height = h;
+    this.view = { ...this.view, w, h };
+    this.fit(false);
+  }
+
+  setLayout(): void {
+    // The graph does not use the city layout.
+    this.invalidate();
+  }
+
+  highlight(pick: ScenePick | null): void {
+    this.pick = pick;
+    this.resolveContext();
+    this.refresh();
+  }
+
+  focus(pick: ScenePick): void {
+    // Centre the node for this file, if the graph has one.
+    const n = this.graph?.nodes.find((n) => n.file === pick.path || n.id === pick.path);
+    const p = n && this.lay?.pos.get(n.id);
+    if (p) this.animateTo({ ...this.view, cx: p.x, cz: p.y });
+  }
+
+  home(): void {
+    this.fit(true);
+  }
+
+  onPick(cb: (p: ScenePick | null) => void): () => void {
+    this.pickCbs.add(cb);
+    return () => this.pickCbs.delete(cb);
+  }
+
+  onHover(cb: (p: ScenePick | null) => void): () => void {
+    this.hoverCbs.add(cb);
+    return () => this.hoverCbs.delete(cb);
+  }
+
+  stats(): SceneStats {
+    const now = performance.now();
+    this.frames = this.frames.filter((t) => now - t < 1000);
+    const g = this.graph;
+    return {
+      fps: this.frames.length || undefined,
+      objects: g ? g.nodes.length : 0,
+      note: g ? `graph: ${graphSummary(g)}; built in ${this.buildMs.toFixed(0)} ms` : "graph: nothing selected",
+    };
+  }
+
+  /* ---------- extras ---------- */
+
+  getGraph(): Graph | null { return this.graph; }
+  getHops(): number { return this.hops; }
+
+  setHops(h: number): void {
+    const n = Math.max(1, Math.min(MAX_GRAPH_HOPS, h));
+    if (n === this.hops) return;
+    this.hops = n;
+    this.key = "";
+    this.refresh();
+  }
+
+  /* ---------- internals ---------- */
+
+  private resolveContext(): void {
+    if (this.ctx || !this.canvas) return;
+    const w = (globalThis as { kernelCity?: unknown }).kernelCity;
+    if (isGraphContext(w)) this.attach(w);
+  }
+
+  private bindContext(): void {
+    const ctx = this.ctx;
+    if (!ctx || this.unsubs.length) return;
+    this.unsubs.push(ctx.store.subscribe((s, prev) => { if (s.selection !== prev.selection) this.refresh(); }));
+    if (ctx.registerCommand) {
+      const on = () => !!this.canvas;
+      this.unsubs.push(
+        ctx.registerCommand({ id: "graph-more-hops", title: "Call graph: one more hop", key: "=", group: "Call graph", enabled: on, run: () => this.setHops(this.hops + 1) }),
+        ctx.registerCommand({ id: "graph-fewer-hops", title: "Call graph: one hop fewer", key: "-", group: "Call graph", enabled: on, run: () => this.setHops(this.hops - 1) }),
+      );
+    }
+  }
+
+  private detach(): void {
+    for (const u of this.unsubs) u();
+    this.unsubs = [];
+  }
+
+  private currentFocus(): Focus | null {
+    if (this.ctx) return focusOf(this.ctx.store.get().selection);
+    return this.pick ? { kind: this.pick.kind, path: this.pick.path } : null;
+  }
+
+  private source(): GraphSource | null {
+    return this.ctx?.data ?? this.opts.source ?? null;
+  }
+
+  /** Rebuild the graph if the focus or hops changed. */
+  refresh(): void {
+    const f = this.currentFocus();
+    const key = `${focusKey(f)}#${this.hops}#${this.source() ? 1 : 0}`;
+    if (key === this.key) { this.invalidate(); return; }
+    this.key = key;
+    const src = this.source();
+    const t0 = performance.now();
+    this.graph = f && src ? buildGraph(src, f, this.hops) : null;
+    this.lay = this.graph ? layoutGraph(this.graph, COL_GAP, ROW_GAP) : null;
+    this.buildMs = performance.now() - t0;
+    this.hover = null;
+    this.fit(false);
+  }
+
+  private fit(animate: boolean): void {
+    if (!this.lay || !this.lay.pos.size) { this.invalidate(); return; }
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const p of this.lay.pos.values()) {
+      minX = Math.min(minX, p.x - NODE_W / 2); maxX = Math.max(maxX, p.x + NODE_W / 2);
+      minY = Math.min(minY, p.y - NODE_H); maxY = Math.max(maxY, p.y + NODE_H);
+    }
+    // Leave room for the legend (top) and column headings.
+    const to = fitRect({ minX, minZ: minY - 60, maxX, maxZ: maxY }, this.view.w, this.view.h, 0.04, 1.6 * this.dpr);
+    if (animate) this.animateTo(to);
+    else { this.view = to; this.invalidate(); }
+  }
+
+  private animateTo(to: View): void {
+    this.anim = { from: { ...this.view }, to, t0: performance.now() };
+    this.invalidate();
+  }
+
+  invalidate(): void {
+    if (this.raf || !this.canvas) return;
+    this.raf = requestAnimationFrame(() => {
+      this.raf = 0;
+      if (this.anim) {
+        const t = Math.min(1, (performance.now() - this.anim.t0) / 400);
+        this.view = lerpView(this.anim.from, { ...this.anim.to, w: this.view.w, h: this.view.h }, t);
+        if (t >= 1) this.anim = null;
+      }
+      this.draw();
+      if (this.anim) this.invalidate();
+    });
+  }
+
+  nodeAt(cssX: number, cssY: number): GNode | null {
+    if (!this.graph || !this.lay) return null;
+    const [x, y] = toWorld(this.view, cssX * this.dpr, cssY * this.dpr);
+    for (const n of this.graph.nodes) {
+      const p = this.lay.pos.get(n.id)!;
+      if (Math.abs(x - p.x) <= NODE_W / 2 && Math.abs(y - p.y) <= NODE_H / 2) return n;
+    }
+    return null;
+  }
+
+  private draw(): void {
+    const c = this.ctx2d;
+    if (!c) return;
+    const t0 = performance.now();
+    const v = this.view, d = this.dpr;
+    c.fillStyle = "#11151c";
+    c.fillRect(0, 0, v.w, v.h);
+    const g = this.graph, lay = this.lay;
+    c.font = `${Math.round(12 * d)}px ui-monospace, Menlo, Consolas, monospace`;
+    c.textBaseline = "middle";
+    if (!g || !lay) {
+      c.fillStyle = "#8a93a3";
+      const msg = !this.source()
+        ? "Call graph: no call data loaded."
+        : "Select a function, file or directory (Ctrl+K) to see its callers and callees.";
+      c.fillText(msg, 20 * d, 30 * d);
+      this.lastMs = performance.now() - t0;
+      return;
+    }
+    const byId = new Map(g.nodes.map((n) => [n.id, n]));
+    const s = v.scale;
+    // Column headings.
+    c.fillStyle = "#8a93a3";
+    c.textAlign = "center";
+    for (let col = lay.minCol; col <= lay.maxCol; col++) {
+      const [sx, sy] = toScreen(v, col * COL_GAP, -lay.height / 2 - 30);
+      const label = col === 0 ? "focus" : `${col < 0 ? "callers" : "callees"}${Math.abs(col) > 1 ? ` (hop ${Math.abs(col)})` : ""}`;
+      c.fillText(label, sx, Math.max(sy, 50 * d));
+    }
+    c.textAlign = "left";
+    // Edges.
+    c.lineWidth = Math.max(1, 1.2 * d);
+    for (const e of g.edges) this.drawEdge(c, e, byId, lay);
+    c.setLineDash([]);
+    c.globalAlpha = 1;
+    // Nodes.
+    const fontPx = Math.max(6, 12 * s);
+    const showText = fontPx >= 5;
+    c.font = `${fontPx.toFixed(1)}px ui-monospace, Menlo, Consolas, monospace`;
+    for (const n of g.nodes) {
+      const p = lay.pos.get(n.id)!;
+      const [sx, sy] = toScreen(v, p.x - NODE_W / 2, p.y - NODE_H / 2);
+      const w = NODE_W * s, h = NODE_H * s;
+      if (sx > v.w || sy > v.h || sx + w < 0 || sy + h < 0) continue;
+      c.fillStyle = n.focus ? "#ffe08a" : n.col < 0 ? "#1d3440" : n.col > 0 ? "#40301d" : "#2a3240";
+      c.fillRect(sx, sy, w, h);
+      const sel = this.isSelected(n);
+      if (sel || n === this.hover) {
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = (sel ? 2 : 1) * d;
+        c.strokeRect(sx, sy, w, h);
+      }
+      if (showText) {
+        c.fillStyle = n.focus ? "#11151c" : "#d8dee9";
+        c.fillText(fitText(c, n.kind === "file" ? n.label : `${n.label}()`, w - 8 * s), sx + 4 * s, sy + h / 2);
+      }
+    }
+    this.drawLegend(c, g);
+    const t1 = performance.now();
+    this.lastMs = t1 - t0;
+    this.frames.push(t1);
+  }
+
+  private isSelected(n: GNode): boolean {
+    const sel = this.ctx?.store.get().selection;
+    if (sel?.kind === "symbol") return n.id === sel.id;
+    const p = sel ?? this.pick;
+    return !!p && p.kind === "file" && n.kind === "file" && n.id === p.path;
+  }
+
+  private drawEdge(c: CanvasRenderingContext2D, e: GEdge, byId: Map<string, GNode>, lay: GraphLayout): void {
+    const a = byId.get(e.from), b = byId.get(e.to);
+    if (!a || !b) return;
+    const pa = lay.pos.get(a.id)!, pb = lay.pos.get(b.id)!;
+    const out = b.col > 0 || (a.col >= 0 && b.col >= 0);
+    c.strokeStyle = out ? OUT : IN;
+    c.globalAlpha = Math.abs(a.col) > 1 || Math.abs(b.col) > 1 ? 0.45 : 0.85;
+    c.setLineDash(e.kind === "indirect" && e.confidence === "unconfirmed" ? [6 * this.dpr, 4 * this.dpr] : []);
+    c.beginPath();
+    const v = this.view;
+    if (a.col < b.col) {
+      const [x0, y0] = toScreen(v, pa.x + NODE_W / 2, pa.y);
+      const [x1, y1] = toScreen(v, pb.x - NODE_W / 2, pb.y);
+      const mx = (x0 + x1) / 2;
+      c.moveTo(x0, y0);
+      c.bezierCurveTo(mx, y0, mx, y1, x1, y1);
+    } else {
+      // Same column or backwards (recursion, callers calling each other): loop on the outer side.
+      const side = a.col < 0 || (a.col === 0 && b.col < 0) ? -1 : 1;
+      const [x0, y0] = toScreen(v, pa.x + (side * NODE_W) / 2, pa.y);
+      const [x1, y1] = toScreen(v, pb.x + (side * NODE_W) / 2, pb.y);
+      const bulge = side * (30 + Math.abs(pa.y - pb.y) * 0.3) * v.scale;
+      c.moveTo(x0, y0);
+      c.bezierCurveTo(x0 + bulge, y0, x1 + bulge, y1, x1, y1);
+    }
+    c.stroke();
+    c.globalAlpha = 1;
+  }
+
+  private drawLegend(c: CanvasRenderingContext2D, g: Graph): void {
+    const d = this.dpr;
+    const f = g.focus;
+    const title = f.kind === "symbol" ? `${f.id}` : `${f.kind} ${f.path || "(root)"}`;
+    const lines = [
+      title,
+      graphSummary(g),
+      "left: callers   right: callees   dashed: indirect, unconfirmed   = / - : hops",
+    ];
+    c.font = `${Math.round(11 * d)}px ui-monospace, Menlo, Consolas, monospace`;
+    const w = Math.max(...lines.map((l) => c.measureText(l).width)) + 16 * d;
+    c.fillStyle = "rgba(10,13,18,0.85)";
+    c.fillRect(8 * d, 8 * d, w, (lines.length * 16 + 8) * d);
+    lines.forEach((l, i) => {
+      c.fillStyle = i === 0 ? "#ffe08a" : g.omittedNodes > 0 && i === 1 ? "#ffb4a0" : "#d8dee9";
+      c.fillText(l, 16 * d, (20 + i * 16) * d);
+    });
+  }
+
+  private bindInput(cv: HTMLCanvasElement): void {
+    let down: { x: number; y: number; moved: boolean; id: number } | null = null;
+    const css = (e: MouseEvent): [number, number] => {
+      const r = cv.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+    const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (e: HTMLElementEventMap[K]) => void, o?: AddEventListenerOptions) => {
+      cv.addEventListener(type, fn as EventListener, o);
+      this.cleanup.push(() => cv.removeEventListener(type, fn as EventListener, o));
+    };
+    on("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      down = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
+      cv.setPointerCapture?.(e.pointerId);
+    });
+    on("pointermove", (e) => {
+      if (down && e.pointerId === down.id) {
+        const dx = e.clientX - down.x, dy = e.clientY - down.y;
+        if (!down.moved && Math.hypot(dx, dy) < 4) return;
+        down.moved = true;
+        this.anim = null;
+        this.view = panBy(this.view, dx * this.dpr, dy * this.dpr);
+        down.x = e.clientX; down.y = e.clientY;
+        this.invalidate();
+        return;
+      }
+      const [x, y] = css(e);
+      const n = this.nodeAt(x, y);
+      if (n !== this.hover) {
+        this.hover = n;
+        cv.style.cursor = n ? "pointer" : "default";
+        const p: ScenePick | null = n ? { kind: "file", path: n.file } : null;
+        for (const cb of this.hoverCbs) cb(p);
+        this.invalidate();
+      }
+    });
+    on("pointerup", (e) => {
+      if (!down || e.pointerId !== down.id) return;
+      const moved = down.moved;
+      down = null;
+      cv.releasePointerCapture?.(e.pointerId);
+      if (moved) return;
+      const [x, y] = css(e);
+      const n = this.nodeAt(x, y);
+      // A click on empty canvas does nothing: clearing the selection would empty the graph.
+      if (n) this.choose(n);
+    });
+    on("wheel", (e) => {
+      e.preventDefault();
+      this.anim = null;
+      const [x, y] = css(e);
+      const k = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1;
+      this.view = zoomAt(this.view, x * this.dpr, y * this.dpr, Math.exp(-e.deltaY * k * 0.0015), 0.02 * this.dpr, 4 * this.dpr);
+      this.invalidate();
+    }, { passive: false });
+  }
+
+  /** Click on a node: functions select the symbol (re-centring the graph), files report a pick. */
+  choose(n: GNode): void {
+    if (n.kind === "function" && this.ctx) this.ctx.select({ kind: "symbol", id: n.id });
+    else for (const cb of this.pickCbs) cb({ kind: "file", path: n.file });
+  }
+}
+
+/** Truncate `text` from the left with an ellipsis so it fits `maxW` px. */
+export function fitText(c: { measureText(t: string): { width: number } }, text: string, maxW: number): string {
+  if (c.measureText(text).width <= maxW) return text;
+  let lo = 0, hi = text.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (c.measureText("…" + text.slice(mid)).width <= maxW) hi = mid;
+    else lo = mid + 1;
+  }
+  return "…" + text.slice(lo);
+}

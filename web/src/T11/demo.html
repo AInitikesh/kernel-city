@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kernel City T11 2D map and call graph demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #11151c; color: #d8dee9; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      #scene { position: fixed; inset: 0; }
+      #hud { position: fixed; right: 10px; top: 10px; background: rgba(10, 13, 18, 0.85); padding: 8px 10px; border-radius: 6px; max-width: 60em; pointer-events: none; white-space: pre-wrap; }
+      #hud b { color: #ffe08a; }
+      #banner { display: none; position: fixed; left: 50%; transform: translateX(-50%); top: 10px; background: #8a2f2f; color: #fff; padding: 6px 10px; border-radius: 6px; font-weight: bold; }
+      #links { position: fixed; left: 10px; bottom: 10px; background: rgba(10, 13, 18, 0.85); padding: 6px 10px; border-radius: 6px; }
+      #links a { color: #8fbcff; margin-right: 1em; }
+    </style>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="hud">loading...</div>
+    <div id="banner">SYNTHETIC LAYOUT: invented paths, not kernel data</div>
+    <div id="links">
+      <a href="?">map: fixture</a>
+      <a href="?data=real">map: data/layout.json</a>
+      <a href="?data=real&bench=1">map benchmark: data/layout.json</a>
+      <a href="?synthetic=100000&bench=1">map benchmark: SYNTHETIC 100k</a>
+      <a href="?view=graph&focus=fs/read_write.c:vfs_read">graph: vfs_read (fixture)</a>
+      <a href="?view=graph&focus=fs/ext4/file.c">graph: fs/ext4/file.c (fixture)</a>
+    </div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
