@@ -27,7 +27,7 @@ from pathlib import Path
 import extract_tu
 from merge import pick_global, read_units
 
-MAX_TARGETS = 64
+MAX_TARGETS = 512
 TOOL = "pipeline/T8/indirect.py"
 PROVENANCE = (
     "T8 initialiser scan, run inside T7's libclang 19 pass over every .c entry of compile_commands.json "
