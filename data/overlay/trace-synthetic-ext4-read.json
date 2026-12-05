@@ -1,0 +1,640 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "generated_by": {
+  "task": "T13",
+  "tool": "pipeline/T13/parse_trace.py",
+  "parser_version": "1",
+  "provenance": "SYNTHETIC: hand-written function_graph text, not captured from a kernel; must not confirm call edges. Parsed from synthetic-ext4-read.report.txt; symbols resolved by name against data/symbols.json with call edges from data/calls.json.",
+  "synthetic": true,
+  "symbols_from": "data/symbols.json",
+  "stats": {
+   "lines": 79,
+   "funcgraph_lines": 61,
+   "events": 61,
+   "resolved": 61,
+   "unresolved": 0,
+   "resolution": {
+    "unique": 37
+   },
+   "unresolved_names": [],
+   "ambiguous_names": [],
+   "other_events": {},
+   "header_lines": 18,
+   "skipped_lines": 0,
+   "lost_events": 0,
+   "unmatched_exits": 0,
+   "open_at_end": 0,
+   "depth_mismatches": 0,
+   "cpus": [
+    2,
+    5
+   ],
+   "pids": [
+    1907,
+    2381
+   ]
+  },
+  "calls_from": "data/calls.json"
+ },
+ "overlay": "trace",
+ "trace": {
+  "name": "synthetic-ext4-read",
+  "source": "synthetic-ext4-read.report.txt",
+  "tracer": "function_graph",
+  "synthetic": true
+ },
+ "events": [
+  {
+   "t_us": 0.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 0,
+   "kind": "entry",
+   "name": "ksys_read",
+   "symbol": "fs/read_write.c:ksys_read"
+  },
+  {
+   "t_us": 0.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 1,
+   "kind": "entry",
+   "name": "vfs_read",
+   "symbol": "fs/read_write.c:vfs_read"
+  },
+  {
+   "t_us": 0.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 2,
+   "kind": "leaf",
+   "name": "rw_verify_area",
+   "symbol": "fs/read_write.c:rw_verify_area",
+   "duration_us": 0.6
+  },
+  {
+   "t_us": 1.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 2,
+   "kind": "entry",
+   "name": "new_sync_read",
+   "symbol": "fs/read_write.c:new_sync_read"
+  },
+  {
+   "t_us": 1.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 3,
+   "kind": "entry",
+   "name": "ext4_file_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_file_read_iter"
+  },
+  {
+   "t_us": 1.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 4,
+   "kind": "entry",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter"
+  },
+  {
+   "t_us": 2.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 5,
+   "kind": "entry",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read"
+  },
+  {
+   "t_us": 2.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 6,
+   "kind": "entry",
+   "name": "filemap_get_pages",
+   "symbol": "mm/filemap.c:filemap_get_pages"
+  },
+  {
+   "t_us": 2.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 7,
+   "kind": "leaf",
+   "name": "filemap_get_read_batch",
+   "symbol": "mm/filemap.c:filemap_get_read_batch",
+   "duration_us": 0.9
+  },
+  {
+   "t_us": 3.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 0,
+   "kind": "entry",
+   "name": "ksys_read",
+   "symbol": "fs/read_write.c:ksys_read"
+  },
+  {
+   "t_us": 3.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 7,
+   "kind": "entry",
+   "name": "page_cache_sync_ra",
+   "symbol": "mm/readahead.c:page_cache_sync_ra"
+  },
+  {
+   "t_us": 3.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 1,
+   "kind": "entry",
+   "name": "vfs_read",
+   "symbol": "fs/read_write.c:vfs_read"
+  },
+  {
+   "t_us": 3.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 2,
+   "kind": "leaf",
+   "name": "rw_verify_area",
+   "symbol": "fs/read_write.c:rw_verify_area",
+   "duration_us": 0.4
+  },
+  {
+   "t_us": 3.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 8,
+   "kind": "entry",
+   "name": "page_cache_ra_order",
+   "symbol": "mm/readahead.c:page_cache_ra_order"
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 9,
+   "kind": "entry",
+   "name": "filemap_add_folio",
+   "symbol": "mm/filemap.c:filemap_add_folio"
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 2,
+   "kind": "entry",
+   "name": "new_sync_read",
+   "symbol": "fs/read_write.c:new_sync_read"
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 3,
+   "kind": "entry",
+   "name": "ext4_file_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_file_read_iter"
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "leaf",
+   "name": "__filemap_add_folio",
+   "symbol": "mm/filemap.c:__filemap_add_folio",
+   "duration_us": 1.8
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 4,
+   "kind": "entry",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter"
+  },
+  {
+   "t_us": 4.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 5,
+   "kind": "entry",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read"
+  },
+  {
+   "t_us": 5.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 6,
+   "kind": "entry",
+   "name": "filemap_get_pages",
+   "symbol": "mm/filemap.c:filemap_get_pages"
+  },
+  {
+   "t_us": 5.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 7,
+   "kind": "leaf",
+   "name": "filemap_get_read_batch",
+   "symbol": "mm/filemap.c:filemap_get_read_batch",
+   "duration_us": 0.8
+  },
+  {
+   "t_us": 6.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 6,
+   "kind": "exit",
+   "name": "filemap_get_pages",
+   "symbol": "mm/filemap.c:filemap_get_pages",
+   "duration_us": 1.2
+  },
+  {
+   "t_us": 6.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 6,
+   "kind": "leaf",
+   "name": "filemap_end_dropbehind_read",
+   "symbol": "mm/filemap.c:filemap_end_dropbehind_read",
+   "duration_us": 0.1
+  },
+  {
+   "t_us": 6.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 9,
+   "kind": "exit",
+   "name": "filemap_add_folio",
+   "symbol": "mm/filemap.c:filemap_add_folio",
+   "duration_us": 2.6
+  },
+  {
+   "t_us": 6.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 9,
+   "kind": "entry",
+   "name": "filemap_add_folio",
+   "symbol": "mm/filemap.c:filemap_add_folio"
+  },
+  {
+   "t_us": 7.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 5,
+   "kind": "exit",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read",
+   "duration_us": 2.4
+  },
+  {
+   "t_us": 7.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "leaf",
+   "name": "__filemap_add_folio",
+   "symbol": "mm/filemap.c:__filemap_add_folio",
+   "duration_us": 1.2
+  },
+  {
+   "t_us": 7.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 4,
+   "kind": "exit",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter",
+   "duration_us": 2.7
+  },
+  {
+   "t_us": 7.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 3,
+   "kind": "exit",
+   "name": "ext4_file_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_file_read_iter",
+   "duration_us": 3.1
+  },
+  {
+   "t_us": 7.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 2,
+   "kind": "exit",
+   "name": "new_sync_read",
+   "symbol": "fs/read_write.c:new_sync_read",
+   "duration_us": 3.4
+  },
+  {
+   "t_us": 8.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 1,
+   "kind": "exit",
+   "name": "vfs_read",
+   "symbol": "fs/read_write.c:vfs_read",
+   "duration_us": 4.3
+  },
+  {
+   "t_us": 8.0,
+   "cpu": 5,
+   "pid": 1907,
+   "depth": 0,
+   "kind": "exit",
+   "name": "ksys_read",
+   "symbol": "fs/read_write.c:ksys_read",
+   "duration_us": 4.6
+  },
+  {
+   "t_us": 8.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 9,
+   "kind": "exit",
+   "name": "filemap_add_folio",
+   "symbol": "mm/filemap.c:filemap_add_folio",
+   "duration_us": 1.8
+  },
+  {
+   "t_us": 8.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 9,
+   "kind": "entry",
+   "name": "read_pages",
+   "symbol": "mm/readahead.c:read_pages"
+  },
+  {
+   "t_us": 8.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "entry",
+   "name": "blk_start_plug",
+   "symbol": "block/blk-core.c:blk_start_plug"
+  },
+  {
+   "t_us": 8.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 11,
+   "kind": "leaf",
+   "name": "blk_start_plug_nr_ios",
+   "symbol": "block/blk-core.c:blk_start_plug_nr_ios",
+   "duration_us": 0.2
+  },
+  {
+   "t_us": 9.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "exit",
+   "name": "blk_start_plug",
+   "symbol": "block/blk-core.c:blk_start_plug",
+   "duration_us": 0.4
+  },
+  {
+   "t_us": 9.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "entry",
+   "name": "ext4_readahead",
+   "symbol": "fs/ext4/readpage.c:ext4_readahead"
+  },
+  {
+   "t_us": 9.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 11,
+   "kind": "leaf",
+   "name": "ext4_mpage_readpages",
+   "symbol": "fs/ext4/readpage.c:ext4_mpage_readpages",
+   "duration_us": 6.5
+  },
+  {
+   "t_us": 16.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "exit",
+   "name": "ext4_readahead",
+   "symbol": "fs/ext4/readpage.c:ext4_readahead",
+   "duration_us": 6.9
+  },
+  {
+   "t_us": 16.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "entry",
+   "name": "blk_finish_plug",
+   "symbol": "block/blk-core.c:blk_finish_plug"
+  },
+  {
+   "t_us": 16.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 11,
+   "kind": "entry",
+   "name": "__blk_flush_plug",
+   "symbol": "block/blk-core.c:__blk_flush_plug"
+  },
+  {
+   "t_us": 16.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 12,
+   "kind": "leaf",
+   "name": "flush_plug_callbacks",
+   "symbol": "block/blk-core.c:flush_plug_callbacks",
+   "duration_us": 0.3
+  },
+  {
+   "t_us": 17.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 11,
+   "kind": "exit",
+   "name": "__blk_flush_plug",
+   "symbol": "block/blk-core.c:__blk_flush_plug",
+   "duration_us": 0.8
+  },
+  {
+   "t_us": 17.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 10,
+   "kind": "exit",
+   "name": "blk_finish_plug",
+   "symbol": "block/blk-core.c:blk_finish_plug",
+   "duration_us": 1.1
+  },
+  {
+   "t_us": 17.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 9,
+   "kind": "exit",
+   "name": "read_pages",
+   "symbol": "mm/readahead.c:read_pages",
+   "duration_us": 9.0
+  },
+  {
+   "t_us": 18.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 8,
+   "kind": "exit",
+   "name": "page_cache_ra_order",
+   "symbol": "mm/readahead.c:page_cache_ra_order",
+   "duration_us": 14.3
+  },
+  {
+   "t_us": 18.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 7,
+   "kind": "exit",
+   "name": "page_cache_sync_ra",
+   "symbol": "mm/readahead.c:page_cache_sync_ra",
+   "duration_us": 14.8
+  },
+  {
+   "t_us": 18.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 7,
+   "kind": "leaf",
+   "name": "filemap_get_read_batch",
+   "symbol": "mm/filemap.c:filemap_get_read_batch",
+   "duration_us": 0.7
+  },
+  {
+   "t_us": 19.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 7,
+   "kind": "entry",
+   "name": "filemap_update_page",
+   "symbol": "mm/filemap.c:filemap_update_page"
+  },
+  {
+   "t_us": 19.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 8,
+   "kind": "leaf",
+   "name": "folio_put_wait_locked",
+   "symbol": "mm/filemap.c:folio_put_wait_locked",
+   "duration_us": 412.3
+  },
+  {
+   "t_us": 432.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 7,
+   "kind": "exit",
+   "name": "filemap_update_page",
+   "symbol": "mm/filemap.c:filemap_update_page",
+   "duration_us": 413.0
+  },
+  {
+   "t_us": 432.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 6,
+   "kind": "exit",
+   "name": "filemap_get_pages",
+   "symbol": "mm/filemap.c:filemap_get_pages",
+   "duration_us": 430.3
+  },
+  {
+   "t_us": 432.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 6,
+   "kind": "leaf",
+   "name": "filemap_end_dropbehind_read",
+   "symbol": "mm/filemap.c:filemap_end_dropbehind_read",
+   "duration_us": 0.2
+  },
+  {
+   "t_us": 433.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 5,
+   "kind": "exit",
+   "name": "filemap_read",
+   "symbol": "mm/filemap.c:filemap_read",
+   "duration_us": 431.5
+  },
+  {
+   "t_us": 433.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 4,
+   "kind": "exit",
+   "name": "generic_file_read_iter",
+   "symbol": "mm/filemap.c:generic_file_read_iter",
+   "duration_us": 431.9
+  },
+  {
+   "t_us": 434.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 3,
+   "kind": "exit",
+   "name": "ext4_file_read_iter",
+   "symbol": "fs/ext4/file.c:ext4_file_read_iter",
+   "duration_us": 432.4
+  },
+  {
+   "t_us": 434.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 2,
+   "kind": "exit",
+   "name": "new_sync_read",
+   "symbol": "fs/read_write.c:new_sync_read",
+   "duration_us": 432.8
+  },
+  {
+   "t_us": 434.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 1,
+   "kind": "exit",
+   "name": "vfs_read",
+   "symbol": "fs/read_write.c:vfs_read",
+   "duration_us": 434.0
+  },
+  {
+   "t_us": 434.0,
+   "cpu": 2,
+   "pid": 2381,
+   "depth": 0,
+   "kind": "exit",
+   "name": "ksys_read",
+   "symbol": "fs/read_write.c:ksys_read",
+   "duration_us": 434.4
+  }
+ ]
+}

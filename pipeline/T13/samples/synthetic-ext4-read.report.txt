@@ -1,0 +1,79 @@
+# SYNTHETIC TRACE - NOT CAPTURED FROM A RUNNING KERNEL.
+# Hand-written for Kernel City T13 to exercise the parser and the replay UI.
+# Format: `trace-cmd report` text of `trace-cmd record -p function_graph`.
+# Scenario: two read(2) calls on ext4 at once. "cat" (CPU 2) misses the page
+# cache, starts readahead and waits for the I/O; "less" (CPU 5) hits the cache.
+# Every function name exists in data/symbols.json (T7, arm64 defconfig, 7.4-rc5
+# at 28a23309c8e4) and in fixtures/samples/symbols.sample.json. Functions outside
+# the fixture slice, and static inline functions, are left out, so the nesting
+# is a simplification and every timestamp and duration is invented.
+# A real capture is still needed (see docs/handoff/T13.md).
+version = 6
+CPU 0 is empty
+CPU 1 is empty
+CPU 3 is empty
+CPU 4 is empty
+CPU 6 is empty
+CPU 7 is empty
+cpus=8
+        cat-2381  [002]  1042.000000: funcgraph_entry:                  |  ksys_read() {
+        cat-2381  [002]  1042.000000: funcgraph_entry:                  |    vfs_read() {
+        cat-2381  [002]  1042.000000: funcgraph_entry:      0.600 us  |      rw_verify_area();
+        cat-2381  [002]  1042.000001: funcgraph_entry:                  |      new_sync_read() {
+        cat-2381  [002]  1042.000001: funcgraph_entry:                  |        ext4_file_read_iter() {
+        cat-2381  [002]  1042.000001: funcgraph_entry:                  |          generic_file_read_iter() {
+        cat-2381  [002]  1042.000002: funcgraph_entry:                  |            filemap_read() {
+        cat-2381  [002]  1042.000002: funcgraph_entry:                  |              filemap_get_pages() {
+        cat-2381  [002]  1042.000002: funcgraph_entry:      0.900 us  |                filemap_get_read_batch();
+       less-1907  [005]  1042.000003: funcgraph_entry:                  |  ksys_read() {
+        cat-2381  [002]  1042.000003: funcgraph_entry:                  |                page_cache_sync_ra() {
+       less-1907  [005]  1042.000003: funcgraph_entry:                  |    vfs_read() {
+       less-1907  [005]  1042.000003: funcgraph_entry:      0.400 us  |      rw_verify_area();
+        cat-2381  [002]  1042.000003: funcgraph_entry:                  |                  page_cache_ra_order() {
+        cat-2381  [002]  1042.000004: funcgraph_entry:                  |                    filemap_add_folio() {
+       less-1907  [005]  1042.000004: funcgraph_entry:                  |      new_sync_read() {
+       less-1907  [005]  1042.000004: funcgraph_entry:                  |        ext4_file_read_iter() {
+        cat-2381  [002]  1042.000004: funcgraph_entry:      1.800 us  |                      __filemap_add_folio();
+       less-1907  [005]  1042.000004: funcgraph_entry:                  |          generic_file_read_iter() {
+       less-1907  [005]  1042.000004: funcgraph_entry:                  |            filemap_read() {
+       less-1907  [005]  1042.000005: funcgraph_entry:                  |              filemap_get_pages() {
+       less-1907  [005]  1042.000005: funcgraph_entry:      0.800 us  |                filemap_get_read_batch();
+       less-1907  [005]  1042.000006: funcgraph_exit:      1.200 us  |              }
+       less-1907  [005]  1042.000006: funcgraph_entry:      0.100 us  |              filemap_end_dropbehind_read();
+        cat-2381  [002]  1042.000006: funcgraph_exit:      2.600 us  |                    }
+        cat-2381  [002]  1042.000006: funcgraph_entry:                  |                    filemap_add_folio() {
+       less-1907  [005]  1042.000007: funcgraph_exit:      2.400 us  |            }
+        cat-2381  [002]  1042.000007: funcgraph_entry:      1.200 us  |                      __filemap_add_folio();
+       less-1907  [005]  1042.000007: funcgraph_exit:      2.700 us  |          }
+       less-1907  [005]  1042.000007: funcgraph_exit:      3.100 us  |        }
+       less-1907  [005]  1042.000007: funcgraph_exit:      3.400 us  |      }
+       less-1907  [005]  1042.000008: funcgraph_exit:      4.300 us  |    }
+       less-1907  [005]  1042.000008: funcgraph_exit:      4.600 us  |  }
+        cat-2381  [002]  1042.000008: funcgraph_exit:      1.800 us  |                    }
+        cat-2381  [002]  1042.000008: funcgraph_entry:                  |                    read_pages() {
+        cat-2381  [002]  1042.000008: funcgraph_entry:                  |                      blk_start_plug() {
+        cat-2381  [002]  1042.000008: funcgraph_entry:      0.200 us  |                        blk_start_plug_nr_ios();
+        cat-2381  [002]  1042.000009: funcgraph_exit:      0.400 us  |                      }
+        cat-2381  [002]  1042.000009: funcgraph_entry:                  |                      ext4_readahead() {
+        cat-2381  [002]  1042.000009: funcgraph_entry:      6.500 us  |                        ext4_mpage_readpages();
+        cat-2381  [002]  1042.000016: funcgraph_exit:      6.900 us  |                      }
+        cat-2381  [002]  1042.000016: funcgraph_entry:                  |                      blk_finish_plug() {
+        cat-2381  [002]  1042.000016: funcgraph_entry:                  |                        __blk_flush_plug() {
+        cat-2381  [002]  1042.000016: funcgraph_entry:      0.300 us  |                          flush_plug_callbacks();
+        cat-2381  [002]  1042.000017: funcgraph_exit:      0.800 us  |                        }
+        cat-2381  [002]  1042.000017: funcgraph_exit:      1.100 us  |                      }
+        cat-2381  [002]  1042.000017: funcgraph_exit:      9.000 us  |                    }
+        cat-2381  [002]  1042.000018: funcgraph_exit: +   14.300 us  |                  }
+        cat-2381  [002]  1042.000018: funcgraph_exit: +   14.800 us  |                }
+        cat-2381  [002]  1042.000018: funcgraph_entry:      0.700 us  |                filemap_get_read_batch();
+        cat-2381  [002]  1042.000019: funcgraph_entry:                  |                filemap_update_page() {
+        cat-2381  [002]  1042.000019: funcgraph_entry: !  412.300 us  |                  folio_put_wait_locked();
+        cat-2381  [002]  1042.000432: funcgraph_exit: !  413.000 us  |                }
+        cat-2381  [002]  1042.000432: funcgraph_exit: !  430.300 us  |              }
+        cat-2381  [002]  1042.000432: funcgraph_entry:      0.200 us  |              filemap_end_dropbehind_read();
+        cat-2381  [002]  1042.000433: funcgraph_exit: !  431.500 us  |            }
+        cat-2381  [002]  1042.000433: funcgraph_exit: !  431.900 us  |          }
+        cat-2381  [002]  1042.000434: funcgraph_exit: !  432.400 us  |        }
+        cat-2381  [002]  1042.000434: funcgraph_exit: !  432.800 us  |      }
+        cat-2381  [002]  1042.000434: funcgraph_exit: !  434.000 us  |    }
+        cat-2381  [002]  1042.000434: funcgraph_exit: !  434.400 us  |  }
