@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kernel City T4 renderer demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #11151c; color: #d8dee9; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      #city { position: fixed; inset: 0; }
+      #hud { position: fixed; left: 10px; top: 10px; background: rgba(10, 13, 18, 0.82); padding: 8px 10px; border-radius: 6px; max-width: 46em; pointer-events: none; white-space: pre-wrap; }
+      #hud b { color: #ffe08a; }
+      #banner { display: none; position: fixed; right: 10px; top: 10px; background: #8a2f2f; color: #fff; padding: 6px 10px; border-radius: 6px; font-weight: bold; }
+      #links { position: fixed; left: 10px; bottom: 10px; background: rgba(10, 13, 18, 0.82); padding: 6px 10px; border-radius: 6px; }
+      #links a { color: #8fbcff; margin-right: 1em; }
+    </style>
+  </head>
+  <body>
+    <div id="city"></div>
+    <div id="hud">loading...</div>
+    <div id="banner">SYNTHETIC LAYOUT: invented paths, not kernel data</div>
+    <div id="links">
+      <a href="?">fixture</a>
+      <a href="?synthetic=100000">synthetic 100k</a>
+      <a href="?synthetic=100000&bench=1">benchmark 100k</a>
+      <a href="?synthetic=100000&lod=0&bench=1">benchmark 100k, LOD off</a>
+    </div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
