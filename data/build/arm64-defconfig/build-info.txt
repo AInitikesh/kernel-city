@@ -1,0 +1,16 @@
+commit=28a23309c8e40d651faf4cc3cc9b71458a11b987
+arch=arm64
+config=defconfig
+make=LLVM=1
+targets=vmlinux modules
+build_dir=/home/nbhad/claude/kernel-build/arm64-defconfig
+source_dir=/home/nbhad/claude/kernel-build/src-28a2330
+compile_commands=/home/nbhad/claude/kernel-build/arm64-defconfig/compile_commands.json
+toolchain=Debian clang version 19.1.7 (3+b1)
+toolchain_full=Debian clang version 19.1.7 (3+b1) | Debian LLD 19.1.7 (compatible with GNU linkers)
+compile_commands_entries=9153
+generated_sources_compiled=1781
+modules=1752
+files_builtin=4420
+files_module=4838
+files_not_built=29891
