@@ -25,7 +25,9 @@ task you depend on before writing code.
 3. **Fixtures first.** Build and test against `fixtures/` so you can start before
    upstream tasks finish. Real data replaces fixtures at integration (T18).
 4. **Generated data is reproducible.** It goes in `data/`, comes from one command
-   per task, is pinned to commit `28a2330`, and is never edited by hand.
+   per task, is pinned to commit `28a2330`, and is never edited by hand. Only the
+   small front-end overlays in `data/overlay/*.json` are committed; everything else
+   in `data/` is gitignored and rebuilt with the task's `make` target.
 5. **Facts come from the tree, never from memory.** Every symbol, path or
    maintainer you display must exist in `fixtures/` or `data/`.
    `python3 tools/check_refs.py <your output>` checks this.
