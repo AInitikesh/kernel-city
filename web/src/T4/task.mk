@@ -1,5 +1,7 @@
 # T4 renderer core. Included by the root Makefile.
 T4_PORT ?= 5174
+# Where test-T4 writes the SYNTHETIC 100k layout it schema-checks (never data/).
+T4_SYNTH ?= $(or $(TMPDIR),/tmp)/T4-synthetic-100k.json
 
 .PHONY: demo-T4 test-T4
 
@@ -13,3 +15,5 @@ demo-T4:
 
 test-T4:
 	cd web && npx tsc --noEmit && npx vitest run src/T4
+	cd web && npx vite-node src/T4/dumpSynthetic.ts $(T4_SYNTH)
+	$(PYTHON) tools/validate.py $(T4_SYNTH)

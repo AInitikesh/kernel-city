@@ -109,7 +109,7 @@ export class CityScene implements SceneSlot {
     return {
       fps: idle ? undefined : Math.round(s.fps),
       drawCalls: s.drawCalls,
-      objects: s.instances,
+      objects: s.buildings,
       note: `${s.instances.toLocaleString()}/${s.buildings.toLocaleString()} buildings drawn${idle ? ", idle (renders on demand)" : ""}`,
     };
   }
