@@ -130,6 +130,44 @@ def read_modules(out: Path) -> dict[str, list[str]]:
     return mods
 
 
+def parse_cmd_source(cmd_text: str) -> tuple[str, str, bool] | None:
+    """(object, source path, is_target) from a .<obj>.o.cmd file, or None.
+
+    is_target is False for host programs (scripts/, dtc...): with LLVM=1 the
+    target compiler is invoked with --target=<triple>, the host one without.
+    """
+    m = re.search(r"^source_(\S+)\s*:=\s*(\S+)\s*$", cmd_text, re.M)
+    if not m:
+        return None
+    saved = re.search(r"^(?:saved)?cmd_\S+\s*:=(.*)$", cmd_text, re.M)
+    return m.group(1), m.group(2), bool(saved and "--target=" in saved.group(1))
+
+
+def read_cmd_sources(out: Path, src: Path) -> tuple[list[dict], set[str]]:
+    """Every compiled object found by its .cmd file.
+
+    Returns (target entries like read_compile_commands(), host-only sources).
+    compile_commands.json omits objects outside vmlinux.a/modules (vDSO, EFI
+    stub lib.a...), so this scan is the complete list of what was compiled.
+    """
+    entries, host = [], set()
+    for cf in out.rglob(".*.o.cmd"):
+        parsed = parse_cmd_source(cf.read_text(errors="replace"))
+        if not parsed:
+            continue
+        obj, s, target = parsed
+        sp = Path(os.path.normpath(Path(s) if os.path.isabs(s) else out / s))
+        try:
+            srel = sp.relative_to(src).as_posix()
+        except ValueError:
+            srel = "OUT:" + rel(sp, out)
+        if target:
+            entries.append({"src": srel, "obj": rel(Path(os.path.normpath(out / obj)), out)})
+        elif not srel.startswith("OUT:"):
+            host.add(srel)
+    return entries, host
+
+
 def cmd_file(out: Path, obj: str) -> Path:
     p = Path(obj)
     return out / p.parent / f".{p.name}.cmd"
@@ -172,11 +210,13 @@ class Classification:
 
 def classify(src_files: list[str], cc: list[dict], builtin_objs: set[str],
              lib_objs: set[str], modules: dict[str, list[str]],
-             includes: dict[str, list[str]] | None = None) -> Classification:
+             includes: dict[str, list[str]] | None = None,
+             host: set[str] | None = None) -> Classification:
     """Decide a status for every .c/.S file in src_files (paths rel to SRC).
 
     cc        read_compile_commands() output
     includes  main source -> other .c/.S it #includes (from .cmd deps)
+    host      sources compiled only for host programs (read_cmd_sources())
     """
     obj2mod = {o: name for name, objs in modules.items() for o in objs}
     rank = {"builtin": 3, "module": 2, "not_built": 0}
@@ -207,7 +247,10 @@ def classify(src_files: list[str], cc: list[dict], builtin_objs: set[str],
 
     for s in src_files:
         if s.endswith(SOURCE_EXTS) and s not in out.files:
-            out.files[s] = Result("not_built", "no compile command in this build")
+            if s in (host or ()):
+                out.files[s] = Result("not_built", "compiled only as a host program, not into the kernel")
+            else:
+                out.files[s] = Result("not_built", "not compiled in this build")
 
     for path, r in out.files.items():
         if r.module:

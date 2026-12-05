@@ -222,3 +222,30 @@ def test_overlay_validates_and_refs_resolve():
 def test_config_name():
     assert H.config_name("defconfig") == "defconfig"
     assert H.config_name("/x/y/my.config") == "my"
+
+
+def test_parse_cmd_source_target_and_host():
+    tgt = ("savedcmd_mm/filemap.o := clang -Wp,-MMD --target=aarch64-linux-gnu -c -o mm/filemap.o "
+           "/s/mm/filemap.c\n\nsource_mm/filemap.o := /s/mm/filemap.c\n")
+    host = ("savedcmd_scripts/x.o := clang -Wp,-MMD -O2 -c -o scripts/x.o /s/mm/readahead.c\n\n"
+            "source_scripts/x.o := /s/mm/readahead.c\n")
+    assert C.parse_cmd_source(tgt) == ("mm/filemap.o", "/s/mm/filemap.c", True)
+    assert C.parse_cmd_source(host) == ("scripts/x.o", "/s/mm/readahead.c", False)
+    assert C.parse_cmd_source("savedcmd_x := ld -o x\n") is None
+
+
+def test_cmd_scan_finds_objects_missing_from_compile_commands(tmp_path):
+    """compile_commands.json skips objects outside vmlinux.a/modules; .cmd files don't."""
+    src, out = fake_build(tmp_path)
+    (out / "block").mkdir()
+    (out / "block" / ".blk-core.o.cmd").write_text(
+        f"savedcmd_block/blk-core.o := clang --target=aarch64-linux-gnu -c -o block/blk-core.o "
+        f"{src}/{BLK_CORE}\n\nsource_block/blk-core.o := {src}/{BLK_CORE}\n")
+    (out / "fs" / "ext4" / ".host.o.cmd").write_text(
+        f"savedcmd_fs/ext4/host.o := clang -c -o fs/ext4/host.o {src}/{EXT4_READPAGE}\n\n"
+        f"source_fs/ext4/host.o := {src}/{EXT4_READPAGE}\n")
+    entries, host = C.read_cmd_sources(out, src)
+    assert entries == [{"src": BLK_CORE, "obj": "block/blk-core.o"}] and host == {EXT4_READPAGE}
+    f = H.collect(src, out).files
+    assert f[BLK_CORE].status == "builtin" and "not in vmlinux.a" in f[BLK_CORE].reason
+    assert f[EXT4_READPAGE].status == "not_built" and "host program" in f[EXT4_READPAGE].reason

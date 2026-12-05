@@ -9,6 +9,7 @@ config builds.
     harness.py build                       # make <config>; make vmlinux modules; compile_commands.json
     harness.py emit                        # build dir -> data/build/<name>/{files.tsv,config,build-info.txt}
     harness.py overlay                     # files.tsv -> data/overlay/config-<name>.json
+    harness.py smoke [--file F]            # libclang (in the image) parses F from compile_commands.json
 
 Defaults: ARCH=arm64, config=defconfig, build root /home/nbhad/claude/kernel-build
 (override with KC_BUILD_ROOT or --root). A config is a make target such as
@@ -76,15 +77,22 @@ def cmd_src(a, p: Paths):
     repo = Path(a.repo).resolve()
     git = ["git", "-C", str(repo)]
     run(git + ["cat-file", "-e", f"{COMMIT}^{{commit}}"])
-    # Partial clones fetch missing blobs one by one on read; fetch them in one batch.
-    missing = subprocess.run(git + ["rev-list", "--objects", "--missing=print", COMMIT],
-                             check=True, capture_output=True, text=True).stdout
-    want = [l[1:] for l in missing.splitlines() if l.startswith("?")]
-    if want:
-        print(f"fetching {len(want)} missing blobs in one request")
-        run(git + ["-c", "fetch.negotiationAlgorithm=noop", "fetch", "origin", "--no-tags",
-                   "--no-write-fetch-head", "--recurse-submodules=no", "--filter=blob:none",
-                   "--stdin"], input="\n".join(want) + "\n", text=True)
+    # Partial clones fetch missing blobs one by one on read; fetch them in a few
+    # batched requests instead, retrying a batch if the transfer breaks.
+    for attempt in range(6):
+        missing = subprocess.run(git + ["rev-list", "--objects", "--no-walk", "--missing=print", COMMIT],
+                                 check=True, capture_output=True, text=True).stdout
+        want = [l[1:] for l in missing.splitlines() if l.startswith("?")]
+        if not want:
+            break
+        print(f"fetching {len(want)} missing blobs (pass {attempt + 1})")
+        for i in range(0, len(want), a.batch):
+            subprocess.run(git + ["-c", "fetch.negotiationAlgorithm=noop", "-c", "gc.auto=0", "fetch", "origin", "--no-tags",
+                                  "--no-write-fetch-head", "--recurse-submodules=no",
+                                  "--filter=blob:none", "--stdin"],
+                           input="\n".join(want[i:i + a.batch]) + "\n", text=True)
+    else:
+        sys.exit("error: blobs still missing after 6 passes")
     tmp = p.src.with_name(p.src.name + ".tmp")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
@@ -151,7 +159,12 @@ def source_files(src: Path) -> list[str]:
 
 
 def collect(src: Path, out: Path) -> C.Classification:
+    # compile_commands.json first (what T7 parses), then every other compiled
+    # object found through its .cmd file (vDSO, EFI stub...), deduplicated.
     cc = C.read_compile_commands(out / "compile_commands.json", src, out)
+    seen = {e["obj"] for e in cc}
+    cmd_entries, host = C.read_cmd_sources(out, src)
+    cc += sorted((e for e in cmd_entries if e["obj"] not in seen), key=lambda e: e["obj"])
     builtin = C.archive_objects(out / "vmlinux.a", out)
     libs: set[str] = set()
     for lib in sorted(out.rglob("lib.a")):
@@ -165,7 +178,7 @@ def collect(src: Path, out: Path) -> C.Classification:
                 inc = C.included_sources(cf.read_text(errors="replace"), src, out, e["src"])
                 if inc:
                     includes[e["src"]] = inc
-    return C.classify(source_files(src), cc, builtin, libs, modules, includes)
+    return C.classify(source_files(src), cc, builtin, libs, modules, includes, host)
 
 
 def cmd_emit(a, p: Paths):
@@ -232,7 +245,8 @@ def build_overlay(rows: list[dict], info: dict, arch: str, config: str,
             "provenance": (f"Real {arch} {config} build of {COMMIT[:12]} with LLVM=1 in a container. "
                            "builtin = object in vmlinux.a (or a lib.a, or another image part); "
                            "module = member object of a module in modules.order; "
-                           "not_built = no entry in compile_commands.json; a .c that is #included "
+                           "not_built = no target object compiled from it (compile_commands.json plus every .<obj>.o.cmd "
+                           "in the build dir; host-program sources are not_built); a .c that is #included "
                            "by a compiled file takes that file's status. Headers are not listed "
                            f"(unknown). Scope: {scope}."),
         },
@@ -259,6 +273,15 @@ def cmd_overlay(a, p: Paths):
     print(f"wrote {p.overlay} ({len(doc['files'])} files, {len(doc['modules'])} modules)")
 
 
+def cmd_smoke(a, p: Paths):
+    """Parse --file from compile_commands.json with the image's libclang (what T7 will do)."""
+    script = f"python3 {HERE}/libclang_smoke.py {p.out} {a.file}"
+    cmd = [runtime(), "run", "--rm", "--platform", "linux/amd64", "--user", f"{os.getuid()}:{os.getgid()}",
+           "-v", f"{p.src}:{p.src}:ro", "-v", f"{p.out}:{p.out}:ro", "-v", f"{HERE}:{HERE}:ro",
+           a.image, "bash", "-c", script]
+    run(cmd)
+
+
 def cmd_all(a, p: Paths):
     cmd_src(a, p)
     cmd_image(a, p)
@@ -269,7 +292,7 @@ def cmd_all(a, p: Paths):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["all", "src", "image", "build", "emit", "overlay"])
+    ap.add_argument("step", choices=["all", "src", "image", "build", "emit", "overlay", "smoke"])
     ap.add_argument("--repo", default=os.environ.get("KERNEL_REPO", "/home/nbhad/claude/kernel-src-28a2330"))
     ap.add_argument("--root", default=DEFAULT_ROOT, help="build root (source tree + build dirs)")
     ap.add_argument("--arch", default="arm64")
@@ -277,6 +300,8 @@ def main(argv=None):
     ap.add_argument("--targets", default="vmlinux modules")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--image", default=IMAGE)
+    ap.add_argument("--batch", type=int, default=15000, help="src: blobs per fetch request")
+    ap.add_argument("--file", default="mm/filemap.c", help="smoke: source file to parse")
     ap.add_argument("--all-paths", action="store_true", help="overlay: don't restrict to known paths")
     a = ap.parse_args(argv)
     globals()[f"cmd_{a.step}"](a, Paths(a))

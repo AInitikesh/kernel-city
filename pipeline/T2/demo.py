@@ -21,8 +21,9 @@ def main() -> int:
     print(f"Kernel City T2: {a.arch} {a.config} build of {info['commit'][:12]} with LLVM=1")
     print(f"  toolchain:        {info['toolchain_full']}")
     print(f"  make targets:     {info['targets']}")
-    print(f"  compile_commands: {info['compile_commands']} ({info['compile_commands_entries']} entries,"
-          f" {info['generated_sources_compiled']} of them generated sources)")
+    print(f"  compile_commands: {info['compile_commands']} ({info['compile_commands_entries']}"
+          " entries)")
+    print(f"  generated sources compiled (module .mod.c etc., not in the tree): {info['generated_sources_compiled']}")
     print(f"  modules:          {info['modules']}")
     for k in ("builtin", "module", "not_built"):
         print(f"  {k + ':':17} {info.get('files_' + k, 0)} .c/.S files")

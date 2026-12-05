@@ -1,0 +1,1898 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "generated_by": {
+  "task": "T2",
+  "tool": "pipeline/T2/harness.py",
+  "provenance": "Real arm64 defconfig build of 28a23309c8e4 with LLVM=1 in a container. builtin = object in vmlinux.a (or a lib.a, or another image part); module = member object of a module in modules.order; not_built = no target object compiled from it (compile_commands.json plus every .<obj>.o.cmd in the build dir; host-program sources are not_built); a .c that is #included by a compiled file takes that file's status. Headers are not listed (unknown). Scope: 375 of 39149 .c/.S files: only paths in fixtures/samples/tree.sample.json are listed (rerun 'make overlay-T2' once data/tree.json exists to list all)."
+ },
+ "overlay": "config",
+ "build": {
+  "arch": "arm64",
+  "config": "defconfig",
+  "compiler": "Debian clang version 19.1.7 (3+b1) (LLVM=1)"
+ },
+ "files": [
+  {
+   "path": "block/badblocks.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bdev.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bfq-cgroup.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bfq-iosched.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bfq-wf2q.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bio-integrity-auto.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bio-integrity-fs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bio-integrity.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bio.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-cgroup-fc-appid.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-cgroup-rwstat.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-cgroup.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-core.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-crypto-fallback.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-crypto-profile.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-crypto-sysfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-crypto.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-flush.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-ia-ranges.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-integrity.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-ioc.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-iocost.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-iolatency.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-ioprio.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-lib.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-map.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-merge.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq-cpumap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq-debugfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq-dma.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq-sched.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq-sysfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq-tag.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-mq.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-pm.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-rq-qos.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-settings.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-stat.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-sysfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-throttle.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-timeout.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/blk-wbt.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/blk-zoned.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/bsg-lib.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/bsg.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/disk-events.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/early-lookup.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/elevator.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/error-injection.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/fops.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/genhd.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/holder.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/ioctl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/ioprio.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/kyber-iosched.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/mq-deadline.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/partitions/acorn.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/aix.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/amiga.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/atari.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/cmdline.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/core.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/partitions/efi.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/partitions/ibm.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/karma.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/ldm.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/mac.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/msdos.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "block/partitions/of.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/osf.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/sgi.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/sun.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/sysv68.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/partitions/ultrix.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/sed-opal.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "block/t10-pi.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/aio.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/anon_inodes.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/attr.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/backing-file.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/bad_inode.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/binfmt_elf.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/binfmt_elf_fdpic.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/binfmt_flat.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/binfmt_misc.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/binfmt_misc_bpf.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/binfmt_script.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/bpf_fs_kfuncs.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/buffer.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/char_dev.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/compat_binfmt_elf.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/coredump.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/d_path.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/dax.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/dcache.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/direct-io.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/drop_caches.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/eventfd.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/eventpoll.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/exec.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/acl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/balloc-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/balloc.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/bitmap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/block_validity-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/block_validity.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/crypto.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/dir-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/dir.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/ext4_jbd2.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/extents-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/extents.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/extents_status-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/extents_status.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/fast_commit-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/fast_commit.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/file.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/fsmap-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/fsmap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/fsync.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/hash-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/hash.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/ialloc-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/ialloc.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/indirect-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/indirect.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/inline-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/inline.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/inode-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/inode.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/ioctl-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/ioctl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/mballoc-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/mballoc.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/migrate-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/migrate.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/mmp-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/mmp.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/move_extent-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/move_extent.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/namei-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/namei.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/orphan-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/orphan.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/page-io.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/readpage.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/resize-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/resize.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/super-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/super.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/symlink.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/sysfs-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/sysfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/verity.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/xattr-test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "fs/ext4/xattr.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/xattr_hurd.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/xattr_security.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/xattr_trusted.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ext4/xattr_user.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/failfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fcntl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fhandle.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/file.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/file_attr.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/file_table.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/filesystems.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fs-writeback.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fs_context.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fs_dirent.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fs_parser.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fs_pin.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fs_struct.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fserror.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/fsopen.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/init.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/inode.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/ioctl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/kernel_read_file.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/libfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/locks.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/mbcache.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/mnt_idmapping.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/mpage.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/namei.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/namespace.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/nsfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/nullfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/open.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/pidfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/pipe.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/pnode.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/posix_acl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/proc_namespace.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/read_write.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/readdir.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/remap_range.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/select.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/seq_file.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/signalfd.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/splice.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/stack.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/stat.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/statfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/super.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/sync.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/sysctls.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/timerfd.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/utimes.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "fs/xattr.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/alloc_tag.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/arch_numa.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/backing-dev.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/balloon.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/bpf_memcontrol.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/char-mem.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/cma.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/cma_debug.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/cma_sysfs.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/compaction.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/damon/core.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/lru_sort.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/modules-common.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/ops-common.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/paddr.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/reclaim.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/stat.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/sysfs-common.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/sysfs-schemes.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/sysfs.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/damon/vaddr.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/debug.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/debug_page_alloc.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/debug_page_ref.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/debug_vm_pgtable.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/dmapool.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/dmapool_test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/early_ioremap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/execmem.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/fadvise.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/fail_page_alloc.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/failslab.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/filemap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/folio-compat.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/folio.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/gup.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/gup_test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/highmem.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hmm.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/huge_memory.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hugetlb.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hugetlb_cgroup.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hugetlb_cma.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hugetlb_sysctl.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hugetlb_sysfs.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/hugetlb_vmemmap.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/hwpoison-inject.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/init-mm.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/interval_tree.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/ioremap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/kasan/common.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/generic.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/hw_tags.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/init.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/kasan_test_c.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/quarantine.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/report.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/report_generic.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/report_hw_tags.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/report_sw_tags.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/report_tags.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/shadow.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/sw_tags.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kasan/tags.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kfence/core.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kfence/kfence_test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kfence/report.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/khugepaged.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/kmemleak.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/core.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/hooks.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/init.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/instrumentation.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/kmsan_test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/report.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/kmsan/shadow.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/ksm.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/list_lru.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/maccess.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/madvise.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mapping_dirty_helpers.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/memblock.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memcontrol-v1.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/memcontrol.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memfd.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memfd_luo.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/memory-failure.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memory-tiers.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memory.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memory_hotplug.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mempolicy.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mempool.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/memremap.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/memtest.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/migrate.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/migrate_device.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/mincore.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mlock.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mm_init.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mmap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mmap_lock.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mmu_gather.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mmu_notifier.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mmzone.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mprotect.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mremap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/mseal.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/msync.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/nommu.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/numa.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/numa_emulation.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/numa_memblks.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/oom_kill.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page-writeback.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_alloc.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_counter.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_ext.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/page_frag_cache.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_idle.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/page_io.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_isolation.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_owner.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/page_poison.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/page_reporting.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/page_table_check.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/page_vma_mapped.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/pagewalk.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/percpu-km.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/percpu-stats.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/percpu-vm.c",
+   "status": "builtin",
+   "reason": "#included by mm/percpu.c (in vmlinux.a)"
+  },
+  {
+   "path": "mm/percpu.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/pgtable-generic.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/process_vm_access.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/ptdump.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/readahead.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/rmap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/rodata_test.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/secretmem.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/shmem.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/shmem_quota.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/show_mem.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/shrinker.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/shrinker_debug.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/shuffle.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/slab_common.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/slub.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/sparse-vmemmap.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/sparse.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/swap_state.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/swapfile.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/tests/lazy_mmu_mode_kunit.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/truncate.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/usercopy.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/userfaultfd.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/util.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vma.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vma_exec.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vma_init.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vmalloc.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vmpressure.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vmscan.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/vmstat.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/workingset.c",
+   "status": "builtin",
+   "reason": "in vmlinux.a"
+  },
+  {
+   "path": "mm/zsmalloc.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  },
+  {
+   "path": "mm/zswap.c",
+   "status": "not_built",
+   "reason": "not compiled in this build"
+  }
+ ],
+ "modules": []
+}
