@@ -1,0 +1,1165 @@
+{
+ "contract": "overlay",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "overlay": "context",
+ "generated_by": {
+  "task": "T14",
+  "tool": "pipeline/T14/context_scan.py",
+  "scanner_version": "t14-1",
+  "provenance": "Text scan of each function body (line ranges from T7's symbols.json) in the source tree at the pinned commit, with comments, strings and preprocessor lines blanked; call graph from T7's calls.json (direct, resolved edges). may_sleep: a sleep marker (might_sleep, cond_resched, msleep, schedule*, wait_event*, wait_for_completion*, mutex/rwsem/semaphore locks, ...) in the body outside its own atomic regions, or a call from outside them to a function that sleeps unconditionally (evidence.via = that callee, line = call site); only unconditional sleepers propagate. atomic: called by some function from inside a textual spinlock / rwlock / RCU / preempt / irq / bh-off region (evidence.via = that caller, line = this function's start line, one hop). mixed: both. unknown: neither, listed only when it takes locks. Regions are textual (no control flow); both #if branches are scanned. Hints, not proofs. SUBSET: only the 89 functions that are also in fixtures/samples/symbols.sample.json; contexts were computed on the whole kernel, but evidence whose via is outside that slice is omitted, so some entries have fewer (or no) evidence items than the full data/context.json.",
+  "inputs": {
+   "symbols": "pipeline/T7/extract.py",
+   "symbols_extractor": "libclang"
+  },
+  "stats": {
+   "functions": 221914,
+   "functions_scanned": 221914,
+   "entries": 51208,
+   "context": {
+    "atomic": 10602,
+    "may_sleep": 30307,
+    "mixed": 126,
+    "unknown": 10173
+   },
+   "direct_sleepers": 13352,
+   "must_sleep": 13379,
+   "inherited_only": 17081,
+   "called_under_atomic_lock": 10728,
+   "with_locks": 20936,
+   "markers_ignored_inside_own_atomic_region": 24,
+   "subset_entries": 89,
+   "subset_evidence_dropped": 35
+  }
+ },
+ "build": {
+  "arch": "arm64",
+  "config": "defconfig",
+  "compiler": "Debian clang version 19.1.7 (3+b1) (LLVM=1)",
+  "extractor": "regex"
+ },
+ "symbols": [
+  {
+   "id": "block/blk-core.c:__bio_queue_enter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "wait_event",
+     "line": 395
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:bio_poll",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 984,
+     "via": "block/blk-core.c:iocb_bio_iopoll"
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:blk_dev_init",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "block/blk-core.c:blk_finish_plug",
+   "context": "atomic",
+   "evidence": []
+  },
+  {
+   "id": "block/blk-core.c:blk_get_queue",
+   "context": "atomic",
+   "evidence": []
+  },
+  {
+   "id": "block/blk-core.c:blk_io_schedule",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "io_schedule_timeout",
+     "line": 1311
+    },
+    {
+     "marker": "io_schedule",
+     "line": 1313
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:blk_queue_enter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "wait_event",
+     "line": 362
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:blk_queue_flag_clear",
+   "context": "atomic",
+   "evidence": []
+  },
+  {
+   "id": "block/blk-core.c:blk_queue_flag_set",
+   "context": "atomic",
+   "evidence": []
+  },
+  {
+   "id": "block/blk-core.c:blk_queue_start_drain",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "block/blk-core.c:blk_sync_queue",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cancel_work_sync",
+     "line": 265
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:iocb_bio_iopoll",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 1056
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:submit_bio",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "might_sleep",
+     "line": 968,
+     "via": "block/blk-core.c:submit_bio_noacct"
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:submit_bio_noacct",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "might_sleep",
+     "line": 822
+    }
+   ]
+  },
+  {
+   "id": "block/blk-core.c:update_io_ticks",
+   "context": "atomic",
+   "evidence": []
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_buffered_write_iter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "inode_lock",
+     "line": 365
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "inode_lock",
+     "line": 365,
+     "lock": "inode"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_dio_read_iter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "inode_lock_shared",
+     "line": 78
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "inode_lock_shared",
+     "line": 78,
+     "lock": "inode"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_dio_write_checks",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "inode_lock",
+     "line": 560
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "inode_lock",
+     "line": 560,
+     "lock": "inode"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_dio_write_iter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "inode_lock_shared",
+     "line": 630
+    },
+    {
+     "marker": "inode_lock",
+     "line": 632
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "inode_trylock",
+     "line": 625,
+     "lock": "inode"
+    },
+    {
+     "primitive": "inode_lock_shared",
+     "line": 630,
+     "lock": "inode"
+    },
+    {
+     "primitive": "inode_lock",
+     "line": 632,
+     "lock": "inode"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_handle_inode_extension",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_inode_extension_cleanup",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_llseek",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "inode_lock_shared",
+     "line": 1040
+    },
+    {
+     "marker": "inode_lock_shared",
+     "line": 1046
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "inode_lock_shared",
+     "line": 1040,
+     "lock": "inode"
+    },
+    {
+     "primitive": "inode_lock_shared",
+     "line": 1046,
+     "lock": "inode"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_release_file",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "down_write",
+     "line": 178
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "down_write",
+     "line": 178,
+     "lock": "&EXT4_I(inode)->i_data_sem"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/file.c:ext4_sample_last_mounted",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "lock_buffer",
+     "line": 973
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "lock_buffer",
+     "line": 973,
+     "lock": "sbi->s_sbh"
+    }
+   ]
+  },
+  {
+   "id": "fs/ext4/readpage.c:ext4_init_verity_caches",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/ext4/readpage.c:ext4_mpage_readpages",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/ext4/readpage.c:ext4_read_folio",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/read_write.c:do_sendfile",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/read_write.c:generic_file_llseek_size",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "guard(spinlock)",
+     "line": 181,
+     "lock": "&file->f_lock"
+    }
+   ]
+  },
+  {
+   "id": "fs/read_write.c:vfs_iocb_iter_write",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "fs/read_write.c:vfs_setpos",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "guard(spinlock)",
+     "line": 85,
+     "via": "fs/read_write.c:generic_file_llseek_size"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__filemap_fdatawait_range",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "folio_wait_writeback",
+     "line": 531
+    },
+    {
+     "marker": "cond_resched",
+     "line": 534
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__filemap_get_folio_mpol",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "folio_lock",
+     "line": 1995
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "folio_trylock",
+     "line": 1990,
+     "lock": "folio"
+    },
+    {
+     "primitive": "folio_lock",
+     "line": 1995,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__filemap_remove_folio",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "xa_lock_irq",
+     "line": 221,
+     "via": "mm/filemap.c:filemap_remove_folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__folio_lock_async",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_irq",
+     "line": 1759,
+     "lock": "&q->lock"
+    },
+    {
+     "primitive": "folio_trylock",
+     "line": 1762,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:__folio_lock_or_retry",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "folio_wait_locked",
+     "line": 1804
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:delete_from_page_cache_batch",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 321,
+     "lock": "&mapping->host->i_lock"
+    },
+    {
+     "primitive": "xa_lock_irq",
+     "line": 322,
+     "lock": "&mapping->i_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:do_read_cache_folio",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "folio_trylock",
+     "line": 4170,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:file_check_and_advance_wb_err",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 741,
+     "lock": "&file->f_lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_cachestat",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 4670
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_create_folio",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "filemap_invalidate_lock_shared",
+     "line": 2678
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "filemap_invalidate_lock_shared",
+     "line": 2678,
+     "lock": "mapping"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_end_dropbehind",
+   "context": "may_sleep",
+   "evidence": []
+  },
+  {
+   "id": "mm/filemap.c:filemap_end_dropbehind_read",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "folio_trylock",
+     "line": 2797,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_fault",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "filemap_invalidate_lock_shared",
+     "line": 3608
+    },
+    {
+     "marker": "filemap_invalidate_lock_shared",
+     "line": 3627
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "filemap_invalidate_lock_shared",
+     "line": 3608,
+     "lock": "mapping"
+    },
+    {
+     "primitive": "filemap_invalidate_lock_shared",
+     "line": 3627,
+     "lock": "mapping"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_fault_recheck_pte_none",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 3546,
+     "lock": "vmf->ptl"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_entry",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 1933
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_folios_contig",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2311
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_folios_dirty",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2435
+    },
+    {
+     "primitive": "folio_trylock",
+     "line": 2439,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_folios_tag",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2381
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_get_read_batch",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2507
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_invalidate_inode",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "filemap_invalidate_lock",
+     "line": 4627
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "filemap_invalidate_lock",
+     "line": 4627,
+     "lock": "mapping"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_invalidate_lock_two",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "down_write",
+     "line": 1036
+    },
+    {
+     "marker": "down_write_nested",
+     "line": 1038
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "down_write",
+     "line": 1036,
+     "lock": "&mapping1->invalidate_lock"
+    },
+    {
+     "primitive": "down_write_nested",
+     "line": 1038,
+     "lock": "&mapping2->invalidate_lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_map_folio_range",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 3815,
+     "via": "mm/filemap.c:filemap_map_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_map_order0_folio",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 3894,
+     "via": "mm/filemap.c:filemap_map_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_map_pages",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 3947
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_map_pmd",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 3740,
+     "via": "mm/filemap.c:filemap_map_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_page_mkwrite",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "folio_lock",
+     "line": 4047
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "folio_lock",
+     "line": 4047,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_range_has_page",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 488
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_range_has_writeback",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 646
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_read",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 2840
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_remove_folio",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock",
+     "line": 244,
+     "lock": "&mapping->host->i_lock"
+    },
+    {
+     "primitive": "xa_lock_irq",
+     "line": 245,
+     "lock": "&mapping->i_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_splice_read",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 3130
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_unaccount_folio",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "xa_lock_irq",
+     "line": 150,
+     "via": "mm/filemap.c:delete_from_page_cache_batch"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:filemap_update_page",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "filemap_invalidate_lock_shared",
+     "line": 2602
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "filemap_invalidate_lock_shared",
+     "line": 2602,
+     "lock": "mapping"
+    },
+    {
+     "primitive": "folio_trylock",
+     "line": 2605,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:find_get_entries",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2168
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:find_get_entry",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 2107,
+     "via": "mm/filemap.c:filemap_get_folios_dirty"
+    },
+    {
+     "marker": "rcu_read_lock",
+     "line": 2107,
+     "via": "mm/filemap.c:filemap_get_folios_tag"
+    },
+    {
+     "marker": "rcu_read_lock",
+     "line": 2107,
+     "via": "mm/filemap.c:find_get_entries"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:find_lock_entries",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 2217
+    },
+    {
+     "primitive": "folio_trylock",
+     "line": 2231,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_end_dropbehind",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "folio_trylock",
+     "line": 1650,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_end_writeback",
+   "context": "mixed",
+   "evidence": []
+  },
+  {
+   "id": "mm/filemap.c:folio_seek_hole_data",
+   "context": "mixed",
+   "evidence": [
+    {
+     "marker": "folio_lock",
+     "line": 3214
+    },
+    {
+     "marker": "rcu_read_lock",
+     "line": 3200,
+     "via": "mm/filemap.c:mapping_seek_hole_data"
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "folio_lock",
+     "line": 3214,
+     "lock": "folio"
+    },
+    {
+     "primitive": "rcu_read_lock",
+     "line": 3229
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_trylock_flag",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "spin_lock_irq",
+     "line": 1235,
+     "via": "mm/filemap.c:folio_wait_bit_common"
+    },
+    {
+     "marker": "spin_lock_irq",
+     "line": 1235,
+     "via": "mm/filemap.c:softleaf_entry_wait_on_locked"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_unlock",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 1520,
+     "via": "mm/filemap.c:filemap_get_folios_dirty"
+    },
+    {
+     "marker": "rcu_read_lock",
+     "line": 1520,
+     "via": "mm/filemap.c:filemap_map_pages"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_wait_bit_common",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "io_schedule",
+     "line": 1327
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "spin_lock_irq",
+     "line": 1293,
+     "lock": "&q->lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:folio_wake_bit",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "spin_lock_irqsave",
+     "line": 1198,
+     "lock": "&q->lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:generic_file_write_iter",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "inode_lock",
+     "line": 4557
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "inode_lock",
+     "line": 4557,
+     "lock": "inode"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:generic_perform_write",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "cond_resched",
+     "line": 4445
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:lock_folio_maybe_drop_mmap",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "folio_trylock",
+     "line": 3326,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:mapping_seek_hole_data",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 3269
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:next_uptodate_folio",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 3768,
+     "via": "mm/filemap.c:filemap_map_pages"
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "folio_trylock",
+     "line": 3792,
+     "lock": "folio"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:page_cache_delete_batch",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "xa_lock_irq",
+     "line": 271,
+     "via": "mm/filemap.c:delete_from_page_cache_batch"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:page_cache_next_miss",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 1841,
+     "via": "mm/readahead.c:page_cache_async_ra"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:page_cache_prev_miss",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 1878,
+     "via": "mm/readahead.c:page_cache_sync_ra"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:pagecache_init",
+   "context": "atomic",
+   "evidence": []
+  },
+  {
+   "id": "mm/filemap.c:seek_folio_size",
+   "context": "atomic",
+   "evidence": [
+    {
+     "marker": "rcu_read_lock",
+     "line": 3233,
+     "via": "mm/filemap.c:mapping_seek_hole_data"
+    }
+   ]
+  },
+  {
+   "id": "mm/filemap.c:softleaf_entry_wait_on_locked",
+   "context": "mixed",
+   "evidence": [
+    {
+     "marker": "io_schedule",
+     "line": 1466
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "spin_lock_irq",
+     "line": 1439,
+     "lock": "&q->lock"
+    }
+   ]
+  },
+  {
+   "id": "mm/readahead.c:do_page_cache_ra",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "filemap_invalidate_lock_shared",
+     "line": 347
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "filemap_invalidate_lock_shared",
+     "line": 347,
+     "lock": "mapping"
+    }
+   ]
+  },
+  {
+   "id": "mm/readahead.c:page_cache_async_ra",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 700
+    }
+   ]
+  },
+  {
+   "id": "mm/readahead.c:page_cache_ra_order",
+   "context": "may_sleep",
+   "evidence": [
+    {
+     "marker": "filemap_invalidate_lock_shared",
+     "line": 517
+    }
+   ],
+   "locks": [
+    {
+     "primitive": "filemap_invalidate_lock_shared",
+     "line": 517,
+     "lock": "mapping"
+    }
+   ]
+  },
+  {
+   "id": "mm/readahead.c:page_cache_sync_ra",
+   "context": "unknown",
+   "evidence": [],
+   "locks": [
+    {
+     "primitive": "rcu_read_lock",
+     "line": 625
+    }
+   ]
+  }
+ ]
+}
