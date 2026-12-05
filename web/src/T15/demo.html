@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kernel City T15 history slider demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #11151c; color: #d8dee9; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      #city { position: fixed; inset: 0; }
+      #hud { position: fixed; left: 10px; top: 10px; background: rgba(10, 13, 18, 0.82); padding: 8px 10px; border-radius: 6px; max-width: 60em; pointer-events: none; white-space: pre-wrap; }
+      #hud b { color: #ffe08a; }
+      #banner { display: none; position: fixed; right: 10px; top: 10px; background: #8a2f2f; color: #fff; padding: 6px 10px; border-radius: 6px; font-weight: bold; max-width: 28em; }
+      #links { position: fixed; right: 10px; bottom: 10px; background: rgba(10, 13, 18, 0.82); padding: 6px 10px; border-radius: 6px; display: flex; flex-direction: column; gap: 2px; }
+      #links a { color: #8fbcff; }
+    </style>
+  </head>
+  <body>
+    <div id="city"></div>
+    <div id="hud">loading...</div>
+    <div id="banner">SYNTHETIC TAGS: invented history from pipeline/T15/synth_tags.py, not kernel data</div>
+    <div id="links">
+      <a href="?">real churn, real layout</a>
+      <a href="?src=synthetic">SYNTHETIC tag layouts</a>
+      <a href="?bench=1">bench: churn, fast writer</a>
+      <a href="?bench=1&writer=api">bench: churn, setHeights every frame</a>
+      <a href="?src=synthetic&bench=1">bench: SYNTHETIC tags, fast writer</a>
+    </div>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
