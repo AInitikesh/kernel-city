@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
 
-CONTRACTS = ["tree", "symbols", "calls", "layout", "overlay"]
+CONTRACTS = ["tree", "symbols", "calls", "layout", "overlay", "initcalls"]
 SAMPLES = sorted((ROOT / "fixtures" / "samples").glob("*.json"))
 PINNED = "28a23309c8e40d651faf4cc3cc9b71458a11b987"
 
@@ -79,3 +79,19 @@ def test_overlay_kind_must_match_body():
 
 def test_symbol_id_format():
     assert mutate(load("symbols.sample.json"), lambda d: d["symbols"][0].update(id="no-colon"))
+
+
+def test_initcall_needs_symbol_or_unresolved():
+    doc = load("initcalls.sample.json")
+    assert mutate(doc, lambda d: d["initcalls"][0].pop("unresolved"))
+    assert mutate(doc, lambda d: d["initcalls"][0].update(symbol="mm/filemap.c:filemap_read"))
+
+
+def test_initcall_edge_is_confirmed_linker_edge():
+    doc = load("initcalls.sample.json")
+    edge = {"caller": "init/main.c:do_one_initcall", "callee": None, "callee_name": "kswapd_init",
+            "kind": "initcall", "confidence": "confirmed", "source": "linker-section",
+            "file": "init/main.c", "line": 1432, "order": 707}
+    assert not mutate(doc, lambda d: d["edges"].append(dict(edge)))
+    assert mutate(doc, lambda d: d["edges"].append(dict(edge, confidence="unconfirmed")))
+    assert mutate(doc, lambda d: d["edges"].append(dict(edge, kind="indirect")))

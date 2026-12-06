@@ -5,7 +5,7 @@
     python3 tools/validate.py a.json b.json   # specific files
 
 Each document names its contract in its top-level "contract" field
-(tree | symbols | calls | layout | overlay). The document's schema_version
+(tree | symbols | calls | layout | overlay | initcalls). The document's schema_version
 major must equal the schema's major. Exit status is 1 if anything fails.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
-CONTRACT_NAMES = ("tree", "symbols", "calls", "layout", "overlay")
+CONTRACT_NAMES = ("tree", "symbols", "calls", "layout", "overlay", "initcalls")
 
 
 @lru_cache(maxsize=None)

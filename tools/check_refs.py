@@ -120,6 +120,38 @@ def check_doc(doc: dict, source: str = "auto") -> list[str]:
             sym(ev.get("symbol"), f"events/{i}")
             if ev.get("symbol") in syms and syms[ev["symbol"]]["name"] != ev["name"]:
                 errs.append(f"events/{i}: name does not match symbol")
+    elif c == "initcalls":
+        runners = {}
+        for i, r in enumerate(doc["runners"]):
+            path(r["file"], f"runners/{i}.file")
+            sym(r["id"], f"runners/{i}.id")
+            if r["id"] in syms and syms[r["id"]]["name"] != r["name"]:
+                errs.append(f"runners/{i}: name does not match id")
+            runners[r["id"]] = r
+        orders = {}
+        for i, ic in enumerate(doc["initcalls"]):
+            where = f"initcalls/{i}"
+            if "file" in ic:
+                path(ic["file"], where + ".file")
+            sym(ic.get("symbol"), where + ".symbol")
+            s = syms.get(ic.get("symbol"))
+            if s and s["name"] != ic["function"]:
+                errs.append(f"{where}: function does not match symbol")
+            if ic["order"] in orders:
+                errs.append(f"{where}: duplicate order {ic['order']}")
+            orders[ic["order"]] = ic
+        for i, e in enumerate(doc["edges"]):
+            where = f"edges/{i}"
+            sym(e["caller"], where + ".caller")
+            sym(e["callee"], where + ".callee")
+            path(e["file"], where + ".file")
+            if e["caller"] not in runners:
+                errs.append(f"{where}: caller is not a runner")
+            ic = orders.get(e["order"])
+            if ic is None:
+                errs.append(f"{where}: no initcall with order {e['order']}")
+            elif ic.get("symbol") != e["callee"] or ic["function"] != e["callee_name"]:
+                errs.append(f"{where}: callee does not match initcall {e['order']}")
     return errs
 
 
