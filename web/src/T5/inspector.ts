@@ -166,7 +166,7 @@ function symbolModel(id: string, data: DataIndex): InspectorModel {
         text: (c?.name ?? e.caller) + (c?.language === "asm" ? "" : "()"),
         detail: `${e.file}:${e.line}`,
         link: c ? ({ kind: "symbol", id: c.id } as Selection) : undefined,
-        tag: edgeTag(e.kind, e.confidence, e.source),
+        tag: edgeTag(e.kind, e.confidence, e.source, e.confirmed_by),
       };
     }),
     more: Math.max(0, callers.length - CAP),
@@ -181,7 +181,7 @@ function symbolModel(id: string, data: DataIndex): InspectorModel {
         text: e.callee_name + (c?.language === "asm" ? "" : "()"),
         detail: e.via ? `via .${e.via.field}${e.via.table ? " of " + e.via.table : ""}` : `line ${e.line}`,
         link: c ? ({ kind: "symbol", id: c.id } as Selection) : undefined,
-        tag: edgeTag(e.kind, e.confidence, e.source),
+        tag: edgeTag(e.kind, e.confidence, e.source, e.confirmed_by),
       };
     }),
     more: Math.max(0, callees.length - CAP),
@@ -190,8 +190,13 @@ function symbolModel(id: string, data: DataIndex): InspectorModel {
   return { kind: "symbol", title: s.name + (asm ? "" : "()"), subtitle: s.signature ?? s.id, sections };
 }
 
-function edgeTag(kind: string, confidence: string, source?: string): string | undefined {
-  if (kind === "indirect") return confidence === "unconfirmed" ? "indirect, unconfirmed" : "indirect";
+function edgeTag(kind: string, confidence: string, source?: string, confirmedBy?: string): string | undefined {
+  if (kind === "indirect") {
+    if (confidence === "unconfirmed") return "indirect, unconfirmed";
+    // T25: confirmed by a captured trace (confirmed_by "trace:<name>")
+    if (confirmedBy?.startsWith("trace:")) return `indirect, confirmed by ${confirmedBy}`;
+    return "indirect";
+  }
   // T23: a branch read from the disassembled vmlinux (assembly callers)
   if (source === "objdump") return "from vmlinux";
   return undefined;

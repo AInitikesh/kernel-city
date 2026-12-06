@@ -7,7 +7,7 @@
     python3 pipeline/T17/package.py --fixtures --out DIR # pack fixtures/samples (tests, demo fallback)
 
 Inputs are the pipeline outputs in data/ (T1 tree, T6 layout, T7/T8 symbols and
-calls, T3 churn, T14 context, T21 initcalls) and T2's data/build/<arch>-<config>/files.tsv for the
+calls, T3 churn, T14 context, T21 initcalls, T22 drivers, T20 trace-*.json) and T2's data/build/<arch>-<config>/files.tsv for the
 full config overlay. Nothing is recomputed: every part decodes back to exactly
 the input documents (see kcpack.py and --verify). Output parts end in .json.gz
 or .pack.gz, so tools/validate.py, which walks data/**/*.json, skips them.
@@ -86,6 +86,21 @@ def full_config_overlay(data: Path, arch: str, config: str) -> dict | None:
 DOC_NAMES = ("initcalls", "drivers")
 
 
+def trace_info(doc: dict) -> dict:
+    """T25: what the Trace overlay's picker shows before a trace is fetched."""
+    t = doc.get("trace", {})
+    cap = doc.get("generated_by", {}).get("capture") or {}
+    sel = cap.get("selection") or {}
+    info = {"name": t.get("name"), "synthetic": t.get("synthetic", True) is not False, "events": len(doc.get("events", []))}
+    if cap.get("qemu"):
+        info["machine"] = cap["qemu"]
+    if sel.get("kind"):
+        info["selection"] = sel["kind"]
+    if sel.get("root"):
+        info["root"] = sel["root"]
+    return info
+
+
 def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict | None,
             overlays: dict[str, dict], out: Path, target: int = SHARD_TARGET, src_index: dict | None = None,
             docs: dict[str, dict] | None = None) -> dict:
@@ -146,6 +161,8 @@ def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict 
     for name, doc in overlays.items():
         ov_parts[name] = w.put(f"overlay/{name}.json.gz", doc)
         ov_parts[name]["overlay"] = doc.get("overlay")
+        if doc.get("overlay") == "trace":
+            ov_parts[name]["trace"] = trace_info(doc)
     # T21: other whole documents (initcalls), gzip of the doc, loaded on demand.
     doc_parts = {name: dict(w.put(f"doc/{name}.json.gz", doc), contract=doc.get("contract"))
                  for name, doc in (docs or {}).items()}
@@ -386,7 +403,11 @@ def main(argv=None) -> int:
         for name in ("context", "churn"):
             if (data / f"{name}.json").exists():
                 overlays[name] = load(data / f"{name}.json")
-        docs = {n: load(data / f"{n}.json") for n in DOC_NAMES if (data / f"{n}.json").exists()}
+        # T25: T20's captured trace overlays (data/trace-*.json, 0.2-22 MB each), loaded
+        # only when picked in the Trace overlay. data/overlay/trace-*.json stay with T13's glob.
+        for p in sorted(data.glob("trace-*.json")):
+            overlays[p.stem] = load(p)
+        docs ={n: load(data / f"{n}.json") for n in DOC_NAMES if (data / f"{n}.json").exists()}
 
     if a.verify:
         bad = verify(out, tree, layout, symbols, calls, overlays, docs)

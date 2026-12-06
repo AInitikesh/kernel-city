@@ -159,5 +159,7 @@ export function installEdges(data: EdgeHost, edges: readonly CallEdge[], tag = "
     }
     added++;
   }
+  // T25: tell views that cache on the data generation (T11's graph) to rebuild.
+  if (added) (data as { touch?: () => void }).touch?.();
   return added;
 }

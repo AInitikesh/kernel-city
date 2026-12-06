@@ -46,6 +46,19 @@ export interface SrcIndexInfo extends PartInfo {
   packs_bytes: number;
 }
 
+/** A trace overlay in the pack, described in the core so the picker needs no fetch (T25). */
+export interface PackTraceInfo {
+  name: string;
+  synthetic: boolean;
+  events: number;
+  /** QEMU machine options of a captured boot trace (T20). */
+  machine?: string;
+  /** "overview" or "focus" (T20's selections of the full capture). */
+  selection?: string;
+  /** Root function of a focus selection. */
+  root?: string;
+}
+
 export interface CorePack {
   format: string;
   format_version: number;
@@ -57,7 +70,8 @@ export interface CorePack {
     detail: PartInfo;
     kconfig: PartInfo | null;
     shards: ShardInfo[];
-    overlays: Record<string, PartInfo & { overlay?: string }>;
+    /** `trace` (T25): what the Trace overlay's picker shows before fetching a trace overlay. */
+    overlays: Record<string, PartInfo & { overlay?: string; trace?: PackTraceInfo }>;
     /** Other whole documents by name (T21 "initcalls", T22 "drivers"). Absent in older packs. */
     docs?: Record<string, PartInfo & { contract?: string }>;
     src: SrcIndexInfo | null;

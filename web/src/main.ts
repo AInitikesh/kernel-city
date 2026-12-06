@@ -67,6 +67,14 @@ function sourceProvider(): SourceProvider {
   return cachedProvider(chainProvider([fixtureProvider(), lazy]));
 }
 
+/** T21's initcall edges from the pack, installed on the data index. Returns how many were added. */
+async function installInitcallEdges(pack: Pack, data: DataIndex): Promise<number> {
+  const doc = await pack.initcalls();
+  if (!doc) return 0;
+  const { installEdges, toCallEdges } = await import("./T21/model");
+  return installEdges(data, toCallEdges(doc));
+}
+
 async function main(): Promise<void> {
   const root = document.getElementById("app");
   if (!root) throw new Error("#app missing");
@@ -157,6 +165,11 @@ async function main(): Promise<void> {
         shell.refreshData();
         (shell.overlay("owners") as { refresh?: () => void } | undefined)?.refresh?.();
       }, (err) => console.error("detail failed", err));
+      // T25: T21's initcall edges (do_one_initcall -> each initcall, console_init -> each
+      // console initcall) join the call data at startup, so the graph, roads and inspector
+      // expand do_one_initcall without the Initcalls overlay on. 135 KB gz, after the first view.
+      void track(installInitcallEdges(pack, data)).then((n) => { if (n) shell.refreshData(); },
+        (err) => console.error("initcall edges failed", err));
     }),
   );
 }

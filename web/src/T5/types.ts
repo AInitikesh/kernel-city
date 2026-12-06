@@ -45,6 +45,8 @@ export interface ShellContext {
    * remove it when the overlay turns off.
    */
   overlayHost?(): HTMLElement;
+  /** The data changed (T25: e.g. a trace confirmed edges): re-render without a history step. */
+  refreshData?(): void;
 }
 
 /**

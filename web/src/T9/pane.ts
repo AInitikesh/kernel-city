@@ -381,7 +381,8 @@ export class SourcePane implements PaneSlot {
     item.append(line);
     if (e.kind === "indirect") {
       const via = e.via ? `.${e.via.field}${e.via.table ? ` of ${e.via.table}` : ""}` : "";
-      item.append(span("kc9-tag kc9-tag-unconf", `indirect ${via}${e.confidence === "unconfirmed" ? ", unconfirmed" : ""}`));
+      const conf = e.confidence === "unconfirmed" ? ", unconfirmed" : e.confirmed_by?.startsWith("trace:") ? `, confirmed by ${e.confirmed_by}` : "";
+      item.append(span("kc9-tag kc9-tag-unconf", `indirect ${via}${conf}`));
     } else if ((e.count ?? 1) > 1) item.append(span("kc9-tag", `x${e.count}`));
     return item;
   }
