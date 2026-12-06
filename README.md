@@ -42,6 +42,25 @@ bottom sheet. Tokens, components and layout rules: [`docs/design-system.md`](doc
 Gallery of every token and component: `make demo-T26`, then open `/design.html`.
 Screenshots: [`docs/design/screenshots/`](docs/design/screenshots/).
 
+## Guided tours
+
+Press `G` (or the **Tours** button in the top bar; on phones it is a tab of the bottom sheet) for
+step-by-step walkthroughs that drive the views and explain what you see:
+
+- **arm64 boot: first instruction to PID 1**: `_text`, head.S, `start_kernel()`, `setup_arch()`,
+  `rest_init()`, `kernel_init()`, the initcall levels, then the real QEMU boot trace up to
+  `run_init_process()`.
+- **How a platform driver binds: virtio-mmio on QEMU virt**: initcall, registration, bus match
+  against the device tree's compatible string, probe (a trace-confirmed edge).
+- **Initcall levels explained**: each level, its count in this build, examples in link order.
+- **Where the root filesystem gets populated**: `populate_rootfs()` and the cpio unpacker.
+- **A read(2) through ext4 into the page cache**: works on the fixture slice too (`?fixtures=1`).
+
+Each step says whether it shows static analysis or what the QEMU boot trace observed. Links like
+`#tour=boot-arm64&step=5` open a step directly, and Back/Forward step through a tour. Every id,
+count and number in the tours is checked against the data by `make check-T24`. How to write
+one: [`docs/tours.md`](docs/tours.md).
+
 ## Requirements
 
 - Python 3.10+ with `pip install -r requirements-dev.txt` (jsonschema, pytest).
@@ -183,6 +202,9 @@ Press `?` in the app for the live list.
 | `,` / `.` | trace: step back / forward |
 | `<` / `>` | trace: previous / next call into another file |
 | `P` | trace: play / pause |
+| `G` | Tours panel (guided walkthroughs) |
+| `Shift+N` / `Shift+P` | tour: next / previous step |
+| `Shift+G` | tour: exit (restores your overlays) |
 
 ## Known gaps
 

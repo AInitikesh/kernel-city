@@ -142,6 +142,19 @@ export class InitcallsOverlay implements OverlaySlot {
     if (sel) this.ctx.select(sel, { focus: true });
   }
 
+  /**
+   * T24 (guided tours): mark and scroll to the initcall with this link order,
+   * without selecting. Waits for the document. False if no initcall has it.
+   */
+  async showOrder(order: number): Promise<boolean> {
+    if (this.ctx) await this.ensureLoaded(this.ctx);
+    const i = this.model?.doc.initcalls.findIndex((ic) => ic.order === order) ?? -1;
+    if (i < 0 || !this.model?.at(i)) return false;
+    this.current = i;
+    this.markCurrent(true);
+    return true;
+  }
+
   /** Keep the highlighted row in step with a selection made elsewhere. */
   follow(sel: Selection): void {
     if (!this.model || sel?.kind !== "symbol") return;

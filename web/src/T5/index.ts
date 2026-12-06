@@ -8,6 +8,7 @@ export type {
   SceneStats,
   Selection,
   ShellContext,
+  SidePanel,
   ViewId,
 } from "./types";
 export { VIEW_LABELS } from "./types";

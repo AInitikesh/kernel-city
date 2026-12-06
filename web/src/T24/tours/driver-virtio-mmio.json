@@ -1,0 +1,193 @@
+{
+  "$schema": "../tour.schema.json",
+  "tour": 1,
+  "id": "driver-virtio-mmio",
+  "title": "How a platform driver binds: virtio-mmio on QEMU virt",
+  "summary": "From an initcall to the driver's probe: registration, the driver core, the bus match against the device tree's compatible string, and the probe call that the QEMU boot trace confirmed.",
+  "level": "intermediate",
+  "requires": "data",
+  "minutes": 10,
+  "steps": [
+    {
+      "title": "An initcall registers the driver",
+      "evidence": "static",
+      "text": [
+        "Most platform drivers register with one line, `module_platform_driver`: it writes a small init function that calls `platform_driver_register` and passes it to `module_init`. In this build 1,461 drivers register that way.",
+        "virtio-mmio spells the same thing out: `virtio_mmio_init()` calls `platform_driver_register(&virtio_mmio_driver)`, and `module_init(virtio_mmio_init)` makes it an initcall. Built into the kernel, `module_init` is a `device_initcall`: in link order it is initcall 1300, position 627 of the device level."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/virtio/virtio_mmio.c:virtio_mmio_init" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "overlays": ["initcalls"],
+        "initcall": { "order": 1300, "function": "virtio_mmio_init", "level": "6" },
+        "edges": [
+          { "caller": "init/main.c:do_one_initcall", "callee": "drivers/virtio/virtio_mmio.c:virtio_mmio_init", "kind": "initcall", "note": "from the device-level initcall table" }
+        ]
+      },
+      "facts": [
+        { "kind": "drivers_registered_by", "how": "module_platform_driver", "value": 1461 },
+        { "kind": "initcall", "function": "virtio_mmio_init", "order": 1300, "level": "6", "position": 627, "macro": "module_init" }
+      ]
+    },
+    {
+      "title": "The driver: virtio_mmio_driver",
+      "evidence": "static",
+      "text": [
+        "`virtio_mmio_driver` is a `platform_driver`. Its `.probe` is `virtio_mmio_probe()`, and its `.of_match_table` is `virtio_mmio_match`, which lists one compatible string: `virtio,mmio`. An ACPI id (`LNRO0005`) is listed too; this boot used the device tree.",
+        "The Drivers pane shows what the driver-model scan (T22) read from this structure, and the device tree nodes it matches."
+      ],
+      "anchors": {
+        "select": { "file": "drivers/virtio/virtio_mmio.c" },
+        "view": "city",
+        "pane": "drivers",
+        "driver": "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      },
+      "look": ["The pane's flow section lists the same steps as this tour."]
+    },
+    {
+      "title": "__platform_driver_register(): the bus is set",
+      "evidence": "both",
+      "text": [
+        "`platform_driver_register` is a macro for `__platform_driver_register()`. It sets `drv->driver.bus = &platform_bus_type` and hands the embedded `device_driver` to the driver core with `driver_register(&drv->driver)`.",
+        "From here the QEMU boot trace follows the same path: this replay is the complete call tree of `virtio_mmio_init()` on PID 1."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/base/platform.c:__platform_driver_register" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-virtio_mmio_init", "event": 1, "fn": "__platform_driver_register" },
+        "edges": [
+          { "caller": "drivers/virtio/virtio_mmio.c:virtio_mmio_init", "callee": "drivers/base/platform.c:__platform_driver_register", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/platform.c:__platform_driver_register", "callee": "drivers/base/driver.c:driver_register", "kind": "direct", "confidence": "confirmed" }
+        ]
+      }
+    },
+    {
+      "title": "driver_attach(): try every device on the bus",
+      "evidence": "both",
+      "text": [
+        "`driver_register()` adds the driver to its bus (`bus_add_driver()`), which calls `driver_attach()`. That is one line: `bus_for_each_dev(drv->bus, NULL, (void *)drv, __driver_attach)`.",
+        "`__driver_attach()` is passed as an argument, so the static graph has **no edge** from `driver_attach()` to it. The trace has the calls: `bus_for_each_dev()` calls `__driver_attach()` 41 times, once per device on the platform bus."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/base/dd.c:driver_attach" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-virtio_mmio_init", "event": 223, "fn": "__driver_attach" },
+        "edges": [
+          { "caller": "drivers/base/driver.c:driver_register", "callee": "drivers/base/bus.c:bus_add_driver", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/bus.c:bus_add_driver", "callee": "drivers/base/dd.c:driver_attach", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/dd.c:driver_attach", "callee": "drivers/base/bus.c:bus_for_each_dev", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/dd.c:driver_attach", "callee": "drivers/base/dd.c:__driver_attach", "absent": true, "note": "callback argument" }
+        ]
+      },
+      "facts": [{ "kind": "trace_calls", "trace": "trace-boot-qemu-virt-virtio_mmio_init", "fn": "__driver_attach", "value": 41 }]
+    },
+    {
+      "title": "Bus match: platform_match() and the compatible string",
+      "evidence": "both",
+      "text": [
+        "For each device, `__driver_attach()` asks the bus whether driver and device match: `driver_match_device()` calls the bus's `.match`, here `platform_match()`. That tries a driver override, then the device tree (`of_driver_match_device()`), then ACPI, the id table, and last the name.",
+        "The match edge from `driver_match_device()` is dashed: it goes through a function pointer and stays unconfirmed, because in the trace `driver_match_device()` was inlined and `platform_match()` appears straight under `__driver_attach()`, 41 times."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/base/platform.c:platform_match" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-virtio_mmio_init", "event": 224, "fn": "platform_match" },
+        "edges": [
+          { "caller": "drivers/base/dd.c:__driver_attach", "callee": "drivers/base/base.h:driver_match_device", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/base.h:driver_match_device", "callee": "drivers/base/platform.c:platform_match", "kind": "indirect", "confidence": "unconfirmed", "source": "initializer-scan", "note": "via the bus's .match" },
+          { "caller": "drivers/base/platform.c:platform_match", "callee": "include/linux/of_device.h:of_driver_match_device", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [{ "kind": "trace_calls", "trace": "trace-boot-qemu-virt-virtio_mmio_init", "fn": "platform_match", "value": 41 }]
+    },
+    {
+      "title": "The device tree: 32 virtio_mmio nodes",
+      "evidence": "static",
+      "text": [
+        "QEMU's virt machine describes its virtio transports in the device tree it hands the kernel. T22 read that tree (dumped by T20): it has 32 nodes such as `/virtio_mmio@a000000`, each with compatible `virtio,mmio`, the string in `virtio_mmio_match`.",
+        "That is why the OF match succeeds for these devices, and why the driver is probed once per node."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/virtio/virtio_mmio.c:virtio_mmio_probe" },
+        "view": "city",
+        "pane": "drivers",
+        "driver": "drivers/virtio/virtio_mmio.c:virtio_mmio_driver",
+        "dt_node": { "tree": "qemu-virt", "path": "/virtio_mmio@a000000", "compatible": "virtio,mmio" }
+      },
+      "facts": [{ "kind": "dt_nodes_matched", "tree": "qemu-virt", "driver": "drivers/virtio/virtio_mmio.c:virtio_mmio_driver", "value": 32 }]
+    },
+    {
+      "title": "really_probe() to the bus's probe",
+      "evidence": "both",
+      "text": [
+        "A match leads to `driver_probe_device()`, `__driver_probe_device()` and `really_probe()`, which binds the device and calls `call_driver_probe()`. That calls the bus's `.probe`: `platform_probe()`.",
+        "Again the static edge into `platform_probe()` is dashed, and the trace explains why: `call_driver_probe()` was inlined, so `really_probe()` calls `platform_probe()` directly in the trace, 32 times."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/base/dd.c:really_probe" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-virtio_mmio_init", "event": 705, "fn": "platform_probe" },
+        "edges": [
+          { "caller": "drivers/base/dd.c:__driver_probe_device", "callee": "drivers/base/dd.c:really_probe", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/dd.c:really_probe", "callee": "drivers/base/dd.c:call_driver_probe", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "drivers/base/dd.c:call_driver_probe", "callee": "drivers/base/platform.c:platform_probe", "kind": "indirect", "confidence": "unconfirmed", "source": "initializer-scan" }
+        ]
+      },
+      "facts": [
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-virtio_mmio_init", "fn": "really_probe", "value": 32 },
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-virtio_mmio_init", "fn": "platform_probe", "value": 32 }
+      ]
+    },
+    {
+      "title": "platform_probe() calls virtio_mmio_probe(): confirmed",
+      "evidence": "both",
+      "text": [
+        "`platform_probe()` ends in `drv->probe(dev)` (line 1508): the driver's own probe. The driver-model scan linked it to every platform driver's probe, as unconfirmed edges.",
+        "This one was **observed**: the boot trace shows `platform_probe()` calling `virtio_mmio_probe()`, so the edge is confirmed and drawn solid. Of all 288 trace-confirmed edges, 9 are driver-model edges like this one."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/virtio/virtio_mmio.c:virtio_mmio_probe" },
+        "view": "graph",
+        "hops": 1,
+        "edges": [
+          { "caller": "drivers/base/platform.c:platform_probe", "callee": "drivers/virtio/virtio_mmio.c:virtio_mmio_probe", "kind": "indirect", "confidence": "confirmed", "source": "driver-model", "observed": true }
+        ]
+      },
+      "facts": [
+        { "kind": "confirmed_edges", "value": 288 },
+        { "kind": "confirmed_edges", "source": "driver-model", "value": 9 }
+      ],
+      "look": ["The caller edge from platform_probe() is solid; the inspector says \"confirmed by trace:boot-qemu-virt\"."]
+    },
+    {
+      "title": "Inside the probe: one real device",
+      "evidence": "both",
+      "text": [
+        "`virtio_mmio_probe()` checks the transport's magic value and its device ID; an ID of 0 means nothing is attached and the probe returns `-ENODEV`. Only then does it call `register_virtio_device()`, which puts the device on the virtio bus for drivers such as virtio-blk.",
+        "In the trace, `virtio_mmio_probe()` runs 32 times but `register_virtio_device()` only once: the boot had a single virtio device attached, T20's capture disk."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/virtio/virtio_mmio.c:virtio_mmio_probe" },
+        "view": "city",
+        "overlays": ["trace"],
+        "pane": "source",
+        "trace": { "trace": "trace-boot-qemu-virt-virtio_mmio_init", "event": 34263, "fn": "register_virtio_device" },
+        "edges": [
+          { "caller": "drivers/virtio/virtio_mmio.c:virtio_mmio_probe", "callee": "drivers/virtio/virtio.c:register_virtio_device", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-virtio_mmio_init", "fn": "virtio_mmio_probe", "value": 32 },
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-virtio_mmio_init", "fn": "register_virtio_device", "value": 1 }
+      ]
+    }
+  ]
+}

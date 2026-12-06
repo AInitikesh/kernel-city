@@ -73,6 +73,24 @@ export interface OverlaySlot {
   setEnabled(on: boolean, ctx: ShellContext): void;
 }
 
+/**
+ * A side panel that is not a pane (T24's Tours): a column at the start of the main
+ * area on desktop and tablet, a tab of the bottom sheet on phones. It stays open
+ * beside the scene, the inspector and any pane. The shell adds a top-bar toggle.
+ */
+export interface SidePanel {
+  readonly id: string;
+  readonly title: string;
+  /** The panel's content; the shell places it and shows or hides it. */
+  readonly el: HTMLElement;
+  /** Icon for the top-bar toggle (an SVG element, e.g. from design/icons). */
+  icon?(): Element;
+  /** Key combo listed beside the toggle's tooltip (the owner registers the command). */
+  readonly key?: string;
+  /** Called after the panel is shown or hidden. */
+  onShow?(open: boolean): void;
+}
+
 /** A palette / keyboard command. */
 export interface Command {
   id: string;

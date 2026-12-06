@@ -117,9 +117,12 @@ def run(url: str, headed: bool) -> int:
         # 9. Wave 5 data (T25): asm entry, initcalls, drivers, the real boot trace, confirmed edges.
         wave5(page, base)
 
+        # 10. T24: a guided tour drives the views.
+        tours(page, base)
+
         # 7. Invented names are not displayed.
         page.goto(base + "#file=mm/invented_by_nobody.c")
-        wait(page, "window.kernelCityApp")
+        wait(page, "!!window.kernelCityApp")  # boolean: serialising the whole app state is slow once many shards are loaded
         time.sleep(1)
         sel = page.evaluate("window.kernelCity.store.get().selection")
         check("a link to an invented path selects nothing", sel is None, str(sel))
@@ -226,6 +229,36 @@ def wave5(page, base: str) -> None:
           e == ["indirect", "confirmed", "trace:boot-qemu-virt", "driver-model"] and ge == "confirmed"
           and "confirmed by trace:boot-qemu-virt" in insp and bool(roads) and roads["dashed"] == exp_dashed,
           f"edge {e}, graph {ge}, roads {roads}, expected dashed {exp_dashed}")
+
+
+def tours(page, base: str) -> None:
+    """T24: start the boot tour from the Tours panel, step to start_kernel, check selection and view; Back steps back."""
+    page.goto(base + "#view=city")
+    wait(page, "!!window.kernelCity")
+    page.click('.kc-side-btn[data-panel="tours"]')
+    start = wait(page, "!!document.querySelector('.kc-t24-tour[data-tour=\"boot-arm64\"] [data-testid=kc-t24-start]')", 20)
+    check("T24: the Tours panel lists the boot tour", bool(start))
+    if not start:
+        return
+    page.click('.kc-t24-tour[data-tour="boot-arm64"] [data-testid=kc-t24-start]')
+    wait(page, "window.kernelCityTours && window.kernelCityTours.runner.index === 0", 20)
+    for _ in range(4):  # steps 2..5: primary_entry, __primary_switch, __primary_switched, start_kernel
+        page.click("[data-testid=kc-t24-next]")
+        page.evaluate("window.kernelCityTours.runner.settled")
+    ok = sel_is(page, "init/main.c:start_kernel")
+    st = page.evaluate("(() => { const s = window.kernelCity.store.get(); const c = document.querySelector('[data-testid=kc-t24-step]'); "
+                       "return { view: s.view, step: c && c.dataset.step, hash: location.hash, title: c && c.querySelector('h3').textContent } })()")
+    check("T24: boot tour step 5 selects start_kernel in the call graph",
+          bool(ok) and st["view"] == "graph" and st["step"] == "5" and "tour=boot-arm64&step=5" in st["hash"], json.dumps(st))
+    graph = wait(page, "(() => { const g = window.kernelCity.scene().getGraph && window.kernelCity.scene().getGraph(); "
+                       "return g && g.nodes.some(n => n.id === 'arch/arm64/kernel/head.S:__primary_switched') })()", 20)
+    check("T24: the graph shows start_kernel's asm caller", bool(graph))
+    page.go_back()
+    back = wait(page, "window.kernelCityTours.runner.index === 3 && window.kernelCity.store.get().selection.id === 'arch/arm64/kernel/head.S:__primary_switched'", 20)
+    check("T24: Back steps back through the tour", bool(back), page.evaluate("location.hash"))
+    page.click("[data-testid=kc-t24-exit]")
+    done = wait(page, "!window.kernelCityTours.runner.running && !location.hash.includes('tour=')", 10)
+    check("T24: exit leaves the tour and drops tour= from the link", bool(done), page.evaluate("location.hash"))
 
 
 if __name__ == "__main__":

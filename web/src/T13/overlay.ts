@@ -143,6 +143,29 @@ export class TraceOverlaySlot implements OverlaySlot {
     return this.packListed;
   }
 
+  /**
+   * T24 (guided tours): show trace `file` (an entry key such as
+   * "pack:trace-boot-qemu-virt" or "trace-synthetic-ext4-read.json") at `step`.
+   * The overlay must be enabled. Loads the trace if another one is shown.
+   * Does not select (the tour selects). Resolves false if the trace is unknown.
+   */
+  async open(file: string, step: number): Promise<boolean> {
+    const ctx = this.ctx;
+    if (!ctx) return false;
+    await this.listPack(ctx);
+    if (this.loading) await this.loading;
+    if (this.current !== file) {
+      const t = this.traces.find((x) => x.file === file);
+      if (!t) return false;
+      await this.loadEntry(t);
+    }
+    if (!this.replay || this.current !== file) return false;
+    this.pause({ quiet: true });
+    this.seek(step, { select: false });
+    this.panel?.syncControls();
+    return true;
+  }
+
   /** Load a bundled trace. */
   async loadEntry(t: TraceEntry): Promise<void> {
     const p = (async () => {

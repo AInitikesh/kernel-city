@@ -16,7 +16,7 @@ import { h, inspectorModel, renderInspector } from "./inspector";
 import { formatCombo, isTypingTarget, matches, parseCombo } from "./keymap";
 import { buildItems, search, type PaletteItem, type SymbolName } from "./search";
 import { sameSelection, Store } from "./store";
-import type { Command, OverlaySlot, PaneSlot, ScenePick, SceneSlot, Selection, ShellContext, ViewId } from "./types";
+import type { Command, OverlaySlot, PaneSlot, ScenePick, SceneSlot, Selection, ShellContext, SidePanel, ViewId } from "./types";
 import { VIEW_LABELS } from "./types";
 import { formatLink, parseLink } from "./viewlink";
 
@@ -81,6 +81,12 @@ export class Shell implements ShellContext {
   private selectSeq = 0;
   private names: readonly SymbolName[] | null = null;
   private namesLoading: Promise<void> | null = null;
+  // T24: side panels (Tours), extra view-link keys, and how the next hash write lands.
+  private sides = new Map<string, { p: SidePanel; btn: HTMLButtonElement }>();
+  private openSide: string | null = null;
+  private linkKeys = new Set<string>();
+  private extras: Record<string, string> = {};
+  private historyMode: "push" | "replace" | null = null;
 
   // DOM
   private el!: {
@@ -101,6 +107,8 @@ export class Shell implements ShellContext {
     help: HTMLElement;
     helpBody: HTMLElement;
     toast: HTMLElement;
+    main: HTMLElement;
+    actions: HTMLElement;
     dock: HTMLElement;
     dockTabs: HTMLElement;
     layers: HTMLElement;
@@ -174,6 +182,71 @@ export class Shell implements ShellContext {
     this.renderAll();
     this.activePane?.show(sel);
     if (this.store.get().palette) this.runSearch();
+  }
+
+  /** True if a scene is registered for the view (T24's "Open in" links). */
+  hasView(v: ViewId): boolean {
+    return this.scenes.has(v);
+  }
+
+  /** A registered pane by id (T24 opens a driver in T22's pane). */
+  pane(id: string): PaneSlot | undefined {
+    return this.panes.get(id);
+  }
+
+  /**
+   * Extra keys the view link carries (T24: tour, step). They are read back from
+   * the hash on every hash change and written after the shell's own keys.
+   */
+  registerLinkKeys(keys: string[]): void {
+    for (const k of keys) this.linkKeys.add(k);
+    if (typeof location !== "undefined") this.extras = this.readExtras(location.hash);
+  }
+
+  /** The extra link keys in the current state (from the last hash or navigate). */
+  linkExtras(): Record<string, string> {
+    return { ...this.extras };
+  }
+
+  /**
+   * Change state in one step (T24's tour runner): load a symbol's shard first if
+   * needed, apply the patch, set the extra link keys, and write one history entry
+   * ("push") or replace the current one ("replace"), whatever changed.
+   */
+  async navigate(patch: Partial<ReturnType<Store["get"]>>, opts: { extras?: Record<string, string> | null; history?: "push" | "replace" } = {}): Promise<void> {
+    const sel = patch.selection;
+    if (sel?.kind === "symbol" && !this.data.symbol(sel.id) && this.opts.prepare) {
+      try { await this.opts.prepare(sel); } catch { /* dropped below if still unknown */ }
+    }
+    if (sel?.kind === "symbol" && !this.data.symbol(sel.id)) patch = { ...patch, selection: null };
+    if (patch.view && !this.scenes.has(patch.view)) patch = { ...patch, view: this.store.get().view };
+    if (patch.pane && !this.panes.has(patch.pane)) patch = { ...patch, pane: this.store.get().pane };
+    if (patch.overlays) patch = { ...patch, overlays: Object.fromEntries(Object.entries(patch.overlays).filter(([id]) => this.overlays.has(id))) };
+    ++this.selectSeq;
+    if (opts.extras !== undefined) this.extras = opts.extras ? { ...opts.extras } : {};
+    this.historyMode = opts.history ?? null;
+    try {
+      this.store.set(patch);
+      if (this.opts.hash !== false && !this.applyingHash && typeof location !== "undefined") {
+        const next = this.link();
+        if (location.hash !== next) {
+          if (this.historyMode === "push") history.pushState(null, "", next);
+          else history.replaceState(null, "", next);
+        }
+      }
+    } finally {
+      this.historyMode = null;
+    }
+  }
+
+  private readExtras(hash: string): Record<string, string> {
+    const p = new URLSearchParams(hash.replace(/^#/, ""));
+    const out: Record<string, string> = {};
+    for (const k of this.linkKeys) {
+      const v = p.get(k);
+      if (v !== null) out[k] = v;
+    }
+    return out;
   }
 
   registerCommand(cmd: Command): () => void {
@@ -385,7 +458,7 @@ export class Shell implements ShellContext {
     this.opts.root.replaceChildren(root);
     this.el = {
       root, crumbs, views, overlays, slot, host, pane, paneBody, paneTitle, insp, status,
-      palette, paletteInput, paletteList, help, helpBody, toast,
+      palette, paletteInput, paletteList, help, helpBody, toast, main, actions,
       dock, dockTabs, layers, bottomViews, themeBtn, helpTitle, layersBtn, infoBtn,
     };
     this.sheet = new BottomSheet({
@@ -420,6 +493,7 @@ export class Shell implements ShellContext {
     this.el.root.dataset.layout = next;
     const phone = next === "phone";
     if (changed) {
+      this.placeSides(phone);
       if (phone) {
         this.el.layers.append(this.el.overlays, this.el.host);
         this.sheet.enable(true);
@@ -447,13 +521,18 @@ export class Shell implements ShellContext {
 
   private setDockTab(tab: DockTab): void {
     if (tab === "pane" && !this.activePane) tab = "info";
+    if (tab.startsWith("side:") && this.openSide !== tab.slice(5)) tab = "info";
     this.dockTab = tab;
     this.el.dock.dataset.tab = tab;
+    for (const [id, s] of this.sides) s.p.el.classList.toggle("kc-side--tab", tab === "side:" + id);
     this.renderDockTabs();
   }
 
   private renderDockTabs(): void {
-    const tabs: [DockTab, string][] = [["info", "Details"]];
+    const tabs: [DockTab, string][] = [];
+    const side = this.openSide ? this.sides.get(this.openSide) : undefined;
+    if (side) tabs.push([`side:${side.p.id}`, side.p.title]);
+    tabs.push(["info", "Details"]);
     if (this.activePane) tabs.push(["pane", this.activePane.title]);
     tabs.push(["layers", "Layers"]);
     this.el.dockTabs.replaceChildren(
@@ -471,7 +550,72 @@ export class Shell implements ShellContext {
     );
     const open = this.sheet?.snap !== "closed";
     this.el.layersBtn.setAttribute("aria-pressed", String(open && this.dockTab === "layers"));
-    this.el.infoBtn.setAttribute("aria-pressed", String(open && this.dockTab !== "layers"));
+    this.el.infoBtn.setAttribute("aria-pressed", String(open && (this.dockTab === "info" || this.dockTab === "pane")));
+    for (const [id, s] of this.sides) s.btn.setAttribute("aria-pressed", String(this.openSide === id && (this.layout !== "phone" || (open && this.dockTab === "side:" + id))));
+  }
+
+  /* ---------- side panels (T24) ---------- */
+
+  /** Add a side panel and its top-bar toggle. Hidden until showPanel(id). */
+  registerPanel(p: SidePanel): void {
+    const btn = h("button", "kc-side-btn ds-btn ds-btn--outline") as HTMLButtonElement;
+    btn.setAttribute("aria-label", p.title);
+    btn.dataset.tip = p.key ? `${p.title} (${formatCombo(p.key)})` : p.title;
+    btn.dataset.tipPos = "end";
+    btn.dataset.panel = p.id;
+    if (p.key) btn.setAttribute("aria-keyshortcuts", p.key);
+    if (p.icon) btn.append(p.icon());
+    btn.append(h("span", "kc-side-label", p.title));
+    btn.addEventListener("click", () => this.togglePanel(p.id));
+    this.el.actions.insertBefore(btn, this.el.actions.firstChild);
+    p.el.classList.add("kc-side");
+    p.el.dataset.panel = p.id;
+    p.el.hidden = true;
+    this.sides.set(p.id, { p, btn });
+    this.placeSides(this.layout === "phone");
+    this.renderDockTabs();
+  }
+
+  /** The open side panel's id, or null. */
+  openPanel(): string | null {
+    return this.openSide;
+  }
+
+  /** Open a side panel (or close it with null). On phones it becomes the sheet's tab. */
+  showPanel(id: string | null, opts: { atLeast?: "peek" | "half" } = {}): void {
+    if (id !== null && !this.sides.has(id)) return;
+    const prev = this.openSide;
+    this.openSide = id;
+    for (const [sid, s] of this.sides) s.p.el.hidden = sid !== id;
+    if (this.layout === "phone") {
+      if (id) {
+        this.setDockTab(`side:${id}`);
+        this.sheet.openAtLeast(opts.atLeast ?? "peek");
+      } else if (this.dockTab.startsWith("side:")) {
+        this.setDockTab("info");
+        if (!this.store.get().selection) this.sheet.set("closed");
+      }
+    }
+    this.renderDockTabs();
+    this.resizeScene();
+    if (prev !== id) {
+      if (prev) this.sides.get(prev)?.p.onShow?.(false);
+      if (id) this.sides.get(id)?.p.onShow?.(true);
+    }
+  }
+
+  /** The top-bar toggle: open, or close if open and visible. */
+  togglePanel(id: string): void {
+    const hiddenOnPhone = this.layout === "phone" && (this.sheet.snap === "closed" || this.dockTab !== "side:" + id);
+    this.showPanel(this.openSide === id && !hiddenOnPhone ? null : id);
+  }
+
+  /** Desktop/tablet: side panels sit at the start of the main area; phone: in the sheet. */
+  private placeSides(phone: boolean): void {
+    for (const { p } of this.sides.values()) {
+      if (phone) this.el.dock.insertBefore(p.el, this.el.pane);
+      else this.el.main.insertBefore(p.el, this.el.main.firstChild);
+    }
   }
 
   private flipTheme(): void {
@@ -828,7 +972,8 @@ export class Shell implements ShellContext {
     }
   }
 
-  private focusSelection(): void {
+  /** Fly the active scene to the selection (F). */
+  focusSelection(): void {
     const p = selectionToPick(this.store.get().selection, this.data);
     if (p) this.active?.focus(p);
   }
@@ -950,12 +1095,14 @@ export class Shell implements ShellContext {
 
   private link(): string {
     const s = this.store.get();
-    return formatLink({
+    const base = formatLink({
       view: s.view,
       selection: s.selection,
       pane: s.pane,
       overlays: Object.keys(s.overlays).filter((k) => s.overlays[k]),
     });
+    const extra = Object.entries(this.extras).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+    return extra ? base + (base.length > 1 ? "&" : "") + extra : base;
   }
 
   private copyLink(): void {
@@ -990,6 +1137,7 @@ export class Shell implements ShellContext {
       const v = parseLink(location.hash, (kind, key) =>
         kind === "symbol" ? !!this.data.symbol(key) : kind === "file" ? !!this.data.file(key) : !!this.data.dir(key),
       );
+      this.extras = this.readExtras(location.hash);
       this.applyingHash = true;
       const patch: Partial<ReturnType<Store["get"]>> = { selection: v.selection };
       if (v.view && this.scenes.has(v.view)) patch.view = v.view;
@@ -1011,7 +1159,8 @@ export class Shell implements ShellContext {
     const next = this.link();
     if (location.hash === next || (next === "#view=city" && !location.hash)) return;
     // A new selection or view is a history step; overlay/pane toggles replace.
-    const step = !sameSelection(s.selection, prev.selection) || s.view !== prev.view;
+    // T24's navigate() decides for itself (one entry per tour step).
+    const step = this.historyMode ? this.historyMode === "push" : !sameSelection(s.selection, prev.selection) || s.view !== prev.view;
     if (step) history.pushState(null, "", next);
     else history.replaceState(null, "", next);
   }
@@ -1019,8 +1168,8 @@ export class Shell implements ShellContext {
 
 const KIND_LABEL: Record<PaletteItem["kind"], string> = { file: "file", dir: "dir", symbol: "fn", command: "cmd" };
 
-/** Phone dock tabs (T26). */
-type DockTab = "info" | "pane" | "layers";
+/** Phone dock tabs (T26); "side:<id>" is a side panel (T24). */
+type DockTab = "info" | "pane" | "layers" | `side:${string}`;
 
 const VIEW_ICONS: Record<ViewId, IconName> = { city: "city", map: "map", graph: "graph" };
 

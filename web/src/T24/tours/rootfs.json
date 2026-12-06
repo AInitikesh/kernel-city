@@ -1,0 +1,133 @@
+{
+  "$schema": "../tour.schema.json",
+  "tour": 1,
+  "id": "rootfs",
+  "title": "Where the root filesystem gets populated",
+  "summary": "A shorter tour: the rootfs initcall hands the initramfs to a background worker, a table-driven cpio parser fills the root filesystem, and PID 1 waits for it before starting /init. With the worker's real call tree from the QEMU boot.",
+  "level": "intermediate",
+  "requires": "data",
+  "minutes": 6,
+  "steps": [
+    {
+      "title": "populate_rootfs(): hand the work to a worker",
+      "evidence": "both",
+      "text": [
+        "`populate_rootfs()` is the one `rootfs_initcall`, at the end of the fs level. It does not unpack anything itself: `async_schedule_domain(do_populate_rootfs, NULL, &initramfs_domain)` queues the unpacking on a worker, so the next initcalls can run meanwhile. It waits at once only if `initramfs_async` is off.",
+        "`do_populate_rootfs()` is passed as an argument, so the static graph has **no edge** to it; in the data it has no callers."
+      ],
+      "anchors": {
+        "select": { "sym": "init/initramfs.c:populate_rootfs" },
+        "view": "city",
+        "overlays": ["trace"],
+        "pane": "source",
+        "trace": { "trace": "trace-boot-qemu-virt", "event": 24881, "fn": "populate_rootfs" },
+        "edges": [
+          { "caller": "init/initramfs.c:populate_rootfs", "callee": "init/initramfs.c:do_populate_rootfs", "absent": true, "note": "async_schedule_domain() argument" }
+        ]
+      },
+      "facts": [
+        { "kind": "callers", "symbol": "init/initramfs.c:do_populate_rootfs", "value": 0 },
+        { "kind": "initcall_macro_count", "macro": "rootfs_initcall", "value": 1 }
+      ]
+    },
+    {
+      "title": "do_populate_rootfs() on a kernel worker",
+      "evidence": "observed",
+      "text": [
+        "In the QEMU boot, `do_populate_rootfs()` ran on a kernel worker thread, not on PID 1. This replay is its complete call tree: 8,316 events.",
+        "It calls `unpack_initramfs()`, then tells the security layer the initramfs is populated (`security_initramfs_populated()`), and frees the initrd's memory (`free_initrd_mem()`)."
+      ],
+      "anchors": {
+        "select": { "sym": "init/initramfs.c:do_populate_rootfs" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-do_populate_rootfs", "event": 0, "fn": "do_populate_rootfs" },
+        "edges": [
+          { "caller": "init/initramfs.c:do_populate_rootfs", "callee": "init/initramfs.c:unpack_initramfs", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/initramfs.c:do_populate_rootfs", "callee": "security/security.c:security_initramfs_populated", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/initramfs.c:do_populate_rootfs", "callee": "init/initramfs.c:free_initrd_mem", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [{ "kind": "trace_events", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "value": 8316 }]
+    },
+    {
+      "title": "Two archives: built in, then the initrd",
+      "evidence": "both",
+      "text": [
+        "`unpack_initramfs()` calls `unpack_to_rootfs()` twice: first on the archive built into the kernel (`__initramfs_start`), then on the initrd the boot loader placed in memory (`initrd_start`). QEMU was given T20's small initramfs as that initrd.",
+        "The trace has both calls; this is the second."
+      ],
+      "anchors": {
+        "select": { "sym": "init/initramfs.c:unpack_to_rootfs" },
+        "view": "city",
+        "overlays": ["trace"],
+        "pane": "source",
+        "trace": { "trace": "trace-boot-qemu-virt-do_populate_rootfs", "event": 3889, "fn": "unpack_to_rootfs" },
+        "edges": [
+          { "caller": "init/initramfs.c:unpack_initramfs", "callee": "init/initramfs.c:unpack_to_rootfs", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [{ "kind": "trace_calls", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "fn": "unpack_to_rootfs", "value": 2 }]
+    },
+    {
+      "title": "A cpio parser driven by a table",
+      "evidence": "both",
+      "text": [
+        "`unpack_to_rootfs()` feeds the archive to `write_buffer()`, which loops `while (!actions[state]())`: each state is a function such as `do_start()`, `do_header()` or `do_name()`, called through the `actions` array.",
+        "Calls through an array of function pointers leave no static edges: `do_name()` has no callers in the data. The trace sees them: `do_name()` runs 8 times, once per archive entry, directly under `unpack_to_rootfs()` (`write_buffer()` itself does not appear in the trace)."
+      ],
+      "anchors": {
+        "select": { "sym": "init/initramfs.c:do_name" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-do_populate_rootfs", "event": 245, "fn": "do_name" },
+        "edges": [
+          { "caller": "init/initramfs.c:unpack_to_rootfs", "callee": "init/initramfs.c:write_buffer", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [
+        { "kind": "callers", "symbol": "init/initramfs.c:do_name", "value": 0 },
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "fn": "do_name", "value": 8 },
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "fn": "write_buffer", "value": 0 }
+      ]
+    },
+    {
+      "title": "Directories, device nodes, files",
+      "evidence": "observed",
+      "text": [
+        "For each entry, the parser creates the object in the root filesystem with the in-kernel helpers of `fs/init.c`: `init_mkdir()` for directories, `init_mknod()` for device nodes, and for a regular file `do_copy()` writes its contents.",
+        "In this trace `init_mkdir()` runs 3 times, `init_mknod()` twice and `do_copy()` once."
+      ],
+      "anchors": {
+        "select": { "sym": "fs/init.c:init_mkdir" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt-do_populate_rootfs", "event": 508, "fn": "init_mkdir" }
+      },
+      "facts": [
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "fn": "init_mkdir", "value": 3 },
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "fn": "init_mknod", "value": 2 },
+        { "kind": "trace_calls", "trace": "trace-boot-qemu-virt-do_populate_rootfs", "fn": "do_copy", "value": 1 }
+      ]
+    },
+    {
+      "title": "PID 1 waits for it, then runs /init",
+      "evidence": "static",
+      "text": [
+        "Meanwhile PID 1 runs the rest of the initcalls. At the end of `kernel_init_freeable()` it calls `wait_for_initramfs()`, then checks that `ramdisk_execute_command` (by default `\"/init\"`) can be run with `init_eaccess()`; if not, it falls back to `prepare_namespace()` to mount a root device.",
+        "Then `kernel_init()` runs that program with `run_init_process()`: the boot tour's last step."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:kernel_init_freeable" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "init/initramfs.c:wait_for_initramfs", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "fs/init.c:init_eaccess", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "init/do_mounts.c:prepare_namespace", "kind": "direct", "confidence": "confirmed" }
+        ]
+      }
+    }
+  ]
+}

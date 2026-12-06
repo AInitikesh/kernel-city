@@ -26,6 +26,7 @@ import { createOverlay as owners } from "../T16/slot";
 import { InitcallsOverlay } from "../T21/overlay";
 import { DriversPane } from "../T22/pane";
 import type { DriversDoc, InitcallsDoc } from "../shared/contracts";
+import { attachTours, TOUR_KEYS } from "../T24/slot";
 
 const ROOT = join(__dirname, "../../..");
 const json = <T>(p: string): T => JSON.parse(readFileSync(join(ROOT, p), "utf8")) as T;
@@ -138,6 +139,10 @@ describe("T18 shell integration (happy-dom)", () => {
 
   it("no key is bound twice in any view, with every pane and overlay on", async () => {
     const { shell } = make();
+    // T24: the Tours panel and its step keys (registered for the whole session).
+    const tours = attachTours(shell);
+    await tours.ready();
+    shell.showPanel("tours");
     for (const o of ["roads", "config", "trace", "context", "history", "owners", "initcalls"]) shell.toggleOverlay(o);
     // Only one pane is open at a time: check with the source pane, then with T22's Drivers pane.
     for (const pane of ["source", "drivers"]) {
@@ -166,6 +171,11 @@ describe("T18 shell integration (happy-dom)", () => {
         expect(seen.get("K")).toBe("initcalls-prev");
         expect(seen.get("V")).toBe("pane-drivers");
         if (pane === "drivers") expect(seen.get("Shift+V")).toBe("drivers-graph");
+        // T24's keys: Tours panel and step controls.
+        expect(seen.get(formatCombo(TOUR_KEYS.panel, false))).toBe("tours");
+        expect(seen.get(formatCombo(TOUR_KEYS.next, false))).toBe("tours-next");
+        expect(seen.get(formatCombo(TOUR_KEYS.prev, false))).toBe("tours-prev");
+        expect(seen.get(formatCombo(TOUR_KEYS.exit, false))).toBe("tours-exit");
       }
     }
   });

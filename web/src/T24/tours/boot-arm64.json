@@ -1,0 +1,314 @@
+{
+  "$schema": "../tour.schema.json",
+  "tour": 1,
+  "id": "boot-arm64",
+  "title": "arm64 boot: first instruction to PID 1",
+  "summary": "From the image's first instruction through head.S, start_kernel and rest_init to kernel_init, the initcall levels and the init program. Static analysis up to the initcalls; from the core level on, a real QEMU boot trace shows what ran.",
+  "level": "intermediate",
+  "requires": "data",
+  "minutes": 15,
+  "steps": [
+    {
+      "title": "The first instruction: _text",
+      "evidence": "static",
+      "text": [
+        "The kernel image's ELF entry point is `_text`, a linker-script symbol: `_text = .;` in `arch/arm64/kernel/vmlinux.lds.S`. Its first two instructions are the image header written in `head.S`: a special NOP (`efi_signature_nop`) and `b primary_entry`.",
+        "This part of the map was read from the linked vmlinux, not from C: the symbols come from the ELF symbol table and the edges from the disassembly. libclang does not parse assembly."
+      ],
+      "anchors": {
+        "select": { "sym": "arch/arm64/kernel/vmlinux.lds.S:_text" },
+        "view": "graph",
+        "hops": 1,
+        "edges": [
+          { "caller": "arch/arm64/kernel/vmlinux.lds.S:_text", "callee": "arch/arm64/kernel/head.S:primary_entry", "kind": "direct", "confidence": "confirmed", "source": "objdump", "note": "b primary_entry, head.S:62" }
+        ]
+      },
+      "look": ["Nodes marked [asm] are assembly; their edges are tagged \"from vmlinux\" in the inspector."]
+    },
+    {
+      "title": "primary_entry: still on the identity map",
+      "evidence": "static",
+      "text": [
+        "`primary_entry` runs with the MMU off. It records whether it was entered with the MMU on, saves the boot arguments (x0 carries the device tree's address), builds an initial identity map with `__pi_create_init_idmap`, sets the exception level up (`init_kernel_el`) and prepares the CPU (`__cpu_setup`).",
+        "Then it jumps to `__primary_switch` with a plain branch: `b __primary_switch`."
+      ],
+      "anchors": {
+        "select": { "sym": "arch/arm64/kernel/head.S:primary_entry" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "arch/arm64/kernel/head.S:primary_entry", "callee": "arch/arm64/kernel/head.S:__primary_switch", "kind": "direct", "confidence": "confirmed", "source": "objdump" }
+        ]
+      },
+      "look": ["The source pane shows head.S at the pinned commit; branch targets are links."]
+    },
+    {
+      "title": "__primary_switch: MMU on, kernel mapped",
+      "evidence": "static",
+      "text": [
+        "`__primary_switch` turns the MMU on (`__enable_mmu`), then `__pi_early_map_kernel` maps and relocates the kernel. That function is position-independent C under `arch/arm64/kernel/pi/`; the map lists it as `early_map_kernel()`.",
+        "It ends with `ldr x8, =__primary_switched` and `br x8`: a jump to the kernel's virtual address. The edge was found by reading the literal pool in the binary."
+      ],
+      "anchors": {
+        "select": { "sym": "arch/arm64/kernel/head.S:__primary_switch" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "arch/arm64/kernel/head.S:__primary_switch", "callee": "arch/arm64/kernel/pi/map_kernel.c:early_map_kernel", "kind": "direct", "confidence": "confirmed", "source": "objdump" },
+          { "caller": "arch/arm64/kernel/head.S:__primary_switch", "callee": "arch/arm64/kernel/head.S:__primary_switched", "kind": "direct", "confidence": "confirmed", "source": "objdump" }
+        ]
+      }
+    },
+    {
+      "title": "__primary_switched calls start_kernel",
+      "evidence": "static",
+      "text": [
+        "`__primary_switched` sets up the first task (`init_task`), points the exception vectors at `vectors`, saves the device tree pointer in `__fdt_pointer`, moves to VHE if the CPU allows it (`finalise_el2`) and calls `start_kernel()` with `bl start_kernel`.",
+        "In the whole data set, this is the only caller of `start_kernel()`."
+      ],
+      "anchors": {
+        "select": { "sym": "arch/arm64/kernel/head.S:__primary_switched" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "arch/arm64/kernel/head.S:__primary_switched", "callee": "init/main.c:start_kernel", "kind": "direct", "confidence": "confirmed", "source": "objdump" }
+        ]
+      },
+      "facts": [{ "kind": "callers", "symbol": "init/main.c:start_kernel", "value": 1 }]
+    },
+    {
+      "title": "start_kernel(): the first C",
+      "evidence": "static",
+      "text": [
+        "`start_kernel()` in `init/main.c` brings the core up in a fixed order, one call after another. A few of its calls, in source order: `setup_arch()` (line 1079), `mm_core_init()` (line 1119), `sched_init()` (line 1132), `init_IRQ()` (line 1164), `time_init()` (line 1173) and `console_init()` (line 1197).",
+        "Its last call is `rest_init()` (line 1260). Interrupts are still masked for most of this; `start_kernel()` turns them on with `local_irq_enable` after the timers are set up."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:start_kernel" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "init/main.c:start_kernel", "callee": "arch/arm64/kernel/setup.c:setup_arch", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:start_kernel", "callee": "mm/mm_init.c:mm_core_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:start_kernel", "callee": "kernel/sched/core.c:sched_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:start_kernel", "callee": "arch/arm64/kernel/irq.c:init_IRQ", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:start_kernel", "callee": "arch/arm64/kernel/time.c:time_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:start_kernel", "callee": "kernel/printk/printk.c:console_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:start_kernel", "callee": "init/main.c:rest_init", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "look": ["The graph's right column lists every function start_kernel() calls directly."]
+    },
+    {
+      "title": "setup_arch(): arm64 finds its machine",
+      "evidence": "static",
+      "text": [
+        "`setup_arch()` is the arm64 part. It reads the device tree the boot loader passed (`setup_machine_fdt(__fdt_pointer)`), parses early parameters, sets up memory and the page tables (`arm64_memblock_init()`, `paging_init()`), turns the flattened device tree into the kernel's tree (`unflatten_device_tree()`, when ACPI is off), finds PSCI (`psci_dt_init()`) and the CPUs (`smp_init_cpus()`)."
+      ],
+      "anchors": {
+        "select": { "sym": "arch/arm64/kernel/setup.c:setup_arch" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "arch/arm64/kernel/setup.c:setup_arch", "callee": "arch/arm64/kernel/setup.c:setup_machine_fdt", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "arch/arm64/kernel/setup.c:setup_arch", "callee": "arch/arm64/mm/mmu.c:paging_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "arch/arm64/kernel/setup.c:setup_arch", "callee": "drivers/of/fdt.c:unflatten_device_tree", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "arch/arm64/kernel/setup.c:setup_arch", "callee": "drivers/firmware/psci/psci.c:psci_dt_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "arch/arm64/kernel/setup.c:setup_arch", "callee": "arch/arm64/kernel/smp.c:smp_init_cpus", "kind": "direct", "confidence": "confirmed" }
+        ]
+      }
+    },
+    {
+      "title": "console_init(): the console initcalls run early",
+      "evidence": "static",
+      "text": [
+        "One group of initcalls runs from `start_kernel()` itself: `console_init()` walks the console initcall table early, so that, as its comment says, later boot steps can report problems. In this build the table has 7 entries; the first is `con_init()`.",
+        "These edges come from the linker section in vmlinux (T21), not from the source: the table holds function addresses, which a call graph cannot see."
+      ],
+      "anchors": {
+        "select": { "sym": "kernel/printk/printk.c:console_init" },
+        "view": "graph",
+        "hops": 1,
+        "overlays": ["initcalls"],
+        "initcall": { "order": 1940, "function": "con_init", "level": "console" },
+        "edges": [
+          { "caller": "kernel/printk/printk.c:console_init", "callee": "drivers/tty/vt/vt.c:con_init", "kind": "initcall" }
+        ]
+      },
+      "facts": [{ "kind": "initcall_level_count", "level": "console", "value": 7 }]
+    },
+    {
+      "title": "rest_init(): PID 1 is created, not called",
+      "evidence": "static",
+      "text": [
+        "`rest_init()` starts PID 1 with `kernel_clone(&init_args)`, where `init_args` has `.fn = kernel_init`. Then it starts kthreadd with `kernel_thread(kthreadd, NULL, NULL, CLONE_FS | CLONE_FILES)` and the boot CPU becomes the idle task (`cpu_startup_entry()`).",
+        "`kernel_init()` is handed over as data, a function stored in a struct, so the static call graph has **no edge** from `rest_init()` to it. In the data `kernel_init()` has no callers at all: the graph shows it as a root."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:rest_init" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "init/main.c:rest_init", "callee": "kernel/fork.c:kernel_clone", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:rest_init", "callee": "init/main.c:kernel_init", "absent": true, "note": "kernel_clone() runs it via .fn" },
+          { "caller": "init/main.c:rest_init", "callee": "kernel/fork.c:kernel_thread", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [{ "kind": "callers", "symbol": "init/main.c:kernel_init", "value": 0 }]
+    },
+    {
+      "title": "kernel_init(): PID 1 in the kernel",
+      "evidence": "static",
+      "text": [
+        "`kernel_init()` waits until kthreadd is ready (`wait_for_completion(&kthreadd_done)`), then calls `kernel_init_freeable()`, where most of the boot happens. After that it frees the init memory (`free_initmem()`), write-protects the kernel's read-only data (`mark_readonly()`, which calls `mark_rodata_ro()`) and starts the init program."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:kernel_init" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "init/main.c:kernel_init", "callee": "init/main.c:kernel_init_freeable", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init", "callee": "init/main.c:free_initmem", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init", "callee": "init/main.c:mark_readonly", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init", "callee": "init/main.c:run_init_process", "kind": "direct", "confidence": "confirmed" }
+        ]
+      }
+    },
+    {
+      "title": "kernel_init_freeable(): CPUs, then the initcalls",
+      "evidence": "static",
+      "text": [
+        "`kernel_init_freeable()` prepares the other CPUs, runs the **early** initcalls (`do_pre_smp_initcalls()`), and only then brings the secondary CPUs online (`smp_init()`). `do_basic_setup()` follows.",
+        "At the end it waits for the initramfs to be unpacked (`wait_for_initramfs()`) and opens the console on the root filesystem (`console_on_rootfs()`)."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:kernel_init_freeable" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "init/main.c:do_pre_smp_initcalls", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "kernel/smp.c:smp_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "init/main.c:do_basic_setup", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:kernel_init_freeable", "callee": "init/initramfs.c:wait_for_initramfs", "kind": "direct", "confidence": "confirmed" }
+        ]
+      }
+    },
+    {
+      "title": "do_basic_setup() to do_one_initcall()",
+      "evidence": "static",
+      "text": [
+        "`do_basic_setup()` sets up the driver core (`driver_init()`) and then calls `do_initcalls()`. That loops over the levels in `initcall_levels[]`; for each level `do_initcall_level()` calls `do_one_initcall()` on every entry, and `do_one_initcall()` runs it with `ret = fn();` at line 1432.",
+        "The table entries were read from vmlinux in link order (T21): 1,947 initcalls in this build, joined to their runner as edges. Select `do_one_initcall()` and the graph fans out to them."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:do_one_initcall" },
+        "view": "graph",
+        "hops": 1,
+        "pane": "source",
+        "edges": [
+          { "caller": "init/main.c:do_basic_setup", "callee": "drivers/base/init.c:driver_init", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:do_basic_setup", "callee": "init/main.c:do_initcalls", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:do_initcalls", "callee": "init/main.c:do_initcall_level", "kind": "direct", "confidence": "confirmed" },
+          { "caller": "init/main.c:do_initcall_level", "callee": "init/main.c:do_one_initcall", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "facts": [{ "kind": "initcalls_total", "value": 1947 }, { "kind": "runner_line", "symbol": "init/main.c:do_one_initcall", "value": 1432 }]
+    },
+    {
+      "title": "The initcall levels",
+      "evidence": "static",
+      "text": [
+        "The levels run in this order: early (38, before the other CPUs start), pure (9), core (158), postcore (58), arch (140), subsys (209), fs (61), device (1,163) and late (104). The console level (7) ran already, from `start_kernel()`.",
+        "Examples, one per level: `cpu_suspend_init()`, `param_sysfs_init()`, `fpsimd_init()`, `debug_monitors_init()`, `pl011_init()`, `uid_cache_init()`, `populate_rootfs()`, `ext4_init_fs()` and `random_kstack_init()`. The tour \"Initcall levels explained\" goes through them one by one."
+      ],
+      "anchors": {
+        "select": { "sym": "fs/ext4/super.c:ext4_init_fs" },
+        "view": "city",
+        "overlays": ["initcalls"],
+        "initcall": { "order": 726, "function": "ext4_init_fs", "level": "6" }
+      },
+      "facts": [
+        { "kind": "initcall_level_count", "level": "early", "value": 38 },
+        { "kind": "initcall_level_count", "level": "0", "value": 9 },
+        { "kind": "initcall_level_count", "level": "1", "value": 158 },
+        { "kind": "initcall_level_count", "level": "2", "value": 58 },
+        { "kind": "initcall_level_count", "level": "3", "value": 140 },
+        { "kind": "initcall_level_count", "level": "4", "value": 209 },
+        { "kind": "initcall_level_count", "level": "5", "value": 61 },
+        { "kind": "initcall_level_count", "level": "6", "value": 1163 },
+        { "kind": "initcall_level_count", "level": "7", "value": 104 },
+        { "kind": "initcall_level_count", "level": "console", "value": 7 },
+        { "kind": "initcall", "function": "cpu_suspend_init", "order": 0, "level": "early", "position": 0 },
+        { "kind": "initcall", "function": "param_sysfs_init", "order": 38, "level": "0", "position": 0 },
+        { "kind": "initcall", "function": "fpsimd_init", "order": 47, "level": "1", "position": 0 },
+        { "kind": "initcall", "function": "debug_monitors_init", "order": 205, "level": "2", "position": 0 },
+        { "kind": "initcall", "function": "pl011_init", "order": 391, "level": "3", "position": 128 },
+        { "kind": "initcall", "function": "uid_cache_init", "order": 405, "level": "4", "position": 2 },
+        { "kind": "initcall", "function": "populate_rootfs", "order": 672, "level": "5", "position": 60 },
+        { "kind": "initcall", "function": "ext4_init_fs", "order": 726, "level": "6", "position": 53 },
+        { "kind": "initcall", "function": "random_kstack_init", "order": 1836, "level": "7", "position": 0 }
+      ],
+      "look": ["The Boot: initcalls panel lists every initcall in run order; J and K step through them."]
+    },
+    {
+      "title": "The real boot trace starts here",
+      "evidence": "observed",
+      "text": [
+        "From here on, the map can show what actually ran. T20 booted this kernel under QEMU (virt machine, two Cortex-A57 CPUs, emulated) with the function_graph tracer: arm64 defconfig plus three tracing options. The overview keeps PID 1 to three levels deep: 115,275 events.",
+        "The tracer only starts during the core initcall level, when its own initcall registers it. So `start_kernel()`, `setup_arch()`, `rest_init()` and the early initcalls are **not** in the trace. The first initcall from T21's list that the trace shows is `cpu_pm_init()`, core position 19 (order 66)."
+      ],
+      "anchors": {
+        "select": { "sym": "kernel/cpu_pm.c:cpu_pm_init" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt", "event": 230, "fn": "cpu_pm_init" }
+      },
+      "facts": [
+        { "kind": "trace_events", "trace": "trace-boot-qemu-virt", "value": 115275 },
+        { "kind": "initcall", "function": "cpu_pm_init", "order": 66, "level": "1", "position": 19 }
+      ],
+      "look": ["Durations in the timeline are inflated by emulation and tracing; read the order, not the times."]
+    },
+    {
+      "title": "Observed: the device tree becomes platform devices",
+      "evidence": "observed",
+      "text": [
+        "At the end of the arch level, `of_platform_default_populate_init()` (an `arch_initcall_sync`) creates platform devices for the device tree's nodes. The trace shows it on PID 1.",
+        "So the devices exist before the device level, where drivers such as virtio-mmio register and bind to them. The tour \"How a platform driver binds\" follows that."
+      ],
+      "anchors": {
+        "select": { "sym": "drivers/of/platform.c:of_platform_default_populate_init" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt", "event": 14023, "fn": "of_platform_default_populate_init" }
+      },
+      "facts": [{ "kind": "initcall", "function": "of_platform_default_populate_init", "order": 402, "level": "3", "position": 139, "macro": "arch_initcall_sync" }]
+    },
+    {
+      "title": "Observed: run_init_process() and PID 1 in user space",
+      "evidence": "both",
+      "text": [
+        "`kernel_init()` tries the init programs in order. The first is the initramfs's `/init` (`ramdisk_execute_command`); T20's initramfs has one. `run_init_process()` calls `kernel_execve()`, and PID 1 becomes a user program.",
+        "The trace shows exactly that on PID 1: `run_init_process()`, then `kernel_execve()`, then system calls arriving from user space through `do_el0_svc()`."
+      ],
+      "anchors": {
+        "select": { "sym": "init/main.c:run_init_process" },
+        "view": "city",
+        "overlays": ["trace"],
+        "trace": { "trace": "trace-boot-qemu-virt", "event": 114816, "fn": "run_init_process" },
+        "edges": [
+          { "caller": "init/main.c:run_init_process", "callee": "fs/exec.c:kernel_execve", "kind": "direct", "confidence": "confirmed" }
+        ]
+      },
+      "look": ["Step forward with . to reach kernel_execve() and the first do_el0_svc()."]
+    }
+  ]
+}
