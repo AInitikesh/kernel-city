@@ -120,6 +120,84 @@ def check_doc(doc: dict, source: str = "auto") -> list[str]:
             sym(ev.get("symbol"), f"events/{i}")
             if ev.get("symbol") in syms and syms[ev["symbol"]]["name"] != ev["name"]:
                 errs.append(f"events/{i}: name does not match symbol")
+    elif c == "drivers":
+        errs += check_drivers(doc, path, sym, source, paths)
+    return errs
+
+
+def check_drivers(doc: dict, path, sym, source: str, paths: frozenset[str]) -> list[str]:
+    """T22's drivers document: every file is a tree path, every function a symbol id, and
+    the document's own cross references (bus ids, driver ids, of_declare indexes) resolve.
+
+    The fixture slice (mm/, fs/, block/) has no drivers, so a fixture sample (an excerpt of
+    the real data/drivers.json) is checked against the samples only for references that
+    fall inside the slice's top-level directories; pipeline/T22's tests check the sample
+    against data/ when it exists."""
+    errs: list[str] = []
+    tops = {p.split("/", 1)[0] for p in paths if "/" in p}
+
+    def in_scope(p: str | None) -> bool:
+        return source != "fixture" or (p is not None and p.split("/", 1)[0] in tops)
+
+    def fpath(p: str | None, where: str):
+        if p is not None and in_scope(p):
+            path(p, where)
+
+    def fsym(s: str | None, where: str):
+        if s is not None and in_scope(s.split(":", 1)[0]):
+            sym(s, where)
+
+    bus_ids = {b["id"] for b in doc.get("buses", [])}
+    for i, b in enumerate(doc.get("buses", [])):
+        w = f"buses/{i}"
+        fpath(b["file"], w)
+        for k in ("match", "probe", "remove", "shutdown"):
+            fsym(b.get(k), f"{w}.{k}")
+        for s in b.get("register", []):
+            fsym(s, f"{w}.register")
+        for k, lst in b.get("dispatch", {}).items():
+            for s in lst:
+                fsym(s, f"{w}.dispatch.{k}")
+    drv_ids = set()
+    for i, d in enumerate(doc.get("drivers", [])):
+        w = f"drivers/{i}"
+        drv_ids.add(d["id"])
+        fpath(d["file"], w)
+        if d["bus"] is not None and d["bus"] not in bus_ids:
+            errs.append(f"{w}: unknown bus {d['bus']!r}")
+        for k in ("probe", "remove", "shutdown"):
+            fsym(d.get(k), f"{w}.{k}")
+        for k in ("of_match", "acpi_match", "id_table"):
+            if k in d:
+                fpath(d[k]["file"], f"{w}.{k}")
+        for j, r in enumerate(d.get("registration", [])):
+            fpath(r["file"], f"{w}.registration/{j}")
+            fsym(r.get("callee"), f"{w}.registration/{j}.callee")
+            fsym(r.get("from"), f"{w}.registration/{j}.from")
+    n_decl = len(doc.get("of_declare", []))
+    for i, o in enumerate(doc.get("of_declare", [])):
+        fpath(o["file"], f"of_declare/{i}")
+        fsym(o.get("init"), f"of_declare/{i}.init")
+    for i, f in enumerate(doc.get("flows", [])):
+        if f["bus"] not in bus_ids:
+            errs.append(f"flows/{i}: unknown bus {f['bus']!r}")
+        fsym(f["register"], f"flows/{i}.register")
+        for k in ("match_path", "probe_path"):
+            for st in f.get(k) or []:
+                fsym(st["symbol"], f"flows/{i}.{k}")
+    for i, t in enumerate(doc.get("devicetrees", [])):
+        if t["kind"] == "dts":
+            fpath(t["source"], f"devicetrees/{i}.source")
+        for j, n in enumerate(t["nodes"]):
+            m = n.get("match")
+            if not m:
+                continue
+            for did in m.get("drivers", []):
+                if did not in drv_ids:
+                    errs.append(f"devicetrees/{i}/nodes/{j}: unknown driver {did!r}")
+            for k in m.get("of_declare", []):
+                if k >= n_decl:
+                    errs.append(f"devicetrees/{i}/nodes/{j}: of_declare index {k} out of range")
     return errs
 
 
