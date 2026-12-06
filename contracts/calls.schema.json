@@ -45,7 +45,7 @@
       "required": ["task", "tool"],
       "additionalProperties": true,
       "properties": {
-        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "task": { "description": "Task id, e.g. T7 or T23", "type": "string", "pattern": "^T[0-9]+$" },
         "tool": { "type": "string" },
         "provenance": { "type": "string" }
       }
@@ -83,7 +83,7 @@
             "table_line": { "type": "integer", "minimum": 1 }
           }
         },
-        "source": { "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex"] },
+        "source": { "description": "objdump: a branch (bl, b, cbz/tbz, or br/blr through a resolved literal or adrp+add) read from the disassembled vmlinux, used for assembly callers", "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex", "objdump"] },
         "confirmed_by": { "description": "For indirect edges confirmed later: e.g. a trace file name", "type": "string" }
       },
       "allOf": [

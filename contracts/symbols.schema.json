@@ -46,7 +46,7 @@
       "required": ["task", "tool"],
       "additionalProperties": true,
       "properties": {
-        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "task": { "description": "Task id, e.g. T7 or T23", "type": "string", "pattern": "^T[0-9]+$" },
         "tool": { "type": "string" },
         "provenance": { "type": "string" }
       }
@@ -74,7 +74,11 @@
           "enum": [null, "EXPORT_SYMBOL", "EXPORT_SYMBOL_GPL", "EXPORT_SYMBOL_NS", "EXPORT_SYMBOL_NS_GPL", "EXPORT_SYMBOL_FOR_MODULES"]
         },
         "kernel_doc": { "description": "True if a /** kernel-doc comment directly precedes the definition", "type": "boolean" },
-        "signature": { "description": "Declaration text up to the opening brace, whitespace-collapsed", "type": "string" }
+        "signature": { "description": "Declaration text up to the opening brace, whitespace-collapsed", "type": "string" },
+        "language": {
+          "description": "Source language of the definition. Absent means c. asm: a symbol defined in an assembly (.S) file, with start_line..end_line spanning its SYM_*_START..SYM_*_END (or label) lines; signature is then the source line that opens it.",
+          "enum": ["c", "asm"]
+        }
       }
     }
   }

@@ -12,7 +12,7 @@ export interface Kernel {
 }
 
 export interface GeneratedBy {
-  task: string; // "T0".."T19"
+  task: string; // "T0", "T7", "T23", ...
   tool: string;
   provenance?: string;
   [extra: string]: unknown;
@@ -104,6 +104,8 @@ export interface KSymbol {
   exported: ExportMacro | null;
   kernel_doc?: boolean;
   signature?: string;
+  /** Absent means "c". "asm": defined in a .S file (T23). */
+  language?: "c" | "asm";
 }
 
 export interface SymbolsDoc extends Doc<"symbols"> {
@@ -123,7 +125,7 @@ export interface CallEdge {
   line: number;
   count?: number;
   via?: { struct?: string; field: string; table?: string; table_file?: string; table_line?: number };
-  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex";
+  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "objdump";
   confirmed_by?: string;
 }
 
