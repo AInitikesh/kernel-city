@@ -34,8 +34,14 @@ export interface Grid {
   items: Uint32Array;
 }
 
-/** Same palette and hash as T4's CityModel, so the 2D map matches the 3D city. */
-export const PALETTE = [0x6b8fb8, 0xb88a6b, 0x7fa36f, 0xa9789f, 0xb3a35f, 0x5fa3a0, 0xa86a6a, 0x8a86bd, 0x9aa86a, 0x6a96a8];
+/**
+ * Same colours as T4's CityModel, so the 2D map matches the 3D city: the T26
+ * subsystem palette of the theme in effect, with the same per-district jitter.
+ */
+export { subsystemColor } from "../design/scene";
+
+import { subsystemColor } from "../design/scene";
+import { theme } from "../design/theme";
 
 export function hash(s: string): number {
   let h = 2166136261;
@@ -116,6 +122,7 @@ export function buildMapIndex(layout: LayoutDoc, opts: MapIndexOptions = {}): Ma
   };
   const palette: string[] = [];
   const bucketOf = new Map<number, number>();
+  const th = theme();
 
   let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
   for (let i = 0; i < n; i++) {
@@ -130,13 +137,13 @@ export function buildMapIndex(layout: LayoutDoc, opts: MapIndexOptions = {}): Ma
     if (x1[i]! > maxX) maxX = x1[i]!;
     if (z1[i]! > maxZ) maxZ = z1[i]!;
     const dist = b.district ?? dirname(b.path);
-    const pi = hash(topOf(dist, b.path)) % PALETTE.length;
+    const base = subsystemColor(topOf(dist, b.path), th);
     const ji = hash(dist) % 17;
-    const key = pi * 17 + ji;
+    const key = base * 17 + ji;
     let c = bucketOf.get(key);
     if (c === undefined) {
       c = palette.length;
-      palette.push(shade(PALETTE[pi]!, (ji - 8) / 100));
+      palette.push(shade(base, ((ji - 8) / 8) * th.scene.jitter));
       bucketOf.set(key, c);
     }
     color[i] = c;

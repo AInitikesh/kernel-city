@@ -2,12 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#080d25" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="description" content="Kernel City: a 3D code map of the Linux kernel 7.4-rc5 (developer mode of Linux Tower)." />
     <title>Kernel City</title>
-    <link rel="icon" type="image/svg+xml" href="/src/shared/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/src/design/brand/logo.svg" />
+    <link rel="apple-touch-icon" href="/src/design/brand/apple-touch-icon.png" />
+    <script>
+      // T26: apply the stored theme before the first paint (no flash). Device preference otherwise.
+      try {
+        var t = localStorage.getItem("kc-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/src/design/tokens.css" />
+    <link rel="stylesheet" href="/src/design/components.css" />
+    <link rel="stylesheet" href="/src/design/boot.css" />
   </head>
   <body>
+    <div id="kc-boot" class="kc-boot" role="status" aria-live="polite">
+      <div class="kc-boot__card">
+        <div class="kc-boot__city" aria-hidden="true">
+          <i style="--h: 38%; --c: var(--kc-sub-fs)"></i><i style="--h: 72%; --c: var(--kc-sub-mm)"></i><i style="--h: 54%; --c: var(--kc-sub-arch)"></i><i style="--h: 88%; --c: var(--kc-sub-drivers)"></i><i style="--h: 46%; --c: var(--kc-sub-net)"></i><i style="--h: 64%; --c: var(--kc-sub-kernel)"></i><i style="--h: 30%; --c: var(--kc-sub-block)"></i>
+        </div>
+        <div class="kc-boot__name">Kernel City</div>
+        <div class="kc-boot__msg" id="kc-boot-msg">Loading the city...</div>
+        <div class="kc-boot__sub">Linux 7.4-rc5 @ 28a23309c8e4</div>
+      </div>
+    </div>
     <div id="app"></div>
+    <script type="module" src="/src/design/boot.ts"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

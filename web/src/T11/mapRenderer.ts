@@ -9,6 +9,7 @@
 //    `lodPixels` wide on screen, batched into one path per colour.
 //  - District plots are drawn when at least `minPlotPx` wide; labels when the
 //    plot is wide enough for its name.
+import { intCss, mixInt, sceneCss, sceneInts } from "../design/scene";
 import { queryBuildings, type MapIndex, type Rect } from "./mapIndex";
 import { toScreen, visibleRect, type View } from "./viewport";
 
@@ -34,11 +35,15 @@ export interface Ctx2D {
   setLineDash(segments: number[]): void;
 }
 
-export const BACKGROUND = "#11151c";
+/** Scene background of the theme in effect (T26 tokens). */
+export function background(): string {
+  return sceneCss().background;
+}
 
+/** District plot colour by depth, as T4 paints its plots (T26 tokens). */
 export function plotColor(depth: number): string {
-  // T4: setHSL(0.6, 0.08, 0.16 + 0.05 * min(depth, 5))
-  return `hsl(216,8%,${(16 + 5 * Math.min(depth, 5)).toFixed(0)}%)`;
+  const s = sceneInts();
+  return intCss(mixInt(s.plotFrom, s.plotTo, Math.min(depth, 5) / 5));
 }
 
 export interface Overview {
@@ -89,7 +94,7 @@ const DEFAULTS = { lodPixels: 1, minPlotPx: 3 };
 export function drawMap(ctx: Ctx2D, ix: MapIndex, v: View, scratch: Scratch, o: DrawOptions = {}): FrameInfo {
   const dpr = o.dpr ?? 1;
   const info: FrameInfo = { mode: "vector", buildings: 0, plots: 0, labels: 0, fills: 0 };
-  ctx.fillStyle = BACKGROUND;
+  ctx.fillStyle = background();
   ctx.fillRect(0, 0, v.w, v.h);
   const r = visibleRect(v);
 
@@ -106,8 +111,9 @@ export function drawMap(ctx: Ctx2D, ix: MapIndex, v: View, scratch: Scratch, o: 
     info.fills = b.fills;
   }
   if (o.labels !== false) info.labels = drawLabels(ctx, ix, v, r, dpr);
-  if (o.hovered) outline(ctx, ix, v, o.hovered, "rgba(255,255,255,0.55)", 1 * dpr);
-  if (o.selected) outline(ctx, ix, v, o.selected, o.selected.kind === "file" ? "#ffffff" : "#ffe08a", 2 * dpr);
+  const sc = sceneCss();
+  if (o.hovered) outline(ctx, ix, v, o.hovered, sc.hover, 1 * dpr);
+  if (o.selected) outline(ctx, ix, v, o.selected, o.selected.kind === "file" ? sc.selection : sc.district, 2 * dpr);
   return info;
 }
 
@@ -177,6 +183,7 @@ export function drawBuildings(
 const MAX_LABELS = 400;
 
 export function drawLabels(ctx: Ctx2D, ix: MapIndex, v: View, r: Rect, dpr: number): number {
+  const sc = sceneCss();
   const px = Math.round(11 * dpr);
   ctx.font = `${px}px ui-monospace, Menlo, Consolas, monospace`;
   ctx.textBaseline = "top";
@@ -202,9 +209,9 @@ export function drawLabels(ctx: Ctx2D, ix: MapIndex, v: View, r: Rect, dpr: numb
     }
     if (clash) continue;
     placed.push(bx0, by0, bx1, by1);
-    ctx.fillStyle = "rgba(10,13,18,0.7)";
+    ctx.fillStyle = sc.labelBg;
     ctx.fillRect(x - 2 * dpr, y - 1 * dpr, need - 2 * dpr, px + 3 * dpr);
-    ctx.fillStyle = d.depth <= 1 ? "#ffe08a" : "#d8dee9";
+    ctx.fillStyle = d.depth <= 1 ? sc.labelStrong : sc.label;
     ctx.fillText(name, x, y);
     n++;
   }
@@ -242,7 +249,7 @@ export function drawOverview(
 ): void {
   const b = ix.bounds;
   const v: View = { cx: b.minX + width / 2 / scale, cz: b.minZ + height / 2 / scale, scale, w: width, h: height };
-  ctx.fillStyle = BACKGROUND;
+  ctx.fillStyle = background();
   ctx.fillRect(0, 0, width, height);
   const r = visibleRect(v);
   drawPlots(ctx, ix, v, r, 1.5);

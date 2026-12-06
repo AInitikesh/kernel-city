@@ -5,6 +5,8 @@
 import * as THREE from "three";
 import type { Candidate, Placed } from "./placement";
 import { boardText, clip, type OwnerBoard } from "./owners";
+import { theme } from "../design/theme";
+import { font, hexInt, paletteHex } from "../design/tokens";
 
 export const FONT_PX = 12;
 export const LINE_PX = 15;
@@ -15,8 +17,12 @@ export interface BoardStyle {
   bg: string; border: string; head: string; title: string; text: string;
 }
 
-const SECTION_STYLE: BoardStyle = { bg: "rgba(12,16,24,0.88)", border: "#6aa9ff", head: "#9fc6ff", title: "#ffffff", text: "#c9d3e0" };
-const SUMMARY_STYLE: BoardStyle = { bg: "rgba(24,18,8,0.88)", border: "#e0a84a", head: "#ffd58a", title: "#f0e0c0", text: "#d8ccb4" };
+/** Board colours from the T26 tokens of the theme in effect: blue section boards, amber summary boards. */
+function boardStyle(kind: OwnerBoard["kind"]): BoardStyle {
+  const t = theme();
+  const accent = paletteHex(kind === "summary" ? t.ramps.owners.summary : t.ramps.owners.section);
+  return { bg: t.color["surface-glass"], border: accent, head: accent, title: t.color["text-primary"], text: t.color["text-secondary"] };
+}
 
 /** Lines a board shows at a detail level, clipped to MAX_CHARS. */
 export function boardLines(b: OwnerBoard, detail: boolean): string[] {
@@ -35,21 +41,21 @@ export type Painter = (lines: readonly string[], kind: OwnerBoard["kind"], size:
 
 export function canvasPainter(dpr = typeof devicePixelRatio === "number" ? devicePixelRatio : 1): Painter {
   return (lines, kind, size) => {
-    const st = kind === "summary" ? SUMMARY_STYLE : SECTION_STYLE;
+    const st = boardStyle(kind);
     const cv = document.createElement("canvas");
     cv.width = Math.ceil(size.w * dpr);
     cv.height = Math.ceil(size.h * dpr);
     const g = cv.getContext("2d")!;
     g.scale(dpr, dpr);
     g.fillStyle = st.bg;
-    roundRect(g, 0.5, 0.5, size.w - 1, size.h - 1, 4);
+    roundRect(g, 0.5, 0.5, size.w - 1, size.h - 1, 6);
     g.fill();
     g.strokeStyle = st.border;
     g.lineWidth = 1;
     g.stroke();
     g.textBaseline = "top";
     lines.forEach((s, i) => {
-      g.font = `${i <= 1 ? "bold " : ""}${FONT_PX}px ui-monospace, Menlo, Consolas, monospace`;
+      g.font = `${i <= 1 ? "bold " : ""}${FONT_PX}px ${font.mono}`;
       g.fillStyle = i === 0 ? st.head : i === 1 ? st.title : st.text;
       g.fillText(s, PAD_PX, PAD_PX + i * LINE_PX);
     });
@@ -67,7 +73,7 @@ export function measureCharWidth(): number {
   if (typeof document === "undefined") return FONT_PX * 0.62;
   const g = document.createElement("canvas").getContext("2d");
   if (!g) return FONT_PX * 0.62;
-  g.font = `bold ${FONT_PX}px ui-monospace, Menlo, Consolas, monospace`;
+  g.font = `bold ${FONT_PX}px ${font.mono}`;
   return g.measureText("MMMMMMMMMM").width / 10;
 }
 
@@ -96,7 +102,7 @@ export class SignboardLayer {
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3));
     this.poles = new THREE.LineSegments(
       geo,
-      new THREE.LineBasicMaterial({ color: 0xc8d4e8, transparent: true, opacity: 0.55 }),
+      new THREE.LineBasicMaterial({ color: hexInt(theme().color["text-muted"]), transparent: true, opacity: 0.55 }),
     );
     this.poles.name = "T16.posts";
     this.poles.frustumCulled = false;
@@ -105,7 +111,7 @@ export class SignboardLayer {
 
   /** Board lines and size, painting and caching the texture on first use. */
   entry(b: OwnerBoard, detail: boolean, charW: number): Entry {
-    const id = `${detail ? "D" : "C"}:${b.path}`;
+    const id = `${theme().name}:${detail ? "D" : "C"}:${b.path}`; // T26: a theme switch paints new textures
     let e = this.cache.get(id);
     if (!e) {
       const lines = boardLines(b, detail);

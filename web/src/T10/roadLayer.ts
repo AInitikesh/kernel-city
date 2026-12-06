@@ -9,10 +9,13 @@
 
 import * as THREE from "three";
 import type { RoutedRoad } from "./routing";
+import { refInt } from "../design/scene";
+import { theme } from "../design/theme";
 
+/** Road colours from the T26 tokens (ramps.roads) of the theme in effect. */
 export const COLORS = {
-  out: 0xffa040,
-  in: 0x40c8ff,
+  get out(): number { return refInt(theme().ramps.roads.out); },
+  get in(): number { return refInt(theme().ramps.roads.in); },
 };
 
 export interface RoadLayerStats {

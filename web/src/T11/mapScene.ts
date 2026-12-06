@@ -4,6 +4,7 @@
 // Drag pans, the wheel zooms about the pointer, a click picks, a double-click
 // focuses. It renders only when something changes (on-demand rAF).
 import type { LayoutDoc } from "../shared/contracts";
+import { onThemeChange } from "../design/theme";
 import { buildingAt, buildMapIndex, districtAt, rectOfPath, type MapIndex } from "./mapIndex";
 import { drawMap, drawOverview, overviewSize, Scratch, type Ctx2D, type FrameInfo, type Overview } from "./mapRenderer";
 import type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
@@ -64,6 +65,14 @@ export class MapScene implements SceneSlot {
     this.canvas = c;
     this.ctx = c.getContext("2d", { alpha: false });
     this.bindInput(c);
+    // T26: rebuild the colour buckets and the overview bitmap on a theme switch.
+    const offTheme = onThemeChange(() => {
+      if (!this.layout) return;
+      this.ix = buildMapIndex(this.layout);
+      this.overview = null;
+      this.invalidate();
+    });
+    this.cleanup.push(offTheme);
     this.invalidate();
   }
 

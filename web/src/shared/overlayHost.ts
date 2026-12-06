@@ -23,10 +23,10 @@ export function mountOverlayEl(
 ): HTMLElement | null {
   const host = ctx?.overlayHost?.();
   if (host) {
-    const s = el.style;
-    s.position = "relative";
-    s.left = s.right = s.top = s.bottom = "";
-    el.classList.add("kc-ovh-item");
+    // T26: in the shell, the design system styles every legend and panel (ds-legend /
+    // ds-card from web/src/design/components.css); the inline look of task demos is dropped.
+    el.style.cssText = "position: relative";
+    el.classList.add("kc-ovh-item", opts.wide ? "ds-card" : "ds-legend");
     if (opts.wide) el.classList.add("kc-ovh-wide");
     host.append(el);
     return host;

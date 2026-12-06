@@ -2,6 +2,9 @@
 // depth), with a cursor at the current step. The x axis is either steps (every
 // event the same width, so short calls stay visible) or time (µs).
 // Geometry is pure (tested); drawing uses Canvas 2D.
+import { subsystemCss } from "../design/scene";
+import { theme } from "../design/theme";
+import { font, paletteHex } from "../design/tokens";
 import type { Replay, Span } from "./replay";
 
 export type Axis = "steps" | "time";
@@ -91,13 +94,15 @@ export function drawTimeline(
   const lanes = laneBoxes(r);
   const H = chartHeight(r);
   ctx.clearRect(0, 0, cssWidth, H);
-  ctx.font = "9px ui-monospace, monospace";
+  // T26: colours from the theme tokens; spans take their file's subsystem colour.
+  const th = theme();
+  ctx.font = "9px " + font.mono;
   ctx.textBaseline = "middle";
   const onStack = new Set(r.stackAt(step));
   for (const lane of lanes) {
-    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    ctx.fillStyle = th.color["surface-hover"];
     ctx.fillRect(LABEL_W, lane.y, W, lane.h);
-    ctx.fillStyle = "#9aa";
+    ctx.fillStyle = th.color["text-muted"];
     ctx.fillText(lane.label, 2, lane.y + ROW_H / 2);
   }
   const laneY = new Map(lanes.map((l) => [l.pid, l.y]));
@@ -105,23 +110,22 @@ export function drawTimeline(
     const [a, b] = spanX(r, s, axis, W);
     const y = (laneY.get(s.pid) ?? 0) + s.depth * ROW_H;
     const past = s.step <= step;
-    const hue = hueOf(s.symbol ? fileOf(s.symbol) : null);
-    const sat = s.symbol ? 55 : 0;
-    ctx.fillStyle = onStack.has(s.step)
-      ? "#fff27a"
-      : `hsla(${hue},${sat}%,${past ? 52 : 30}%,${past ? 0.95 : 0.6})`;
+    const file = s.symbol ? fileOf(s.symbol) : null;
+    ctx.fillStyle = onStack.has(s.step) ? paletteHex(th.ramps.trace.beacon) : file ? subsystemCss(file, th) : th.color["text-muted"];
+    ctx.globalAlpha = onStack.has(s.step) || past ? 1 : 0.4; // later calls fade
     ctx.fillRect(LABEL_W + a, y + 1, Math.max(1, b - a - 1), ROW_H - 2);
+    ctx.globalAlpha = 1;
     if (b - a > 40) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(LABEL_W + a, y, b - a - 2, ROW_H);
       ctx.clip();
-      ctx.fillStyle = onStack.has(s.step) ? "#222" : "#eee";
+      ctx.fillStyle = th.name === "dark" || onStack.has(s.step) ? "#040617" : "#ffffff";
       ctx.fillText((s.symbol ? "" : "? ") + s.name, LABEL_W + a + 2, y + ROW_H / 2);
       ctx.restore();
     }
   }
   const cx = LABEL_W + stepX(r, step, axis, W);
-  ctx.fillStyle = "#ff5050";
+  ctx.fillStyle = paletteHex(th.ramps.trace.cursor);
   ctx.fillRect(Math.round(cx) - 1, 0, 2, H);
 }

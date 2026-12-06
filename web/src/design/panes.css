@@ -1,0 +1,76 @@
+/* Pane and overlay restyles (T26) that live outside the panes' own code, so the
+   panes' data logic is untouched. Scoped under .kc-shell, so the task demos keep
+   their original look. Values come only from tokens.css. */
+
+/* ---------- shared look for controls inside legends and panels ---------- */
+.kc-shell .kc-ovh-item button,
+.kc-shell .kc-ovh-item select,
+.kc-shell .kc-ovh-item input[type="file"]::file-selector-button {
+  min-height: 30px; padding: 0 var(--kc-space-4); font: var(--kc-weight-medium) var(--kc-fs-sm) / 1 var(--kc-font-ui);
+  color: var(--kc-text-primary); background: var(--kc-surface-sunken);
+  border: 1px solid var(--kc-border-subtle); border-radius: var(--kc-radius-sm); cursor: pointer;
+  transition: background var(--kc-dur-fast) var(--kc-ease-standard), border-color var(--kc-dur-fast) var(--kc-ease-standard);
+}
+.kc-shell .kc-ovh-item button:hover:not(:disabled), .kc-shell .kc-ovh-item select:hover:not(:disabled) {
+  border-color: var(--kc-border-strong); background: var(--kc-surface-hover);
+}
+.kc-shell .kc-ovh-item button:active:not(:disabled) { transform: scale(0.97); }
+.kc-shell .kc-ovh-item button:disabled, .kc-shell .kc-ovh-item select:disabled { opacity: 0.45; cursor: not-allowed; }
+.kc-shell .kc-ovh-item input[type="file"] { color: var(--kc-text-muted); font-size: var(--kc-fs-xs); }
+.kc-shell .kc-ovh-item label { display: inline-flex; align-items: center; gap: 4px; color: var(--kc-text-secondary); }
+.kc-shell .kc-ovh-item input[type="checkbox"] { accent-color: var(--kc-accent); width: 16px; height: 16px; }
+@media (pointer: coarse) {
+  .kc-shell .kc-ovh-item button, .kc-shell .kc-ovh-item select { min-height: var(--kc-touch); min-width: var(--kc-touch); }
+}
+
+/* ---------- T13 trace panel ---------- */
+.kc-shell .kc-t13-panel {
+  max-height: 40vh; overflow: auto; font: var(--kc-fs-xs) / 1.5 var(--kc-font-mono); color: var(--kc-text-primary);
+  padding: var(--kc-space-4) var(--kc-space-5);
+}
+.kc-shell .kc-t13-panel > div[style*="display:flex"] { gap: var(--kc-space-3) !important; }
+.kc-shell .kc-t13-banner {
+  background: var(--kc-danger-fill) !important; color: var(--kc-danger-fg) !important;
+  border-radius: var(--kc-radius-sm); padding: 2px var(--kc-space-4) !important;
+}
+.kc-shell .kc-t13-panel > div[style*="color:#9aa"] { color: var(--kc-text-muted) !important; }
+.kc-shell .kc-t13-panel canvas {
+  border-radius: var(--kc-radius-sm); background: var(--kc-surface-sunken); border: 1px solid var(--kc-border-subtle);
+}
+
+/* ---------- T21 initcalls panel ---------- */
+.kc-shell .kc-t21 {
+  pointer-events: auto; width: 540px; max-width: 100%; max-height: 50vh; padding: var(--kc-space-4) var(--kc-space-5);
+  font: var(--kc-fs-sm) / 1.4 var(--kc-font-ui); color: var(--kc-text-primary); white-space: normal;
+  background: var(--kc-surface-raised); border: 1px solid var(--kc-border-subtle); border-radius: var(--kc-radius-lg);
+  box-shadow: var(--kc-elev-2);
+}
+.kc-shell .kc-t21-title { font-weight: var(--kc-weight-semibold); color: var(--kc-accent-2-text); }
+.kc-shell .kc-t21-dim, .kc-shell .kc-t21-pos, .kc-shell .kc-t21-macro, .kc-shell .kc-t21-foot { color: var(--kc-text-muted); }
+.kc-shell .kc-t21-filter {
+  min-height: 30px; padding: 0 var(--kc-space-4); background: var(--kc-surface-sunken); color: var(--kc-text-primary);
+  border: 1px solid var(--kc-border-subtle); border-radius: var(--kc-radius-sm); font: var(--kc-fs-sm) var(--kc-font-ui);
+}
+.kc-shell .kc-t21-levels { gap: var(--kc-space-2); margin: var(--kc-space-3) 0; }
+.kc-shell .kc-t21-chip {
+  min-height: 26px; padding: 0 var(--kc-space-4); border-radius: var(--kc-radius-pill); font: var(--kc-weight-medium) var(--kc-fs-xs) var(--kc-font-mono);
+  color: var(--kc-text-secondary); background: var(--kc-surface-sunken); border: 1px solid var(--kc-border-subtle);
+}
+.kc-shell .kc-t21-chip:hover { color: var(--kc-text-primary); border-color: var(--kc-border-strong); }
+.kc-shell .kc-t21-chip.kc-on { color: var(--kc-accent-fg); background: var(--kc-accent); border-color: var(--kc-accent); }
+.kc-shell .kc-t21-list { font: var(--kc-fs-xs) / 1.6 var(--kc-font-mono); border-radius: var(--kc-radius-sm); }
+.kc-shell .kc-t21-lv { background: var(--kc-surface-overlay); color: var(--kc-accent-text); border-bottom: 1px solid var(--kc-border-subtle); }
+.kc-shell .kc-t21-row { border-radius: var(--kc-radius-xs); padding: 2px var(--kc-space-3); }
+.kc-shell .kc-t21-row:hover { background: var(--kc-surface-hover); }
+.kc-shell .kc-t21-row.kc-on { background: var(--kc-accent-soft); box-shadow: inset 3px 0 0 var(--kc-accent); }
+.kc-shell .kc-t21-fn.kc-unres { color: var(--kc-warn); }
+@media (pointer: coarse) {
+  .kc-shell .kc-t21-row { min-height: var(--kc-touch); align-items: center; }
+  .kc-shell .kc-t21-chip { min-height: var(--kc-touch); }
+}
+
+/* ---------- phone: panels inside the sheet are full width ---------- */
+.kc-shell[data-layout="phone"] .kc-t21,
+.kc-shell[data-layout="phone"] .kc-t13-panel,
+.kc-shell[data-layout="phone"] .kc-t15-panel { width: 100%; max-height: none; box-shadow: none; }
+.kc-shell[data-layout="phone"] .ds-legend { pointer-events: auto; box-shadow: none; backdrop-filter: none; background: var(--kc-surface-sunken); }

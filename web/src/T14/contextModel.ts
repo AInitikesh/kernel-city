@@ -1,5 +1,7 @@
 // Pure: context overlay document -> per-file summary and building colour.
 // Nothing here touches three.js or the DOM.
+import { refInt } from "../design/scene";
+import { theme } from "../design/theme";
 import type { ContextOverlay, SymbolId } from "../shared/contracts";
 
 export type Ctx = "may_sleep" | "atomic" | "mixed" | "unknown";
@@ -18,14 +20,14 @@ export interface FileContext {
   locks: number;
 }
 
-/** Colours (hex). Chosen to stay distinct from T4's district palette when dimmed. */
+/** Colours (hex) from the T26 tokens (ramps.context) of the theme in effect. */
 export const COLORS = {
-  may_sleep: 0x3d8bfd, // blue: can block
-  atomic: 0xf0553a,    // red-orange: must not block (called under a spinlock/RCU/irq-off)
-  mixed: 0xd946ef,     // magenta: both
-  locks: 0xe0b341,     // amber: takes locks, no context evidence
-  none: 0x2b303a,      // dim: no entries in the overlay
-} as const;
+  get may_sleep(): number { return refInt(theme().ramps.context.may_sleep); }, // blue: can block
+  get atomic(): number { return refInt(theme().ramps.context.atomic); },       // red-orange: must not block
+  get mixed(): number { return refInt(theme().ramps.context.mixed); },         // magenta: both
+  get locks(): number { return refInt(theme().ramps.context.locks); },         // amber: takes locks, no context evidence
+  get none(): number { return refInt(theme().ramps.context.none); },           // dim: no entries in the overlay
+};
 
 export const LABELS: Record<Ctx, string> = {
   may_sleep: "may sleep",
