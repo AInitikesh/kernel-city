@@ -82,10 +82,16 @@ def full_config_overlay(data: Path, arch: str, config: str) -> dict | None:
 
 
 # ------------------------------------------------------------------------ main
+# Whole documents of other contracts, packed as-is and loaded on demand (T22: drivers).
+DOC_NAMES = ("drivers",)
+
+
 def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict | None,
-            overlays: dict[str, dict], out: Path, target: int = SHARD_TARGET, src_index: dict | None = None) -> dict:
+            overlays: dict[str, dict], out: Path, target: int = SHARD_TARGET, src_index: dict | None = None,
+            docs: dict[str, dict] | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    for old in list(out.glob("sym/*.json.gz")) + list(out.glob("overlay/*.json.gz")):
+    for old in list(out.glob("sym/*.json.gz")) + list(out.glob("overlay/*.json.gz")) + \
+            [out / f"{n}.json.gz" for n in DOC_NAMES if (out / f"{n}.json.gz").exists()]:
         old.unlink()
     w = Writer(out)
     t0 = time.time()
@@ -141,6 +147,7 @@ def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict 
     for name, doc in overlays.items():
         ov_parts[name] = w.put(f"overlay/{name}.json.gz", doc)
         ov_parts[name]["overlay"] = doc.get("overlay")
+    doc_parts = {name: w.put(f"{name}.json.gz", doc) for name, doc in (docs or {}).items()}
 
     core.update({
         "format": K.FORMAT, "format_version": K.FORMAT_VERSION,
@@ -152,6 +159,8 @@ def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict 
         "parts": {"detail": detail_part, "kconfig": kconfig_part, "shards": shard_parts, "overlays": ov_parts, "src": src_index,
                   "symbols": sym_meta},
     })
+    if doc_parts:
+        core["parts"]["docs"] = doc_parts
     core_info = w.put("core.json.gz", core)
     log(f"core.json.gz {core_info['bytes'] / 1e6:.2f} MB gz ({core_info['raw_bytes'] / 1e6:.1f} MB raw)")
     return core
@@ -177,7 +186,7 @@ def read_part(out: Path, name: str):
 
 
 def verify(out: Path, tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict | None,
-           overlays: dict[str, dict]) -> list[str]:
+           overlays: dict[str, dict], docs: dict[str, dict] | None = None) -> list[str]:
     """Decode every part and compare with the input documents. Returns problems."""
     bad = []
     core = read_part(out, "core.json.gz")
@@ -242,6 +251,10 @@ def verify(out: Path, tree: dict, layout: dict, symbols_doc: dict | None, calls_
     for name, doc in overlays.items():
         if read_part(out, parts["overlays"][name]["file"]) != doc:
             bad.append(f"overlay {name} differs")
+    for name, doc in (docs or {}).items():
+        info = parts.get("docs", {}).get(name)
+        if info is None or read_part(out, info["file"]) != doc:
+            bad.append(f"document {name} differs")
     return bad
 
 
@@ -360,6 +373,7 @@ def main(argv=None) -> int:
                 name = doc["overlay"] if doc["overlay"] != "config" else \
                     f"config-{doc['build']['arch']}-{doc['build']['config']}"
                 overlays[name] = doc
+        docs = {n: load(sm / f"{n}.sample.json") for n in DOC_NAMES if (sm / f"{n}.sample.json").exists()}
     else:
         tree, layout = load(data / "tree.json"), load(data / "layout.json")
         symbols = load(data / "symbols.json") if (data / "symbols.json").exists() else None
@@ -371,9 +385,10 @@ def main(argv=None) -> int:
         for name in ("context", "churn"):
             if (data / f"{name}.json").exists():
                 overlays[name] = load(data / f"{name}.json")
+        docs = {n: load(data / f"{n}.json") for n in DOC_NAMES if (data / f"{n}.json").exists()}
 
     if a.verify:
-        bad = verify(out, tree, layout, symbols, calls, overlays)
+        bad = verify(out, tree, layout, symbols, calls, overlays, docs)
         for b in bad[:50]:
             log("FAIL " + b)
         log("verify: " + ("ok, every part decodes to its input document" if not bad else f"{len(bad)} problems"))
@@ -389,7 +404,7 @@ def main(argv=None) -> int:
             src_index = {"file": "src/index.json.gz", "bytes": len(raw), "raw_bytes": len(K.ungz(raw)),
                          "packs": len(idx["packs"]), "packs_bytes": sum(p["bytes"] for p in idx["packs"])}
             log("keeping existing source packs (rerun with --src to rebuild)")
-    package(tree, layout, symbols, calls, overlays, out, a.target, src_index)
+    package(tree, layout, symbols, calls, overlays, out, a.target, src_index, docs)
     return 0
 
 

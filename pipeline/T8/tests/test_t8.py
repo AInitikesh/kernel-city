@@ -148,7 +148,8 @@ def test_real_vfs_to_ext4(real):
 
 
 def test_real_indirect_edges_are_well_formed(real):
-    ind = [e for e in real["edges"] if e["kind"] == "indirect"]
+    # T8's own edges (T22 adds source "driver-model" indirect edges after T8)
+    ind = [e for e in real["edges"] if e["kind"] == "indirect" and e["source"] != "driver-model"]
     assert len(ind) > 10_000
     for e in ind:
         assert e["callee"] and e["confidence"] == "unconfirmed" and e["source"] == "initializer-scan"

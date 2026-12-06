@@ -58,6 +58,8 @@ export interface CorePack {
     kconfig: PartInfo | null;
     shards: ShardInfo[];
     overlays: Record<string, PartInfo & { overlay?: string }>;
+    /** Whole documents of other contracts, e.g. T22's drivers (absent in older packs). */
+    docs?: Record<string, PartInfo>;
     src: SrcIndexInfo | null;
     symbols: {
       symbols_header: Json;

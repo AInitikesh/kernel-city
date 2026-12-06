@@ -7,6 +7,7 @@
 //   pack.detail(docs.tree)                       // maintainers + kbuild, right after the first view
 //   await data.ensureAround(selection)           // symbols and calls for the selection's shards
 //   pack.overlay("context")                      // whole overlay documents, on demand
+//   pack.drivers()                               // T22's drivers document, on demand
 //
 // Every part is gzip. A host that serves it with Content-Encoding: gzip gets
 // decompressed by the browser; otherwise we inflate it with DecompressionStream.
@@ -15,6 +16,7 @@ import type {
   ChurnOverlay,
   ConfigOverlay,
   ContextOverlay,
+  DriversDoc,
   KconfigSymbol,
   OverlayDoc,
   TreeDoc,
@@ -228,6 +230,15 @@ export class Pack {
   }
   churnOverlay(): Promise<ChurnOverlay> {
     return this.overlay<ChurnOverlay>("churn");
+  }
+
+  /** T22's drivers document, or null if this pack has none. */
+  async drivers(): Promise<DriversDoc | null> {
+    const info = (await this.core()).parts.docs?.drivers;
+    if (!info) return null;
+    const doc = await this.json<DriversDoc>(info.file);
+    if (!isCompatible(doc, "drivers")) throw new Error("drivers: wrong contract or major version");
+    return doc;
   }
 
   /** Sum of bytes fetched so far (as received). */
