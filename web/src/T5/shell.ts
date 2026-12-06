@@ -792,8 +792,22 @@ export class Shell implements ShellContext {
   }
 
   private resizeScene(): void {
+    this.updateSafeTop();
     const r = this.el.slot.getBoundingClientRect();
     this.active?.resize(Math.round(r.width), Math.round(r.height));
+  }
+
+  /**
+   * Publish how much of the scene's top edge the floating overlay chips cover, as
+   * the CSS variable --kc-safe-top on the scene slot, so 2D scenes (the call graph)
+   * can keep their legend and headings below the chips. 0 on phones, where the
+   * chips live in the bottom sheet.
+   */
+  private updateSafeTop(): void {
+    const ov = this.el.overlays;
+    const px = ov.parentElement === this.el.slot && ov.childElementCount ? ov.offsetTop + ov.offsetHeight : 0;
+    const v = `${Math.ceil(px)}px`;
+    if (this.el.slot.style.getPropertyValue("--kc-safe-top") !== v) this.el.slot.style.setProperty("--kc-safe-top", v);
   }
 
   private bindResize(): void {
@@ -805,6 +819,7 @@ export class Shell implements ShellContext {
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(() => this.resizeScene());
       ro.observe(this.el.slot);
+      ro.observe(this.el.overlays); // chips wrap onto more rows as the scene narrows
       this.disposers.push(() => ro.disconnect());
     } else {
       const f = () => this.resizeScene();

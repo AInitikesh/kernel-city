@@ -53,6 +53,8 @@ function focusKey(f: Focus | null): string {
 
 export const NODE_W = 210;
 export const NODE_H = 20;
+/** CSS px reserved for the legend before it can be measured (3 lines + padding + gap). */
+const LEGEND_H = 72;
 const COL_GAP = 280;
 const ROW_GAP = 28;
 /** Graph colours from the T26 tokens of the theme in effect (read per draw, so a theme switch repaints). */
@@ -154,12 +156,18 @@ export class GraphScene implements SceneSlot {
     if (!this.canvas) return;
     this.dpr = Math.min(2, globalThis.devicePixelRatio || 1);
     const w = Math.max(1, Math.round(width * this.dpr)), h = Math.max(1, Math.round(height * this.dpr));
-    if (this.canvas.width === w && this.canvas.height === h) return;
+    // The shell calls resize when the overlay chips change height too (--kc-safe-top),
+    // so refit then even if the canvas size is unchanged.
+    const top = this.safeTop();
+    if (this.canvas.width === w && this.canvas.height === h && top === this.fittedTop) return;
     this.canvas.width = w;
     this.canvas.height = h;
     this.view = { ...this.view, w, h };
     this.fit(false);
   }
+
+  /** --kc-safe-top at the last fit. */
+  private fittedTop = -1;
 
   setLayout(): void {
     // The graph does not use the city layout.
@@ -175,7 +183,13 @@ export class GraphScene implements SceneSlot {
     // Centre the node for this file, if the graph has one.
     const n = this.graph?.nodes.find((n) => n.file === pick.path || n.id === pick.path);
     const p = n && this.lay?.pos.get(n.id);
-    if (p) this.animateTo({ ...this.view, cx: p.x, cz: p.y });
+    if (!p || !n) return;
+    // The graph's own focus node is its centre: fit the whole graph instead, so the
+    // column headings stay clear of the legend.
+    if (n.focus) { this.fit(true); return; }
+    // Otherwise centre the node in the area below the overlay chips and the legend.
+    const top = (this.safeTop() + this.legendHeight()) * this.dpr;
+    this.animateTo({ ...this.view, cx: p.x, cz: p.y - top / 2 / this.view.scale });
   }
 
   home(): void {
@@ -276,8 +290,12 @@ export class GraphScene implements SceneSlot {
       minX = Math.min(minX, p.x - NODE_W / 2); maxX = Math.max(maxX, p.x + NODE_W / 2);
       minY = Math.min(minY, p.y - NODE_H); maxY = Math.max(maxY, p.y + NODE_H);
     }
-    // Leave room for the legend (top) and column headings.
-    const to = fitRect({ minX, minZ: minY - 60, maxX, maxZ: maxY }, this.view.w, this.view.h, 0.04, 1.6 * this.dpr);
+    // Leave room for the column headings (world units) and, in screen space, for the
+    // overlay chips the shell floats over the scene plus the legend under them.
+    this.fittedTop = this.safeTop();
+    const top = (this.fittedTop + this.legendHeight()) * this.dpr;
+    const f = fitRect({ minX, minZ: minY - 60, maxX, maxZ: maxY }, this.view.w, Math.max(1, this.view.h - top), 0.04, 1.6 * this.dpr);
+    const to: View = { ...f, h: this.view.h, cz: f.cz - top / 2 / f.scale };
     if (animate) this.animateTo(to);
     else { this.view = to; this.invalidate(); }
   }
@@ -412,7 +430,18 @@ export class GraphScene implements SceneSlot {
     c.globalAlpha = 1;
   }
 
-  private drawLegend(c: CanvasRenderingContext2D, g: Graph): void {
+  /** CSS px of the scene's top edge covered by the shell's overlay chips (0 if none). */
+  private safeTop(): number {
+    const el = this.canvas?.parentElement;
+    if (!el || typeof getComputedStyle === "undefined") return 0;
+    return parseFloat(getComputedStyle(el).getPropertyValue("--kc-safe-top")) || 0;
+  }
+
+  /**
+   * The legend's lines, each wrapped at word boundaries to fit the canvas width
+   * (phones), with the original line index for colouring.
+   */
+  private legendLines(c: CanvasRenderingContext2D, g: Graph): { text: string; i: number }[] {
     const G = gc();
     const d = this.dpr;
     const f = g.focus;
@@ -423,12 +452,38 @@ export class GraphScene implements SceneSlot {
       "left: callers   right: callees   dashed: indirect, unconfirmed   = / - : hops",
     ];
     c.font = `${Math.round(11 * d)}px ${G.mono}`;
-    const w = Math.max(...lines.map((l) => c.measureText(l).width)) + 16 * d;
+    const maxW = Math.max(80 * d, this.view.w - 32 * d);
+    const out: { text: string; i: number }[] = [];
+    lines.forEach((line, i) => {
+      let cur = "";
+      for (const word of line.split(/(\s+)/)) {
+        const next = cur + word;
+        if (cur.trim() && c.measureText(next).width > maxW) { out.push({ text: cur.trimEnd(), i }); cur = word.trimStart(); }
+        else cur = next;
+      }
+      if (cur.trim()) out.push({ text: cur.trimEnd(), i });
+    });
+    return out;
+  }
+
+  /** CSS px the legend box takes, plus a gap below it. */
+  private legendHeight(): number {
+    const c = this.ctx2d;
+    if (!c || !this.graph) return LEGEND_H;
+    return this.legendLines(c, this.graph).length * 16 + 8 + 16;
+  }
+
+  private drawLegend(c: CanvasRenderingContext2D, g: Graph): void {
+    const G = gc();
+    const d = this.dpr;
+    const top = this.safeTop();
+    const lines = this.legendLines(c, g);
+    const w = Math.max(...lines.map((l) => c.measureText(l.text).width)) + 16 * d;
     c.fillStyle = G.legendBg;
-    c.fillRect(8 * d, 8 * d, w, (lines.length * 16 + 8) * d);
-    lines.forEach((l, i) => {
-      c.fillStyle = i === 0 ? G.focus : g.omittedNodes > 0 && i === 1 ? G.warn : G.text;
-      c.fillText(l, 16 * d, (20 + i * 16) * d);
+    c.fillRect(8 * d, (8 + top) * d, w, (lines.length * 16 + 8) * d);
+    lines.forEach((l, k) => {
+      c.fillStyle = l.i === 0 ? G.focus : g.omittedNodes > 0 && l.i === 1 ? G.warn : G.text;
+      c.fillText(l.text, 16 * d, (20 + top + k * 16) * d);
     });
   }
 
