@@ -140,6 +140,11 @@ def test_real_document_is_valid_and_clean():
 
 @pytest.mark.skipif(not (REAL.exists() and MAP.exists()), reason="needs data/initcalls.json and T2's System.map")
 def test_real_document_matches_system_map():
-    import demo
+    # Load T21's demo.py by path: a bare `import demo` can pick up another
+    # task's demo module already imported by the same pytest run.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("t21_demo", HERE.parent / "demo.py")
+    demo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(demo)
     doc = json.loads(REAL.read_text())
     assert demo.check_system_map(doc, MAP.read_text()) == []
