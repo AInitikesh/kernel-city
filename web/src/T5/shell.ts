@@ -1,7 +1,15 @@
 // The app shell: top bar, scene slot, inspector, optional side pane, status bar,
 // Ctrl+K palette, keyboard map and view links. Framework-free DOM.
 
+import "../design/tokens.css";
+import "../design/components.css";
 import "./shell.css";
+import "../design/panes.css";
+import logoSvg from "../design/brand/logo.svg?raw";
+import { icon, type IconName } from "../design/icons";
+import { BottomSheet } from "../design/sheet";
+import { currentTheme, onThemeChange, toggleTheme } from "../design/theme";
+import { layoutFor, subsystemOf, type LayoutName } from "../design/tokens";
 import type { DataIndex } from "./data";
 import { parentPath } from "./data";
 import { h, inspectorModel, renderInspector } from "./inspector";
@@ -93,6 +101,14 @@ export class Shell implements ShellContext {
     help: HTMLElement;
     helpBody: HTMLElement;
     toast: HTMLElement;
+    dock: HTMLElement;
+    dockTabs: HTMLElement;
+    layers: HTMLElement;
+    bottomViews: HTMLElement;
+    themeBtn: HTMLElement;
+    helpTitle: HTMLElement;
+    layersBtn: HTMLElement;
+    infoBtn: HTMLElement;
   };
 
   constructor(opts: ShellOptions) {
@@ -110,6 +126,7 @@ export class Shell implements ShellContext {
     if (opts.hash !== false) this.bindHash();
     this.renderViews();
     this.renderOverlays();
+    this.applyLayout();
     this.mountScene(this.store.get().view);
     this.renderAll();
     this.startStatsPoll();
@@ -203,41 +220,107 @@ export class Shell implements ShellContext {
     const root = h("div", "kc-shell");
     root.setAttribute("data-testid", "kc-shell");
 
-    const top = h("header", "kc-top");
-    const brand = h("div", "kc-brand");
-    brand.append(h("span", "kc-brand-name", "Kernel City"), h("span", "kc-brand-sub", "developer mode"));
+    // Top bar (T26): logo, crumbs, view tabs, search, theme, keyboard map; on phones
+    // it collapses to logo, search and menu (CSS), and the tabs move to the bottom bar.
+    const top = h("header", "kc-top ds-topbar");
+    const brand = h("a", "kc-brand");
+    brand.setAttribute("href", "#");
+    brand.setAttribute("aria-label", "Kernel City: show the whole city");
+    const mark = h("span", "kc-brand-mark");
+    mark.innerHTML = logoSvg; // static asset from web/src/design/brand
+    const words = h("span", "kc-brand-words");
+    words.append(h("span", "kc-brand-name", "Kernel City"), h("span", "kc-brand-sub", "developer mode"));
+    brand.append(mark, words);
+    brand.addEventListener("click", (e) => {
+      e.preventDefault();
+      this.select(null);
+      this.active?.home();
+    });
     const crumbs = h("nav", "kc-crumbs");
     crumbs.setAttribute("aria-label", "Selection path");
-    const views = h("div", "kc-views");
+    const views = h("div", "kc-views ds-seg");
     views.setAttribute("role", "tablist");
-    const overlays = h("div", "kc-overlays");
-    const searchBtn = h("button", "kc-search-btn");
-    searchBtn.append(h("span", "", "Search files, symbols, commands"), h("kbd", "", formatCombo("Ctrl+K")));
+    views.setAttribute("aria-label", "View");
+    const actions = h("div", "kc-top-actions");
+    const searchBtn = h("button", "kc-search-btn ds-btn ds-btn--outline");
+    searchBtn.setAttribute("aria-label", "Search files, symbols, commands");
+    searchBtn.append(icon("search", 18), h("span", "kc-search-label", "Search files, symbols, commands"), h("kbd", "", formatCombo("Ctrl+K")));
     searchBtn.addEventListener("click", () => this.openPalette(""));
-    const helpBtn = h("button", "kc-icon-btn", "?");
-    helpBtn.title = "Keyboard map (?)";
+    const themeBtn = h("button", "kc-theme-btn ds-icon-btn");
+    themeBtn.addEventListener("click", () => this.flipTheme());
+    const helpBtn = h("button", "kc-icon-btn kc-help-btn ds-icon-btn");
+    helpBtn.setAttribute("aria-label", "Keyboard map");
+    helpBtn.dataset.tip = "Keyboard map (?)";
+    helpBtn.dataset.tipPos = "end";
+    helpBtn.append(icon("keyboard"));
     helpBtn.addEventListener("click", () => this.store.set({ help: true }));
-    top.append(brand, crumbs, views, overlays, searchBtn, helpBtn);
+    const menuBtn = h("button", "kc-menu-btn ds-icon-btn");
+    menuBtn.setAttribute("aria-label", "Menu: every action");
+    menuBtn.append(icon("menu"));
+    menuBtn.addEventListener("click", () => this.store.set({ help: true }));
+    actions.append(searchBtn, themeBtn, helpBtn, menuBtn);
+    top.append(brand, crumbs, views, actions);
 
     const main = h("main", "kc-main");
     const slot = h("div", "kc-scene");
     slot.setAttribute("data-testid", "kc-scene");
+    // Overlay toggles: a floating chip bar over the scene (desktop, tablet), or the
+    // Layers tab of the bottom sheet (phone).
+    const overlays = h("div", "kc-overlays");
+    overlays.setAttribute("role", "group");
+    overlays.setAttribute("aria-label", "Overlays");
     // Overlay legends and panels (T18): over the scene, kept across view switches.
     const host = h("div", "kc-overlay-host");
     host.setAttribute("data-testid", "kc-overlay-host");
-    const pane = h("aside", "kc-pane");
+
+    // The dock: side panels on desktop/tablet (display: contents), a bottom sheet on phones.
+    const dock = h("div", "kc-dock");
+    dock.dataset.tab = "info";
+    const dockHead = h("div", "kc-dock-head");
+    const handle = h("button", "ds-sheet__handle kc-dock-handle");
+    const dockTabs = h("div", "kc-dock-tabs ds-seg");
+    dockTabs.setAttribute("role", "tablist");
+    dockTabs.setAttribute("aria-label", "Panel");
+    const dockClose = h("button", "ds-icon-btn ds-icon-btn--sm kc-dock-close");
+    dockClose.setAttribute("aria-label", "Close panel");
+    dockClose.append(icon("chevronDown", 18));
+    dockClose.addEventListener("click", () => this.sheet.set("closed"));
+    const dockRow = h("div", "kc-dock-row");
+    dockRow.append(dockTabs, dockClose);
+    dockHead.append(handle, dockRow);
+    const pane = h("aside", "kc-pane ds-panel");
     pane.hidden = true;
     const paneHead = h("header", "kc-pane-head");
-    const paneTitle = h("span", "", "");
-    const paneClose = h("button", "kc-icon-btn", "x");
-    paneClose.title = "Close pane";
+    const paneTitle = h("span", "kc-pane-title", "");
+    const paneClose = h("button", "kc-icon-btn ds-icon-btn ds-icon-btn--sm");
+    paneClose.setAttribute("aria-label", "Close pane");
+    paneClose.dataset.tip = "Close pane (Esc)";
+    paneClose.dataset.tipPos = "end";
+    paneClose.append(icon("close", 16));
     paneClose.addEventListener("click", () => this.store.set({ pane: null }));
     paneHead.append(paneTitle, paneClose);
     const paneBody = h("div", "kc-pane-body");
     pane.append(paneHead, paneBody);
-    const insp = h("aside", "kc-inspector");
+    const insp = h("aside", "kc-inspector ds-panel");
     insp.setAttribute("data-testid", "kc-inspector");
-    main.append(slot, pane, insp);
+    const layers = h("section", "kc-dock-layers");
+    layers.setAttribute("aria-label", "Overlays and legends");
+    dock.append(dockHead, pane, insp, layers);
+    main.append(slot, dock);
+
+    // Phone bottom bar: view tabs plus the panel buttons.
+    const bottom = h("nav", "kc-bottombar ds-bottombar");
+    bottom.setAttribute("aria-label", "Views and panels");
+    const bottomViews = h("div", "kc-bottom-views ds-seg");
+    bottomViews.setAttribute("role", "tablist");
+    bottomViews.setAttribute("aria-label", "View");
+    const layersBtn = h("button", "kc-bottom-btn ds-btn");
+    layersBtn.append(icon("layers"), h("span", "", "Layers"));
+    layersBtn.addEventListener("click", () => this.toggleDockTab("layers"));
+    const infoBtn = h("button", "kc-bottom-btn ds-btn");
+    infoBtn.append(icon("info"), h("span", "", "Details"));
+    infoBtn.addEventListener("click", () => this.toggleDockTab("info"));
+    bottom.append(bottomViews, layersBtn, infoBtn);
 
     const statusBar = h("footer", "kc-status");
     const status = {
@@ -249,17 +332,24 @@ export class Shell implements ShellContext {
     };
     statusBar.append(status.kernel, status.data, status.sel, status.hover, status.scene);
 
-    const palette = h("div", "kc-modal kc-palette");
+    const palette = h("div", "kc-modal kc-palette ds-scrim");
     palette.hidden = true;
     palette.setAttribute("role", "dialog");
+    palette.setAttribute("aria-modal", "true");
     palette.setAttribute("aria-label", "Command palette");
-    const pbox = h("div", "kc-modal-box");
-    const paletteInput = h("input", "kc-palette-input") as HTMLInputElement;
+    const pbox = h("div", "kc-modal-box ds-dialog");
+    const pfield = h("div", "kc-palette-field");
+    const paletteInput = h("input", "kc-palette-input ds-palette__input") as HTMLInputElement;
     paletteInput.placeholder = "Type a file, a symbol (@name), a directory (/path) or a command (>)";
     paletteInput.setAttribute("aria-label", "Search");
-    const paletteList = h("ul", "kc-palette-list");
+    paletteInput.setAttribute("enterkeyhint", "go");
+    paletteInput.autocomplete = "off";
+    paletteInput.spellcheck = false;
+    pfield.append(icon("search", 20), paletteInput);
+    const paletteList = h("ul", "kc-palette-list ds-palette__list");
     paletteList.setAttribute("role", "listbox");
-    pbox.append(paletteInput, paletteList);
+    paletteList.setAttribute("aria-label", "Results");
+    pbox.append(pfield, paletteList);
     palette.append(pbox);
     palette.addEventListener("mousedown", (e) => {
       if (e.target === palette) this.store.set({ palette: false });
@@ -267,27 +357,142 @@ export class Shell implements ShellContext {
     paletteInput.addEventListener("input", () => this.runSearch());
     paletteInput.addEventListener("keydown", (e) => this.paletteKey(e));
 
-    const help = h("div", "kc-modal kc-help");
+    const help = h("div", "kc-modal kc-help ds-scrim");
     help.hidden = true;
     help.setAttribute("role", "dialog");
+    help.setAttribute("aria-modal", "true");
     help.setAttribute("aria-label", "Keyboard map");
-    const hbox = h("div", "kc-modal-box");
-    const helpBody = h("div", "kc-help-body");
-    hbox.append(h("h2", "", "Keyboard map"), helpBody);
+    const hbox = h("div", "kc-modal-box ds-dialog");
+    const hhead = h("header", "ds-dialog__head");
+    const helpTitle = h("h2", "ds-dialog__title", "Keyboard map");
+    const helpClose = h("button", "ds-icon-btn ds-icon-btn--sm");
+    helpClose.setAttribute("aria-label", "Close");
+    helpClose.append(icon("close", 16));
+    helpClose.addEventListener("click", () => this.store.set({ help: false }));
+    hhead.append(helpTitle, helpClose);
+    const helpBody = h("div", "kc-help-body ds-dialog__body");
+    hbox.append(hhead, helpBody);
     help.append(hbox);
     help.addEventListener("mousedown", (e) => {
       if (e.target === help) this.store.set({ help: false });
     });
 
-    const toast = h("div", "kc-toast");
+    const toast = h("div", "kc-toast ds-toast");
+    toast.setAttribute("role", "status");
     toast.hidden = true;
 
-    root.append(top, main, statusBar, palette, help, toast);
+    root.append(top, main, bottom, statusBar, palette, help, toast);
     this.opts.root.replaceChildren(root);
     this.el = {
       root, crumbs, views, overlays, slot, host, pane, paneBody, paneTitle, insp, status,
       palette, paletteInput, paletteList, help, helpBody, toast,
+      dock, dockTabs, layers, bottomViews, themeBtn, helpTitle, layersBtn, infoBtn,
     };
+    this.sheet = new BottomSheet({
+      el: dock, handle, dragArea: dockHead,
+      avail: () => this.sheetAvail(),
+      onSnap: () => this.renderDockTabs(),
+    });
+    this.renderThemeButton();
+    this.disposers.push(onThemeChange(() => this.renderThemeButton()), () => this.sheet.dispose());
+  }
+
+  /* ---------- layout (T26): phone / tablet / desktop ---------- */
+
+  private layout: LayoutName = "desktop";
+  private dockTab: DockTab = "info";
+  private sheet!: BottomSheet;
+
+  /** Height the phone sheet may use: below the top bar, above the bottom bar. */
+  private sheetAvail(): number {
+    const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+    const top = this.el.root.querySelector(".kc-top")?.getBoundingClientRect().height ?? 52;
+    const bottom = this.el.root.querySelector(".kc-bottombar")?.getBoundingClientRect().height ?? 60;
+    return Math.max(160, vh - top - bottom - 8);
+  }
+
+  /** Re-evaluate the layout from the viewport width; move chips and legends to match. */
+  private applyLayout(): void {
+    const w = typeof window !== "undefined" ? window.innerWidth : 1280;
+    const next = layoutFor(w || 1280);
+    const changed = next !== this.layout || !this.el.root.dataset.layout;
+    this.layout = next;
+    this.el.root.dataset.layout = next;
+    const phone = next === "phone";
+    if (changed) {
+      if (phone) {
+        this.el.layers.append(this.el.overlays, this.el.host);
+        this.sheet.enable(true);
+        this.sheet.set(this.store.get().selection || this.store.get().pane ? "peek" : "closed");
+      } else {
+        this.sheet.enable(false);
+        this.el.slot.append(this.el.overlays, this.el.host);
+      }
+      this.renderDockTabs();
+      this.renderHelpTitle();
+      this.resizeScene();
+    } else if (phone) this.sheet.render();
+  }
+
+  /** Phone: show a dock tab; tapping the open tab again closes the sheet. */
+  private toggleDockTab(tab: DockTab): void {
+    if (this.dockTab === tab && this.sheet.snap !== "closed") {
+      this.sheet.set("closed");
+      return;
+    }
+    if (tab === "info" && !this.store.get().inspector) this.store.set({ inspector: true });
+    this.setDockTab(tab);
+    this.sheet.openAtLeast(tab === "info" && this.store.get().selection ? "peek" : "half");
+  }
+
+  private setDockTab(tab: DockTab): void {
+    if (tab === "pane" && !this.activePane) tab = "info";
+    this.dockTab = tab;
+    this.el.dock.dataset.tab = tab;
+    this.renderDockTabs();
+  }
+
+  private renderDockTabs(): void {
+    const tabs: [DockTab, string][] = [["info", "Details"]];
+    if (this.activePane) tabs.push(["pane", this.activePane.title]);
+    tabs.push(["layers", "Layers"]);
+    this.el.dockTabs.replaceChildren(
+      ...tabs.map(([id, label]) => {
+        const b = h("button", "ds-seg__item kc-dock-tab");
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", String(id === this.dockTab));
+        b.textContent = label;
+        b.addEventListener("click", () => {
+          this.setDockTab(id);
+          this.sheet.openAtLeast("half");
+        });
+        return b;
+      }),
+    );
+    const open = this.sheet?.snap !== "closed";
+    this.el.layersBtn.setAttribute("aria-pressed", String(open && this.dockTab === "layers"));
+    this.el.infoBtn.setAttribute("aria-pressed", String(open && this.dockTab !== "layers"));
+  }
+
+  private flipTheme(): void {
+    const t = toggleTheme();
+    this.toast(t === "dark" ? "Neon night (dark theme)" : "Bright daylight (light theme)");
+  }
+
+  private renderThemeButton(): void {
+    const dark = currentTheme() === "dark";
+    const b = this.el.themeBtn;
+    const label = dark ? "Switch to the light theme" : "Switch to the dark theme";
+    b.setAttribute("aria-label", label);
+    b.dataset.tip = label + " (Shift+L)";
+    b.dataset.tipPos = "end";
+    b.replaceChildren(icon(dark ? "sun" : "moon"));
+  }
+
+  private renderHelpTitle(): void {
+    const touch = this.layout === "phone" || (typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
+    this.el.helpTitle.textContent = touch ? "Actions" : "Keyboard map";
+    this.el.help.setAttribute("aria-label", touch ? "Actions" : "Keyboard map");
   }
 
   /* ---------- commands and keys ---------- */
@@ -323,6 +528,7 @@ export class Shell implements ShellContext {
     add({ id: "forward", title: "Forward", key: "Alt+ArrowRight", group: "Navigate", run: () => history.forward() });
     add({ id: "inspector", title: "Toggle inspector", key: "I", group: "Panels", run: () => this.store.set({ inspector: !st().inspector }) });
     add({ id: "copy-link", title: "Copy link to this view", key: "C", group: "Panels", run: () => this.copyLink() });
+    add({ id: "theme", title: "Switch dark / light theme", key: "Shift+L", group: "Panels", run: () => this.flipTheme() });
     for (const p of this.panes.values()) add(paneCommand(this, p));
     for (const o of this.overlays.values()) add(overlayCommand(this, o));
   }
@@ -362,6 +568,11 @@ export class Shell implements ShellContext {
       this.renderCrumbs();
       this.renderInspector();
       this.activePane?.show(s.selection);
+      // Phone: a new selection peeks the details sheet (T26).
+      if (this.layout === "phone" && s.selection && this.sheet.snap === "closed" && !s.palette) {
+        this.setDockTab(s.pane ? "pane" : "info");
+        this.sheet.set("peek");
+      }
     }
     if (s.inspector !== prev.inspector) {
       this.el.insp.hidden = !s.inspector;
@@ -385,7 +596,11 @@ export class Shell implements ShellContext {
     }
     if (s.help !== prev.help) {
       this.el.help.hidden = !s.help;
-      if (s.help) this.renderHelp();
+      if (s.help) {
+        this.renderHelpTitle();
+        this.renderHelp();
+        (this.el.help.querySelector(".kc-help-body button") as HTMLElement | null)?.focus?.({ preventScroll: true });
+      }
     }
     if (s.hover !== prev.hover || !sameSelection(s.selection, prev.selection)) this.renderStatus();
     this.writeHash(s, prev);
@@ -440,31 +655,49 @@ export class Shell implements ShellContext {
   }
 
   private renderInspector(): void {
-    renderInspector(this.el.insp, inspectorModel(this.store.get().selection, this.data), (sel) => this.select(sel, { focus: true }));
+    const sel = this.store.get().selection;
+    renderInspector(this.el.insp, inspectorModel(sel, this.data), (s) => this.select(s, { focus: true }));
+    // T26: the inspector header carries the subsystem colour of the selection.
+    const path = !sel ? "" : sel.kind === "symbol" ? this.data.symbol(sel.id)?.file ?? "" : sel.path;
+    if (path) {
+      const sub = subsystemOf(path);
+      this.el.insp.dataset.subsystem = sub;
+      this.el.insp.style.setProperty("--kc-insp-accent", `var(--kc-sub-${sub})`);
+    } else {
+      delete this.el.insp.dataset.subsystem;
+      this.el.insp.style.removeProperty("--kc-insp-accent");
+    }
   }
 
   private renderViews(): void {
     const cur = this.store.get().view;
-    this.el.views.replaceChildren();
-    (Object.keys(VIEW_LABELS) as ViewId[]).forEach((v, i) => {
-      const b = h("button", "kc-view-tab" + (v === cur ? " kc-on" : ""), VIEW_LABELS[v]) as HTMLButtonElement;
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", String(v === cur));
-      const has = this.scenes.has(v);
-      b.disabled = !has;
-      b.title = has ? `${VIEW_LABELS[v]} (${i + 1})` : `${VIEW_LABELS[v]}: not available yet`;
-      b.addEventListener("click", () => this.setView(v));
-      this.el.views.append(b);
-    });
+    for (const box of [this.el.views, this.el.bottomViews]) {
+      box.replaceChildren();
+      (Object.keys(VIEW_LABELS) as ViewId[]).forEach((v, i) => {
+        const b = h("button", "kc-view-tab ds-seg__item" + (v === cur ? " kc-on" : "")) as HTMLButtonElement;
+        b.append(icon(VIEW_ICONS[v], 16), h("span", "kc-view-label", VIEW_LABELS[v]));
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", String(v === cur));
+        const has = this.scenes.has(v);
+        b.disabled = !has;
+        b.setAttribute("aria-label", VIEW_LABELS[v]);
+        b.dataset.tip = has ? `${VIEW_LABELS[v]} (${i + 1})` : `${VIEW_LABELS[v]}: not available yet`;
+        b.addEventListener("click", () => this.setView(v));
+        box.append(b);
+      });
+    }
   }
 
   private renderOverlays(): void {
     const on = this.store.get().overlays;
     this.el.overlays.replaceChildren();
     for (const o of this.overlays.values()) {
-      const b = h("button", "kc-ov" + (on[o.id] ? " kc-on" : ""), o.label);
+      const b = h("button", "kc-ov ds-chip" + (on[o.id] ? " kc-on" : ""));
+      b.style.setProperty("--_c", OVERLAY_COLORS[o.id] ?? "var(--kc-accent)");
+      b.append(h("span", "ds-chip__dot"), h("span", "", o.label));
+      if (o.key) b.append(h("kbd", "ds-chip__key", formatCombo(o.key)));
       b.setAttribute("aria-pressed", String(!!on[o.id]));
-      if (o.key) b.title = `${o.label} (${formatCombo(o.key)})`;
+      if (o.key) b.setAttribute("aria-keyshortcuts", o.key);
       b.addEventListener("click", () => this.toggleOverlay(o.id));
       this.el.overlays.append(b);
     }
@@ -506,16 +739,22 @@ export class Shell implements ShellContext {
     }
     const body = this.el.helpBody;
     body.replaceChildren();
+    // Every shortcut is also a button (T26), so touch users can reach each action.
     for (const [g, cmds] of groups) {
       const sec = h("section", "kc-help-sec");
-      sec.append(h("h3", "", g));
-      const dl = h("dl", "");
+      sec.append(h("h3", "ds-section-title", g));
+      const list = h("div", "kc-help-list");
       for (const c of cmds) {
-        const dt = h("dt", "");
-        dt.append(h("kbd", "", formatCombo(c.key!)));
-        dl.append(dt, h("dd", c.enabled && !c.enabled() ? "kc-dim" : "", c.title));
+        const b = h("button", "kc-help-row ds-row") as HTMLButtonElement;
+        b.append(h("span", "ds-row__main", c.title), h("kbd", "", formatCombo(c.key!)));
+        b.disabled = !!(c.enabled && !c.enabled());
+        b.addEventListener("click", () => {
+          this.store.set({ help: false });
+          c.run();
+        });
+        list.append(b);
       }
-      sec.append(dl);
+      sec.append(list);
       body.append(sec);
     }
     const tip = h("p", "kc-help-tip", "In the palette: @name searches functions, /path searches files and directories, > lists commands.");
@@ -529,7 +768,8 @@ export class Shell implements ShellContext {
     if (!s) return;
     this.active = s;
     s.mount(this.el.slot);
-    this.el.slot.append(this.el.host); // after the scene's canvas, so it stays on top
+    // After the scene's canvas, so they stay on top. On phones both live in the sheet (T26).
+    if (this.layout !== "phone") this.el.slot.append(this.el.overlays, this.el.host);
     s.attach?.(this);
     this.resizeScene();
     s.setLayout(this.data.layout);
@@ -557,6 +797,11 @@ export class Shell implements ShellContext {
   }
 
   private bindResize(): void {
+    if (typeof window !== "undefined") {
+      const f = () => this.applyLayout();
+      window.addEventListener("resize", f);
+      this.disposers.push(() => window.removeEventListener("resize", f));
+    }
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(() => this.resizeScene());
       ro.observe(this.el.slot);
@@ -598,6 +843,11 @@ export class Shell implements ShellContext {
       p.mount(this.el.paneBody, this);
       p.show(this.store.get().selection);
     }
+    if (this.layout === "phone") {
+      this.setDockTab(p ? "pane" : "info");
+      if (p) this.sheet.openAtLeast("half");
+      else if (!this.store.get().selection) this.sheet.set("closed");
+    } else this.renderDockTabs();
     this.resizeScene();
   }
 
@@ -629,11 +879,11 @@ export class Shell implements ShellContext {
     const ul = this.el.paletteList;
     ul.replaceChildren();
     if (!this.paletteResults.length) {
-      ul.append(h("li", "kc-pal-empty", this.opts.symbolNames && !this.names ? "Loading symbol names..." : "No match in the loaded data."));
+      ul.append(h("li", "kc-pal-empty ds-empty", this.opts.symbolNames && !this.names ? "Loading symbol names..." : "No match in the loaded data."));
       return;
     }
     this.paletteResults.forEach((it, i) => {
-      const li = h("li", "kc-pal-item" + (i === this.paletteIdx ? " kc-on" : ""));
+      const li = h("li", "kc-pal-item ds-palette__item" + (i === this.paletteIdx ? " kc-on" : ""));
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === this.paletteIdx));
       li.append(h("span", "kc-pal-kind kc-k-" + it.kind, KIND_LABEL[it.kind]));
@@ -753,6 +1003,22 @@ export class Shell implements ShellContext {
 }
 
 const KIND_LABEL: Record<PaletteItem["kind"], string> = { file: "file", dir: "dir", symbol: "fn", command: "cmd" };
+
+/** Phone dock tabs (T26). */
+type DockTab = "info" | "pane" | "layers";
+
+const VIEW_ICONS: Record<ViewId, IconName> = { city: "city", map: "map", graph: "graph" };
+
+/** Chip colour per overlay: the token its legend uses, so the chip matches the scene. */
+const OVERLAY_COLORS: Record<string, string> = {
+  roads: "var(--kc-road-out)",
+  config: "var(--kc-warn)",
+  trace: "var(--kc-trace-current)",
+  context: "var(--kc-ctx-may-sleep)",
+  history: "var(--kc-churn-6)",
+  owners: "var(--kc-owner-section)",
+  initcalls: "var(--kc-accent-2)",
+};
 
 function describe(sel: Selection, data: DataIndex): string {
   if (!sel) return "";

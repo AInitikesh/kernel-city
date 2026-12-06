@@ -5,5 +5,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   server: { fs: { allow: [".."] } },
   publicDir: false,
+  // T26: build the design gallery (design.html) next to the app.
+  build: { rollupOptions: { input: { main: "index.html", design: "design.html" } } },
   test: { include: ["src/**/*.test.ts"] },
 } as never);

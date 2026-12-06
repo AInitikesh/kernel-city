@@ -2,13 +2,15 @@
 // arcs (or same-file loops) and RoadLayer draws them in two draw calls, solid
 // and dashed. Adds a marker that moves along the call being made and a beacon
 // over the building whose function is running. Never touches building colours.
+import { refInt } from "../design/scene";
+import { theme } from "../design/theme";
 import * as THREE from "three";
 import type { LayoutDoc } from "../shared/contracts";
 import { RoadLayer } from "../T10/roadLayer";
 import type { Road } from "../T10/roads";
 import { Router, type AnchorFn, type RoutedRoad } from "../T10/routing";
 
-export const BEACON_COLOR = 0xfff27a;
+export const BEACON_COLOR = 0xfff27a; // legacy; the layer uses the T26 token ramps.trace.beacon
 
 export class RouteLayer {
   readonly group = new THREE.Group();
@@ -24,11 +26,11 @@ export class RouteLayer {
   constructor() {
     this.group.name = "T13.trace";
     this.group.add(this.roads.group);
-    const mmat = new THREE.MeshBasicMaterial({ color: BEACON_COLOR, depthTest: false, transparent: true });
+    const mmat = new THREE.MeshBasicMaterial({ color: refInt(theme().ramps.trace.beacon), depthTest: false, transparent: true });
     this.marker = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), mmat);
     this.marker.name = "T13.marker";
     this.marker.renderOrder = 7;
-    const bmat = new THREE.MeshBasicMaterial({ color: BEACON_COLOR, transparent: true, opacity: 0.45, depthWrite: false });
+    const bmat = new THREE.MeshBasicMaterial({ color: refInt(theme().ramps.trace.beacon), transparent: true, opacity: 0.45, depthWrite: false });
     this.beacon = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 12, 1, true), bmat);
     this.beacon.name = "T13.beacon";
     this.beacon.renderOrder = 6;

@@ -6,6 +6,7 @@
 // the hovered building is previewed. "}" adds one hop, "{" goes back to one hop (T18 key map);
 // a new selection resets to one hop.
 
+import { onThemeChange } from "../design/theme";
 import { mountOverlayEl } from "../shared/overlayHost";
 import * as THREE from "three";
 import type { LayoutDoc } from "../shared/contracts";
@@ -92,6 +93,7 @@ export class RoadsOverlay implements OverlaySlot {
   private city: CityScene | null = null;
   private view: CityView | null = null;
   private offView: (() => void) | null = null;
+  private offTheme: (() => void) | null = null;
   private offStore: (() => void) | null = null;
   private offCmds: (() => void)[] = [];
   private legend: HTMLElement | null = null;
@@ -121,6 +123,8 @@ export class RoadsOverlay implements OverlaySlot {
     this.city = city;
     city.overlays.add(this.layer.group);
     this.offView = city.onView((v) => { this.view = v; this.mountLegend(v); this.rebuild(); });
+    this.offTheme?.();
+    this.offTheme = onThemeChange(() => this.rebuild()); // T26: road colours follow the theme
   }
 
   /** Change the hop count (clamped to 1..MAX_HOPS) and redraw. */

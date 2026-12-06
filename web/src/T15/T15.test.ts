@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { ChurnOverlay, LayoutDoc } from "../shared/contracts";
 import { MIN_HEIGHT } from "../T4/cityModel";
 import { apiWriter, easeInOutCubic, fastWriter, HeightAnimation, lerpHeights } from "./animator";
-import { AGE_BEFORE, AGE_NEW_HERE, AGE_UNKNOWN, COMMIT_BINS, commitColor, fileColor, legendRows } from "./colors";
+import { AGE, commitBins, commitColor, fileColor, legendRows } from "./colors";
 import { HistoryController } from "./controller";
 import { ghostMoves } from "./ghosts";
 import {
@@ -107,9 +107,9 @@ describe("tag layouts (SYNTHETIC, from T6's engine via pipeline/T15/synth_tags.p
 
 describe("colours", () => {
   it("commit bins are monotone and cover 0", () => {
-    expect(commitColor(0)).toBe(COMMIT_BINS[0]![1]);
-    expect(commitColor(5)).toBe(0x20868f);
-    expect(commitColor(10_000)).toBe(COMMIT_BINS[COMMIT_BINS.length - 1]![1]);
+    expect(commitColor(0)).toBe(commitBins()[0]![1]);
+    expect(commitColor(5)).toBe(commitBins()[3]![1]);
+    expect(commitColor(10_000)).toBe(commitBins()[commitBins().length - 1]![1]);
   });
 
   it("age mode distinguishes before / added / added-here / unknown", () => {
@@ -118,12 +118,12 @@ describe("colours", () => {
       { path: "b", commits: 2, first_tag: null, last_tag: "v1" },
       { path: "c", commits: 2, first_tag: null, last_tag: null },
     ]));
-    expect(fileColor("age", "b", c, null)).toBe(AGE_BEFORE);
-    expect(fileColor("age", "zzz", c, null)).toBe(AGE_BEFORE);
-    expect(fileColor("age", "c", c, null)).toBe(AGE_UNKNOWN);
-    expect(fileColor("age", "a", c, "v2")).toBe(AGE_NEW_HERE);
-    expect(fileColor("age", "a", c, "v3")).not.toBe(AGE_NEW_HERE);
-    expect(fileColor("commits", "zzz", c, null)).toBe(COMMIT_BINS[0]![1]);
+    expect(fileColor("age", "b", c, null)).toBe(AGE.before);
+    expect(fileColor("age", "zzz", c, null)).toBe(AGE.before);
+    expect(fileColor("age", "c", c, null)).toBe(AGE.unknown);
+    expect(fileColor("age", "a", c, "v2")).toBe(AGE.newHere);
+    expect(fileColor("age", "a", c, "v3")).not.toBe(AGE.newHere);
+    expect(fileColor("commits", "zzz", c, null)).toBe(commitBins()[0]![1]);
     expect(fileColor("none", "a", c, null)).toBeNull();
     expect(legendRows("age", c).some(([, l]) => /unknown/.test(l))).toBe(true);
   });
@@ -221,7 +221,7 @@ describe("controller on the real CityModel", () => {
     const added = layout.buildings.findIndex((b) => churn.byPath.get(b.path)?.first_tag === "v7.4-rc5");
     if (added >= 0) {
       c.setStep(0, false); // at v7.4-rc5 the file is new: white, and present
-      expect(v.model.getColor(added).getHex()).toBe(AGE_NEW_HERE);
+      expect(v.model.getColor(added).getHex()).toBe(AGE.newHere);
     }
     c.detach(true);
     before.forEach((hex, i) => expect(v.model.getColor(i).getHex()).toBe(hex));

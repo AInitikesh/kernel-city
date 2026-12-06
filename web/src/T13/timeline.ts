@@ -2,6 +2,9 @@
 // depth), with a cursor at the current step. The x axis is either steps (every
 // event the same width, so short calls stay visible) or time (µs).
 // Geometry is pure (tested); drawing uses Canvas 2D.
+import { subsystemCss } from "../design/scene";
+import { theme } from "../design/theme";
+import { font, paletteHex } from "../design/tokens";
 import type { Replay, Span } from "./replay";
 
 export type Axis = "steps" | "time";
@@ -71,16 +74,7 @@ export function stepAt(r: Replay, x: number, y: number, axis: Axis, width: numbe
   return r.stepAtTime((x / width) * r.duration);
 }
 
-const TOP_HUES: Record<string, number> = { fs: 28, mm: 140, block: 210, kernel: 280, drivers: 330, net: 180, arch: 50, lib: 100, include: 0 };
 
-function hueOf(file: string | null): number {
-  if (!file) return 0;
-  const top = file.split("/")[0]!;
-  if (top in TOP_HUES) return TOP_HUES[top]!;
-  let h = 0;
-  for (const c of top) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return h;
-}
 
 function drawSpan(
   ctx: CanvasRenderingContext2D, r: Replay, s: Span, axis: Axis, W: number, laneY: Map<number, number>,
@@ -88,28 +82,31 @@ function drawSpan(
 ): void {
   const [a, b] = spanX(r, s, axis, W);
   const y = (laneY.get(s.pid) ?? 0) + s.depth * ROW_H;
-  const hue = hueOf(s.symbol ? fileOf(s.symbol) : null);
-  const sat = s.symbol ? 55 : 0;
-  ctx.fillStyle = onStack ? "#fff27a" : `hsla(${hue},${sat}%,${past ? 52 : 30}%,${past ? 0.95 : 0.6})`;
+  const th = theme();
+  const file = s.symbol ? fileOf(s.symbol) : null;
+  ctx.fillStyle = onStack ? paletteHex(th.ramps.trace.beacon) : file ? subsystemCss(file, th) : th.color["text-muted"];
+  ctx.globalAlpha = onStack || past ? 1 : 0.4; // later calls fade
   ctx.fillRect(LABEL_W + a, y + 1, Math.max(1, b - a - 1), ROW_H - 2);
+  ctx.globalAlpha = 1;
   if (b - a > 40) {
     ctx.save();
     ctx.beginPath();
     ctx.rect(LABEL_W + a, y, b - a - 2, ROW_H);
     ctx.clip();
-    ctx.fillStyle = onStack ? "#222" : "#eee";
+    ctx.fillStyle = th.name === "dark" || onStack ? "#040617" : "#ffffff";
     ctx.fillText((s.symbol ? "" : "? ") + s.name, LABEL_W + a + 2, y + ROW_H / 2);
     ctx.restore();
   }
 }
 
 function drawLanes(ctx: CanvasRenderingContext2D, lanes: LaneBox[], W: number): void {
-  ctx.font = "9px ui-monospace, monospace";
+  const th = theme();
+  ctx.font = "9px " + font.mono;
   ctx.textBaseline = "middle";
   for (const lane of lanes) {
-    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    ctx.fillStyle = th.color["surface-hover"];
     ctx.fillRect(LABEL_W, lane.y, W, lane.h);
-    ctx.fillStyle = "#9aa";
+    ctx.fillStyle = th.color["text-muted"];
     ctx.fillText(lane.label, 2, lane.y + ROW_H / 2);
   }
 }
@@ -123,12 +120,14 @@ export function drawTimeline(
   const lanes = laneBoxes(r);
   const H = chartHeight(r);
   ctx.clearRect(0, 0, cssWidth, H);
+  // T26: colours from the theme tokens; spans take their file's subsystem colour.
+  const th = theme();
   drawLanes(ctx, lanes, W);
   const onStack = new Set(r.stackAt(step));
   const laneY = new Map(lanes.map((l) => [l.pid, l.y]));
   for (const s of r.spans) drawSpan(ctx, r, s, axis, W, laneY, s.step <= step, onStack.has(s.step), fileOf);
   const cx = LABEL_W + stepX(r, step, axis, W);
-  ctx.fillStyle = "#ff5050";
+  ctx.fillStyle = paletteHex(th.ramps.trace.cursor);
   ctx.fillRect(Math.round(cx) - 1, 0, 2, H);
 }
 
@@ -160,7 +159,8 @@ export class TimelineRenderer {
     const lanes = laneBoxes(r);
     const H = chartHeight(r);
     const laneY = new Map(lanes.map((l) => [l.pid, l.y]));
-    const key = `${axis}|${cssWidth}|${dpr}|${H}`;
+    const th = theme();
+    const key = `${axis}|${cssWidth}|${dpr}|${H}|${th.name}`;
     if (!this.layers || key !== this.key || this.rRef !== r) {
       const mk = (past: boolean) => {
         const c = this.layers?.[past ? "past" : "future"] ?? document.createElement("canvas");
@@ -186,13 +186,13 @@ export class TimelineRenderer {
     ctx.clip();
     ctx.drawImage(this.layers.past, 0, 0, cssWidth, H);
     ctx.restore();
-    ctx.font = "9px ui-monospace, monospace";
+    ctx.font = "9px " + font.mono;
     ctx.textBaseline = "middle";
     for (const st of r.stackAt(step)) {
       const s = r.spans[r.spanOfStep[st]!];
       if (s) drawSpan(ctx, r, s, axis, W, laneY, true, true, fileOf);
     }
-    ctx.fillStyle = "#ff5050";
+    ctx.fillStyle = paletteHex(th.ramps.trace.cursor);
     ctx.fillRect(Math.round(cx) - 1, 0, 2, H);
   }
 }

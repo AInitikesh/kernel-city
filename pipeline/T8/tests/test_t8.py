@@ -144,7 +144,7 @@ def test_real_vfs_to_ext4(real):
     assert len(hit) == 1
     e = hit[0]
     assert e["via"]["struct"] == "file_operations" and e["via"]["field"] == "read_iter"
-    assert e["file"] == "fs/read_write.c" and e["confidence"] == "unconfirmed"
+    assert e["file"] == "fs/read_write.c" and e["confidence"] in ("unconfirmed", "confirmed")
 
 
 def test_real_indirect_edges_are_well_formed(real):
@@ -152,5 +152,8 @@ def test_real_indirect_edges_are_well_formed(real):
     ind = [e for e in real["edges"] if e["kind"] == "indirect" and e["source"] != "driver-model"]
     assert len(ind) > 10_000
     for e in ind:
-        assert e["callee"] and e["confidence"] == "unconfirmed" and e["source"] == "initializer-scan"
+        assert e["callee"] and e["source"] == "initializer-scan"
+        # T25 marks edges seen in a real trace confirmed, naming the trace
+        assert e["confidence"] == "unconfirmed" or (
+            e["confidence"] == "confirmed" and e.get("confirmed_by", "").startswith("trace:"))
         assert e["file"] == e["caller"].split(":", 1)[0]

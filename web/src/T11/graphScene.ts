@@ -12,6 +12,10 @@ import type { SymbolId } from "../shared/contracts";
 import type { Focus } from "../T10/roads";
 import { buildGraph, graphSummary, layoutGraph, MAX_GRAPH_HOPS, type GEdge, type GNode, type Graph, type GraphLayout, type GraphSource } from "./graph";
 import type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
+import { font, hexInt, paletteHex } from "../design/tokens";
+import { intCss, mixInt, sceneCss } from "../design/scene";
+import { onThemeChange, theme } from "../design/theme";
+import { Pinch } from "../design/pinch";
 import { fitRect, lerpView, panBy, toScreen, toWorld, zoomAt, type View } from "./viewport";
 
 export type GraphSelection =
@@ -51,8 +55,20 @@ export const NODE_W = 210;
 export const NODE_H = 20;
 const COL_GAP = 280;
 const ROW_GAP = 28;
-const OUT = "#ff9e4a";
-const IN = "#4ad6ff";
+/** Graph colours from the T26 tokens of the theme in effect (read per draw, so a theme switch repaints). */
+function gc() {
+  const t = theme();
+  const sc = sceneCss(t);
+  const bg = hexInt(sc.background);
+  const out = paletteHex(t.ramps.roads.out), inn = paletteHex(t.ramps.roads.in);
+  return {
+    bg: sc.background, out, inn, dim: t.color["text-muted"], text: t.color["text-primary"],
+    focus: t.color["accent"], focusText: t.color["accent-fg"], sel: sc.selection,
+    callerFill: intCss(mixInt(bg, hexInt(inn), 0.22)), calleeFill: intCss(mixInt(bg, hexInt(out), 0.22)),
+    nodeFill: intCss(mixInt(bg, hexInt(t.color["text-muted"]), 0.18)),
+    legendBg: sc.labelBg, warn: t.color["warn"], mono: font.mono,
+  };
+}
 
 export interface GraphSceneOptions {
   /** Fixed context (demo/tests). Otherwise the shell's attach(). */
@@ -113,12 +129,18 @@ export class GraphScene implements SceneSlot {
     this.ctx2d = c.getContext("2d", { alpha: false });
     this.bindInput(c);
     if (this.ctx) this.bindContext();
+    this.offTheme?.();
+    this.offTheme = onThemeChange(() => this.invalidate()); // T26: colours are read per draw
     this.invalidate();
   }
+
+  private offTheme: (() => void) | null = null;
 
   unmount(): void {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
+    this.offTheme?.();
+    this.offTheme = null;
     this.detach();
     for (const f of this.cleanup) f();
     this.cleanup = [];
@@ -290,17 +312,18 @@ export class GraphScene implements SceneSlot {
   }
 
   private draw(): void {
+    const G = gc();
     const c = this.ctx2d;
     if (!c) return;
     const t0 = performance.now();
     const v = this.view, d = this.dpr;
-    c.fillStyle = "#11151c";
+    c.fillStyle = G.bg;
     c.fillRect(0, 0, v.w, v.h);
     const g = this.graph, lay = this.lay;
-    c.font = `${Math.round(12 * d)}px ui-monospace, Menlo, Consolas, monospace`;
+    c.font = `${Math.round(12 * d)}px ${G.mono}`;
     c.textBaseline = "middle";
     if (!g || !lay) {
-      c.fillStyle = "#8a93a3";
+      c.fillStyle = G.dim;
       const msg = !this.source()
         ? "Call graph: no call data loaded."
         : "Select a function, file or directory (Ctrl+K) to see its callers and callees.";
@@ -311,7 +334,7 @@ export class GraphScene implements SceneSlot {
     const byId = new Map(g.nodes.map((n) => [n.id, n]));
     const s = v.scale;
     // Column headings.
-    c.fillStyle = "#8a93a3";
+    c.fillStyle = G.dim;
     c.textAlign = "center";
     for (let col = lay.minCol; col <= lay.maxCol; col++) {
       const [sx, sy] = toScreen(v, col * COL_GAP, -lay.height / 2 - 30);
@@ -327,22 +350,22 @@ export class GraphScene implements SceneSlot {
     // Nodes.
     const fontPx = Math.max(6, 12 * s);
     const showText = fontPx >= 5;
-    c.font = `${fontPx.toFixed(1)}px ui-monospace, Menlo, Consolas, monospace`;
+    c.font = `${fontPx.toFixed(1)}px ${G.mono}`;
     for (const n of g.nodes) {
       const p = lay.pos.get(n.id)!;
       const [sx, sy] = toScreen(v, p.x - NODE_W / 2, p.y - NODE_H / 2);
       const w = NODE_W * s, h = NODE_H * s;
       if (sx > v.w || sy > v.h || sx + w < 0 || sy + h < 0) continue;
-      c.fillStyle = n.focus ? "#ffe08a" : n.col < 0 ? "#1d3440" : n.col > 0 ? "#40301d" : "#2a3240";
+      c.fillStyle = n.focus ? G.focus : n.col < 0 ? G.callerFill : n.col > 0 ? G.calleeFill : G.nodeFill;
       c.fillRect(sx, sy, w, h);
       const sel = this.isSelected(n);
       if (sel || n === this.hover) {
-        c.strokeStyle = "#ffffff";
+        c.strokeStyle = G.sel;
         c.lineWidth = (sel ? 2 : 1) * d;
         c.strokeRect(sx, sy, w, h);
       }
       if (showText) {
-        c.fillStyle = n.focus ? "#11151c" : "#d8dee9";
+        c.fillStyle = n.focus ? G.focusText : G.text;
         c.fillText(fitText(c, n.kind === "file" || n.label.endsWith(" [asm]") ? n.label : `${n.label}()`, w - 8 * s), sx + 4 * s, sy + h / 2);
       }
     }
@@ -360,11 +383,12 @@ export class GraphScene implements SceneSlot {
   }
 
   private drawEdge(c: CanvasRenderingContext2D, e: GEdge, byId: Map<string, GNode>, lay: GraphLayout): void {
+    const G = gc();
     const a = byId.get(e.from), b = byId.get(e.to);
     if (!a || !b) return;
     const pa = lay.pos.get(a.id)!, pb = lay.pos.get(b.id)!;
     const out = b.col > 0 || (a.col >= 0 && b.col >= 0);
-    c.strokeStyle = out ? OUT : IN;
+    c.strokeStyle = out ? G.out : G.inn;
     c.globalAlpha = Math.abs(a.col) > 1 || Math.abs(b.col) > 1 ? 0.45 : 0.85;
     c.setLineDash(e.kind === "indirect" && e.confidence === "unconfirmed" ? [6 * this.dpr, 4 * this.dpr] : []);
     c.beginPath();
@@ -389,6 +413,7 @@ export class GraphScene implements SceneSlot {
   }
 
   private drawLegend(c: CanvasRenderingContext2D, g: Graph): void {
+    const G = gc();
     const d = this.dpr;
     const f = g.focus;
     const title = f.kind === "symbol" ? `${f.id}` : `${f.kind} ${f.path || "(root)"}`;
@@ -397,12 +422,12 @@ export class GraphScene implements SceneSlot {
       graphSummary(g),
       "left: callers   right: callees   dashed: indirect, unconfirmed   = / - : hops",
     ];
-    c.font = `${Math.round(11 * d)}px ui-monospace, Menlo, Consolas, monospace`;
+    c.font = `${Math.round(11 * d)}px ${G.mono}`;
     const w = Math.max(...lines.map((l) => c.measureText(l).width)) + 16 * d;
-    c.fillStyle = "rgba(10,13,18,0.85)";
+    c.fillStyle = G.legendBg;
     c.fillRect(8 * d, 8 * d, w, (lines.length * 16 + 8) * d);
     lines.forEach((l, i) => {
-      c.fillStyle = i === 0 ? "#ffe08a" : g.omittedNodes > 0 && i === 1 ? "#ffb4a0" : "#d8dee9";
+      c.fillStyle = i === 0 ? G.focus : g.omittedNodes > 0 && i === 1 ? G.warn : G.text;
       c.fillText(l, 16 * d, (20 + i * 16) * d);
     });
   }
@@ -417,12 +442,21 @@ export class GraphScene implements SceneSlot {
       cv.addEventListener(type, fn as EventListener, o);
       this.cleanup.push(() => cv.removeEventListener(type, fn as EventListener, o));
     };
+    // T26 touch: two fingers pinch-zoom and pan.
+    const pinch = new Pinch(cv, {
+      zoom: (x, y, f) => { this.view = zoomAt(this.view, x * this.dpr, y * this.dpr, f, 0.02 * this.dpr, 4 * this.dpr); },
+      pan: (dx, dy) => { this.view = panBy(this.view, dx * this.dpr, dy * this.dpr); this.anim = null; this.invalidate(); },
+    });
     on("pointerdown", (e) => {
+      pinch.down(e);
+      if (pinch.active) { down = null; return; }
       if (e.button !== 0) return;
       down = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
       cv.setPointerCapture?.(e.pointerId);
     });
+    on("pointercancel", (e) => { pinch.up(e); down = null; });
     on("pointermove", (e) => {
+      if (pinch.move(e)) return;
       if (down && e.pointerId === down.id) {
         const dx = e.clientX - down.x, dy = e.clientY - down.y;
         if (!down.moved && Math.hypot(dx, dy) < 4) return;
@@ -444,6 +478,7 @@ export class GraphScene implements SceneSlot {
       }
     });
     on("pointerup", (e) => {
+      pinch.up(e);
       if (!down || e.pointerId !== down.id) return;
       const moved = down.moved;
       down = null;

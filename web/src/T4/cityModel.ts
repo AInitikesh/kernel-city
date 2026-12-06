@@ -7,13 +7,15 @@ import type { LayoutDoc } from "../shared/contracts";
 import { buildIndex, truncatePath, type CityIndex, type IndexOptions } from "./cityIndex";
 import { chunkProminence, distanceToBox, visibleCount, type LodParams } from "./lod";
 import { PickGrid, type PickHit, type Ray3 } from "./picking";
+import { mixInt, sceneInts, subsystemColor } from "../design/scene";
 
 export type ColorLike = THREE.ColorRepresentation;
 
 /** Minimum drawn height so zero-line files still show as a slab. */
 export const MIN_HEIGHT = 0.05;
 
-const PALETTE = [0x6b8fb8, 0xb88a6b, 0x7fa36f, 0xa9789f, 0xb3a35f, 0x5fa3a0, 0xa86a6a, 0x8a86bd, 0x9aa86a, 0x6a96a8];
+// Colours come from the T26 design tokens: one colour per subsystem (mm, fs, net,
+// drivers, ...), tuned per theme. applyTheme() repaints after a theme switch.
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -92,12 +94,8 @@ export class CityModel {
     this.material = new THREE.MeshLambertMaterial({ color: 0xffffff });
 
     this.baseColors = new Float32Array(ix.count * 3);
-    const c = new THREE.Color();
-    for (let i = 0; i < ix.count; i++) {
-      if (opts.baseColor) c.set(opts.baseColor(i, ix.paths[i]!));
-      else this.defaultColor(i, c);
-      this.baseColors[i * 3] = c.r; this.baseColors[i * 3 + 1] = c.g; this.baseColors[i * 3 + 2] = c.b;
-    }
+    this.baseOpt = opts.baseColor;
+    this.computeBaseColors();
 
     const buildings = new THREE.Group();
     buildings.name = "T4.buildings";
@@ -120,19 +118,19 @@ export class CityModel {
 
     this.hoverMarker = new THREE.Mesh(
       this.geometry,
-      new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.55, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: sceneInts().hover, transparent: true, opacity: 0.55, depthWrite: false }),
     );
     this.hoverMarker.name = "T4.hover";
     this.hoverMarker.visible = false;
     this.hoverMarker.renderOrder = 10;
     const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0));
-    this.selectMarker = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xffffff, depthTest: false }));
+    this.selectMarker = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: sceneInts().selection, depthTest: false }));
     this.selectMarker.name = "T4.selection";
     this.selectMarker.visible = false;
     this.selectMarker.renderOrder = 11;
 
     const plotEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1).translate(0.5, 0.5, 0.5));
-    this.districtMarker = new THREE.LineSegments(plotEdges, new THREE.LineBasicMaterial({ color: 0xffe08a, depthTest: false }));
+    this.districtMarker = new THREE.LineSegments(plotEdges, new THREE.LineBasicMaterial({ color: sceneInts().district, depthTest: false }));
     this.districtMarker.name = "T4.districtSelection";
     this.districtMarker.visible = false;
     this.districtMarker.renderOrder = 11;
@@ -188,13 +186,39 @@ export class CityModel {
     }
   }
 
-  /** Default colour: hue by top-level district, small lightness jitter per district. */
+  /** Default colour: the subsystem colour of the top-level district (T26 tokens), small lightness jitter per district. */
   defaultColor(i: number, out = new THREE.Color()): THREE.Color {
     const top = this.topDistrict(i);
-    out.set(PALETTE[hash(top) % PALETTE.length]!);
-    const jitter = ((hash(this.index.district[i]!) % 17) - 8) / 100;
+    out.set(subsystemColor(top));
+    const jitter = (((hash(this.index.district[i]!) % 17) - 8) / 8) * sceneInts().jitter;
     out.offsetHSL(0, 0, jitter);
     return out;
+  }
+
+  private baseOpt?: (index: number, path: string) => ColorLike;
+
+  private computeBaseColors(): void {
+    const ix = this.index;
+    const c = new THREE.Color();
+    for (let i = 0; i < ix.count; i++) {
+      if (this.baseOpt) c.set(this.baseOpt(i, ix.paths[i]!));
+      else this.defaultColor(i, c);
+      this.baseColors[i * 3] = c.r; this.baseColors[i * 3 + 1] = c.g; this.baseColors[i * 3 + 2] = c.b;
+    }
+  }
+
+  /**
+   * Repaint for the theme in effect (T26): base colours, plots and markers. Tint
+   * layers are recomposed on top, so overlays that read the theme repaint too.
+   */
+  applyTheme(): void {
+    this.computeBaseColors();
+    this.composeTints();
+    this.paintPlots(this.plots);
+    const s = sceneInts();
+    (this.hoverMarker.material as THREE.MeshBasicMaterial).color.setHex(s.hover);
+    (this.selectMarker.material as THREE.LineBasicMaterial).color.setHex(s.selection);
+    (this.districtMarker.material as THREE.LineBasicMaterial).color.setHex(s.district);
   }
 
   /** Building index for a path, or -1. */
@@ -398,18 +422,26 @@ export class CityModel {
     mesh.name = "T4.plots";
     mesh.count = ds.length;
     const m = new THREE.Matrix4();
-    const c = new THREE.Color();
     ds.forEach((d, k) => {
       const lift = 0.02 * d.depth; // nested plots sit slightly higher
       m.makeScale(d.w, 0.02 + lift, d.d).setPosition(d.x, lift, d.z);
       mesh.setMatrixAt(k, m);
-      c.setHSL(0.6, 0.08, 0.16 + 0.05 * Math.min(d.depth, 5));
-      mesh.setColorAt(k, c);
     });
+    this.paintPlots(mesh);
     mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingSphere();
     return mesh;
+  }
+
+  /** District plots: the theme's plot colour, stepping by depth (T26). */
+  private paintPlots(mesh: THREE.InstancedMesh): void {
+    const s = sceneInts();
+    const c = new THREE.Color();
+    this.layout.districts.forEach((d, k) => {
+      c.setHex(mixInt(s.plotFrom, s.plotTo, Math.min(d.depth, 5) / 5));
+      mesh.setColorAt(k, c);
+    });
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }
 
   dispose(): void {

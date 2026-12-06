@@ -17,10 +17,12 @@
 
 import * as THREE from "three";
 import type { ConfigStatus } from "./configIndex";
+import { refInt } from "../design/scene";
+import { theme } from "../design/theme";
 
-/** The colour fogged buildings are pulled towards (a cool grey near T4's 0x11151c background). */
-export const FOG_COLOR = 0x2a2f38;
-/** How far towards FOG_COLOR a not_built building goes (0 = unchanged, 1 = all fog). */
+/** The colour fogged buildings are pulled towards: ramps.config.fog of the T26 theme in effect (near the scene background). */
+export const FOG_COLOR = 0x2a2f38; // legacy constant (dark); fogged() reads the theme
+/** How far towards the fog colour a not_built building goes (0 = unchanged, 1 = all fog). */
 export const FOG_MIX = 0.8;
 
 /** The subset of T4's CityModel used here (so tests can use a plain object). */
@@ -33,8 +35,9 @@ export interface PaintModel {
 
 const fog = new THREE.Color(FOG_COLOR);
 
-/** Fogged version of a colour: desaturated, then mixed towards FOG_COLOR. */
-export function fogged(src: THREE.Color, out = new THREE.Color(), mix = FOG_MIX): THREE.Color {
+/** Fogged version of a colour: desaturated, then mixed towards the theme's fog colour. */
+export function fogged(src: THREE.Color, out = new THREE.Color(), mix = theme().ramps.config.mix): THREE.Color {
+  fog.setHex(refInt(theme().ramps.config.fog));
   const l = 0.2126 * src.r + 0.7152 * src.g + 0.0722 * src.b;
   return out.setRGB(l, l, l).lerp(src, 0.25).lerp(fog, mix);
 }

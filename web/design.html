@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Kernel City design system</title>
+    <link rel="icon" type="image/svg+xml" href="/src/design/brand/logo.svg" />
+    <script>
+      try { var t = localStorage.getItem("kc-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/src/design/tokens.css" />
+    <link rel="stylesheet" href="/src/design/components.css" />
+  </head>
+  <body>
+    <div id="gallery"></div>
+    <script type="module" src="/src/design/gallery.ts"></script>
+  </body>
+</html>

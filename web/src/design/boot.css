@@ -1,0 +1,33 @@
+/* Loading screen (T26), shown by index.html before any script runs; boot.ts removes
+   it once the shell is on screen, or shows the error if the app fails to start. */
+.kc-boot {
+  position: fixed; inset: 0; z-index: var(--kc-z-boot); display: grid; place-items: center;
+  background:
+    radial-gradient(60% 50% at 50% 38%, var(--kc-accent-soft), transparent 70%),
+    var(--kc-surface-base);
+  color: var(--kc-text-primary); font-family: var(--kc-font-ui);
+  transition: opacity var(--kc-dur-slow) var(--kc-ease-out), visibility 0s linear var(--kc-dur-slow);
+}
+.kc-boot.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.kc-boot__card { display: flex; flex-direction: column; align-items: center; gap: var(--kc-space-4); padding: var(--kc-space-8); text-align: center; }
+.kc-boot__city {
+  display: flex; align-items: flex-end; gap: 6px; height: 84px; width: 168px; padding-bottom: 6px;
+  border-bottom: 3px solid var(--kc-border-strong);
+}
+.kc-boot__city i {
+  flex: 1; height: var(--h); background: var(--c); border-radius: 4px 4px 1px 1px;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+  transform-origin: bottom; animation: kc-boot-rise 1.6s var(--kc-ease-standard) infinite alternate;
+}
+.kc-boot__city i:nth-child(2) { animation-delay: 0.15s; }
+.kc-boot__city i:nth-child(3) { animation-delay: 0.3s; }
+.kc-boot__city i:nth-child(4) { animation-delay: 0.45s; }
+.kc-boot__city i:nth-child(5) { animation-delay: 0.6s; }
+.kc-boot__city i:nth-child(6) { animation-delay: 0.75s; }
+.kc-boot__city i:nth-child(7) { animation-delay: 0.9s; }
+@keyframes kc-boot-rise { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .kc-boot__city i { animation: none; } }
+.kc-boot__name { font: var(--kc-weight-bold) var(--kc-fs-xxl) / 1.2 var(--kc-font-ui); letter-spacing: -0.02em; margin-top: var(--kc-space-3); }
+.kc-boot__msg { color: var(--kc-text-secondary); font-size: var(--kc-fs-md); max-width: 36rem; overflow-wrap: anywhere; }
+.kc-boot__msg.is-error { color: var(--kc-danger); }
+.kc-boot__sub { color: var(--kc-text-muted); font: var(--kc-fs-xs) var(--kc-font-mono); }

@@ -1,21 +1,26 @@
 // The history slider panel (DOM). Shared by the shell overlay and the demo.
 import { COLOR_MODES, hex, legendRows, type ColorMode } from "./colors";
 import type { ControllerState, HistoryController } from "./controller";
+import { onThemeChange } from "../design/theme";
 
+// T26: styled with the design tokens (web/src/design/tokens.css); fallbacks keep the demo readable without them.
 const CSS = `
 .kc-t15-panel { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5;
-  width: min(760px, calc(100% - 24px)); box-sizing: border-box; padding: 8px 12px 6px; border-radius: 8px;
-  background: rgba(12, 16, 22, 0.88); color: #d8dee9; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; }
-.kc-t15-row { display: flex; align-items: center; gap: 10px; }
+  width: min(760px, calc(100% - 24px)); box-sizing: border-box; padding: 10px 14px 8px; border-radius: var(--kc-radius-lg, 10px);
+  background: var(--kc-surface-glass, rgba(12, 16, 22, 0.88)); color: var(--kc-text-primary, #d8dee9);
+  border: 1px solid var(--kc-border-subtle, transparent); box-shadow: var(--kc-elev-2, none);
+  font: var(--kc-fs-xs, 12px)/1.5 var(--kc-font-mono, ui-monospace, monospace); }
+.kc-ovh-item.kc-t15-panel { position: relative; left: auto; bottom: auto; transform: none; width: 100%; }
+.kc-t15-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .kc-t15-row + .kc-t15-row { margin-top: 4px; }
-.kc-t15-panel button, .kc-t15-panel select { font: inherit; color: inherit; background: #222a36; border: 1px solid #3a4558; border-radius: 4px; padding: 1px 8px; }
-.kc-t15-panel input[type=range] { flex: 1; accent-color: #ffb454; }
-.kc-t15-tag { min-width: 15em; text-align: right; color: #ffe08a; }
-.kc-t15-ticks { display: flex; justify-content: space-between; color: #7d8899; font-size: 10px; margin: 0 4px; }
-.kc-t15-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; color: #aab4c3; }
-.kc-t15-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 2px; }
-.kc-t15-note { color: #7d8899; }
-.kc-t15-synth { color: #fff; background: #8a2f2f; padding: 0 6px; border-radius: 3px; font-weight: bold; }
+.kc-t15-panel input[type=range] { flex: 1; min-width: 160px; accent-color: var(--kc-accent, #ffb454); }
+.kc-t15-tag { min-width: 12em; text-align: right; color: var(--kc-accent-text, #ffe08a); font-weight: 600; }
+.kc-t15-ticks { display: flex; justify-content: space-between; color: var(--kc-text-muted, #7d8899); font-size: 10px; margin: 0 4px; }
+.kc-t15-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--kc-text-secondary, #aab4c3); }
+.kc-t15-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--kc-border-subtle, transparent); }
+.kc-t15-note { color: var(--kc-text-muted, #7d8899); }
+.kc-t15-synth { color: var(--kc-danger-fg, #fff); background: var(--kc-danger-fill, #8a2f2f); padding: 0 6px; border-radius: 3px; font-weight: bold; }
 `;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -53,8 +58,9 @@ export class HistoryPanel {
     this.play = el("button", undefined, "Play");
     this.play.title = "Play through the tags (Shift+Y)";
     this.play.onclick = () => ctl.togglePlay();
-    this.range = el("input");
+    this.range = el("input", "ds-slider");
     this.range.type = "range";
+    this.range.setAttribute("aria-label", "Tag");
     this.range.min = "0";
     this.range.max = String(Math.max(0, (h?.steps.length ?? 1) - 1));
     this.range.step = "1";
@@ -88,7 +94,9 @@ export class HistoryPanel {
     this.perf.dataset.extra = extraPerf;
 
     this.root.append(r1, this.ticks, r2, this.note, this.perf);
-    this.off = ctl.onChange((s) => this.update(s));
+    const offData = ctl.onChange((s) => this.update(s));
+    const offTheme = onThemeChange(() => this.update(ctl.state())); // T26: legend swatches follow the theme
+    this.off = () => { offData(); offTheme(); };
     this.update(ctl.state());
   }
 
