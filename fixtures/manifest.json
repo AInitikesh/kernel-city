@@ -126,5 +126,50 @@
   "mm/readahead.c:756: macro-defined function SYSCALL_DEFINE3(...)",
   "mm/readahead.c:762: macro-defined function COMPAT_SYSCALL_DEFINE4(...)"
  ],
- "regenerate": "pipeline/T0/fetch_kernel.sh $KERNEL_REPO && python3 pipeline/T0/cut_fixtures.py --repo $KERNEL_REPO"
+ "regenerate": "pipeline/T0/fetch_kernel.sh $KERNEL_REPO && python3 pipeline/T0/cut_fixtures.py --repo $KERNEL_REPO",
+ "vendored_asm": [
+  {
+   "path": "arch/arm64/kernel/head.S",
+   "blob": "d6ba3c0af811901595f13455dca38bd16890444e",
+   "lines": 522,
+   "bytes": 13027
+  },
+  {
+   "path": "arch/arm64/kernel/hyp-stub.S",
+   "blob": "37c6976e44a4c4e61b60fc8a77a5601c7ff2bf4a",
+   "lines": 260,
+   "bytes": 5971
+  },
+  {
+   "path": "arch/arm64/mm/proc.S",
+   "blob": "62e790a2a779c28c9fcbdd4bd1788564f748edaf",
+   "lines": 606,
+   "bytes": 14911
+  },
+  {
+   "path": "arch/arm64/kernel/vmlinux.lds.S",
+   "blob": "c95243a8b24ec06770b37fcee53ebca87dfca79d",
+   "lines": 446,
+   "bytes": 10773
+  },
+  {
+   "path": "arch/arm64/kernel/pi/map_kernel.c",
+   "blob": "f9338257adb7dccbf70b9c1879a92a3f1a80cc9a",
+   "lines": 290,
+   "bytes": 9183
+  },
+  {
+   "path": "init/main.c",
+   "blob": "f1478034505130b089069d6531ea0061cb278120",
+   "lines": 1776,
+   "bytes": 45414
+  },
+  {
+   "path": "arch/arm64/kernel/smp.c",
+   "blob": "014b163ce6584e0240d6fa7ef24e0f3a394bc410",
+   "lines": 1364,
+   "bytes": 34132
+  }
+ ],
+ "vendored_asm_note": "T23: files of the arm64 assembly entry path (and the C functions it reaches), verbatim at the pin, so check_refs checks T23's asm symbols in CI without data/. Not in tree.sample.json (outside the slice); pipeline/T23/fixtures/asm.*.sample.json refer to them. blob: the object id of the file at 28a2330."
 }

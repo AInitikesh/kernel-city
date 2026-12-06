@@ -22,14 +22,18 @@ def test_manifest_pinned():
     assert MANIFEST["kernel"]["commit"] == "28a23309c8e40d651faf4cc3cc9b71458a11b987"
 
 
-@pytest.mark.parametrize("entry", MANIFEST["vendored"], ids=lambda e: e["path"])
+# vendored_asm (T23): arm64 entry-path files outside the slice, so not in tree.sample.json
+VENDORED_ALL = MANIFEST["vendored"] + MANIFEST.get("vendored_asm", [])
+
+
+@pytest.mark.parametrize("entry", VENDORED_ALL, ids=lambda e: e["path"])
 def test_vendored_file_is_verbatim(entry):
     data = (FIX / "src" / entry["path"]).read_bytes()
     assert blob_id(data) == entry["blob"], "file differs from the git blob at the pinned commit"
 
 
 def test_no_unlisted_vendored_files():
-    listed = {e["path"] for e in MANIFEST["vendored"]}
+    listed = {e["path"] for e in VENDORED_ALL}
     present = {str(p.relative_to(FIX / "src")) for p in (FIX / "src").rglob("*") if p.is_file()}
     assert present == listed
 
