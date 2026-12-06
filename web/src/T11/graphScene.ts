@@ -15,6 +15,7 @@ import type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
 import { font, hexInt, paletteHex } from "../design/tokens";
 import { intCss, mixInt, sceneCss } from "../design/scene";
 import { onThemeChange, theme } from "../design/theme";
+import { Pinch } from "../design/pinch";
 import { fitRect, lerpView, panBy, toScreen, toWorld, zoomAt, type View } from "./viewport";
 
 export type GraphSelection =
@@ -430,12 +431,21 @@ export class GraphScene implements SceneSlot {
       cv.addEventListener(type, fn as EventListener, o);
       this.cleanup.push(() => cv.removeEventListener(type, fn as EventListener, o));
     };
+    // T26 touch: two fingers pinch-zoom and pan.
+    const pinch = new Pinch(cv, {
+      zoom: (x, y, f) => { this.view = zoomAt(this.view, x * this.dpr, y * this.dpr, f, 0.02 * this.dpr, 4 * this.dpr); },
+      pan: (dx, dy) => { this.view = panBy(this.view, dx * this.dpr, dy * this.dpr); this.anim = null; this.invalidate(); },
+    });
     on("pointerdown", (e) => {
+      pinch.down(e);
+      if (pinch.active) { down = null; return; }
       if (e.button !== 0) return;
       down = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
       cv.setPointerCapture?.(e.pointerId);
     });
+    on("pointercancel", (e) => { pinch.up(e); down = null; });
     on("pointermove", (e) => {
+      if (pinch.move(e)) return;
       if (down && e.pointerId === down.id) {
         const dx = e.clientX - down.x, dy = e.clientY - down.y;
         if (!down.moved && Math.hypot(dx, dy) < 4) return;
@@ -457,6 +467,7 @@ export class GraphScene implements SceneSlot {
       }
     });
     on("pointerup", (e) => {
+      pinch.up(e);
       if (!down || e.pointerId !== down.id) return;
       const moved = down.moved;
       down = null;

@@ -126,6 +126,8 @@ export class CityView {
     this.controls.dampingFactor = 0.12;
     this.controls.screenSpacePanning = false;
     this.controls.maxPolarAngle = Math.PI * 0.47;
+    // T26 touch: one finger orbits, two fingers pinch-zoom and pan.
+    this.controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
     this.controls.addEventListener("change", () => { this.invalidate(); this.emit("camera", this.camera); });
 
     this.model = new CityModel(layout, opts);
@@ -215,10 +217,20 @@ export class CityView {
       if (!this.downAt || e.button !== 0) return;
       const moved = Math.hypot(e.clientX - this.downAt.x, e.clientY - this.downAt.y);
       this.downAt = null;
-      if (moved > 4) return; // a drag, not a click
+      if (moved > (e.pointerType === "touch" ? 10 : 4)) return; // a drag, not a click (fingers wobble more)
       const p = this.pointerPickAt(e.clientX, e.clientY);
       this.emit("click", p);
       if (this.opts.selectOnClick !== false) this.select(p.file ? p.file.index : null);
+      // T26: double-tap flies to the building (touch browsers send no dblclick here).
+      if (e.pointerType === "touch") {
+        const now = e.timeStamp || performance.now();
+        const last = this.lastTap;
+        this.lastTap = { t: now, x: e.clientX, y: e.clientY };
+        if (last && now - last.t < 350 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 30) {
+          this.lastTap = null;
+          if (p.file) this.flyTo(p.file.index);
+        }
+      }
     });
     el.addEventListener("dblclick", (e) => {
       const hit = this.pickAt(e.clientX, e.clientY);
@@ -227,6 +239,7 @@ export class CityView {
   }
 
   private hoverDistrict = -1;
+  private lastTap: { t: number; x: number; y: number } | null = null;
 
   private setHover(i: number, k: number): void {
     if (i >= 0) k = -1;

@@ -5,6 +5,7 @@
 // focuses. It renders only when something changes (on-demand rAF).
 import type { LayoutDoc } from "../shared/contracts";
 import { onThemeChange } from "../design/theme";
+import { Pinch } from "../design/pinch";
 import { buildingAt, buildMapIndex, districtAt, rectOfPath, type MapIndex } from "./mapIndex";
 import { drawMap, drawOverview, overviewSize, Scratch, type Ctx2D, type FrameInfo, type Overview } from "./mapRenderer";
 import type { ScenePick, SceneSlot, SceneStats } from "../shared/scene";
@@ -255,6 +256,7 @@ export class MapScene implements SceneSlot {
 
   private bindInput(c: HTMLCanvasElement): void {
     let down: { x: number; y: number; moved: boolean; id: number } | null = null;
+    let lastTap: { t: number; x: number; y: number } | null = null;
     const css = (e: MouseEvent): [number, number] => {
       const r = c.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
@@ -263,12 +265,25 @@ export class MapScene implements SceneSlot {
       c.addEventListener(type, fn as EventListener, o);
       this.cleanup.push(() => c.removeEventListener(type, fn as EventListener, o));
     };
+    // T26 touch: two fingers pinch-zoom and pan (a pinch cancels the one-finger drag and pick).
+    const pinch = new Pinch(c, {
+      zoom: (x, y, f) => {
+        const minScale = this.ix ? fitRect(this.ix.bounds, this.view.w, this.view.h, 0.03).scale / 4 : 0;
+        this.view = zoomAt(this.view, x * this.dpr, y * this.dpr, f, minScale, 200 * this.dpr);
+        this.hasView = true;
+      },
+      pan: (dx, dy) => { this.view = panBy(this.view, dx * this.dpr, dy * this.dpr); this.anim = null; this.invalidate(); },
+    });
     on("pointerdown", (e) => {
+      pinch.down(e);
+      if (pinch.active) { down = null; return; }
       if (e.button !== 0) return;
       down = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
       c.setPointerCapture?.(e.pointerId);
     });
+    on("pointercancel", (e) => { pinch.up(e); down = null; });
     on("pointermove", (e) => {
+      if (pinch.move(e)) return;
       if (down && e.pointerId === down.id) {
         const dx = e.clientX - down.x, dy = e.clientY - down.y;
         if (!down.moved && Math.hypot(dx, dy) < 4) return;
@@ -289,6 +304,7 @@ export class MapScene implements SceneSlot {
       }
     });
     on("pointerup", (e) => {
+      pinch.up(e);
       if (!down || e.pointerId !== down.id) return;
       const moved = down.moved;
       down = null;
@@ -298,6 +314,12 @@ export class MapScene implements SceneSlot {
       const [x, y] = css(e);
       const p = this.pickAtCss(x, y);
       for (const cb of this.pickCbs) cb(p);
+      // T26: double-tap focuses, like double-click.
+      if (e.pointerType === "touch") {
+        const now = e.timeStamp || performance.now();
+        if (lastTap && now - lastTap.t < 350 && Math.hypot(x - lastTap.x, y - lastTap.y) < 30 && p) { this.focus(p); lastTap = null; }
+        else lastTap = { t: now, x, y };
+      }
     });
     on("pointerleave", () => {
       if (this.hov) {
