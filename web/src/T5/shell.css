@@ -231,3 +231,18 @@ a.kc-crumb[href]:hover { color: var(--kc-text-link); background: var(--kc-surfac
 .kc-shell[data-layout="phone"] .kc-palette .ds-dialog { height: 100%; }
 .kc-shell[data-layout="phone"] .kc-search-btn { border-color: transparent; background: transparent; color: var(--kc-text-secondary); }
 .kc-shell[data-layout="phone"] .kc-bottombar { min-height: 64px; }
+
+/* ---------- side panels (T24: Tours) ---------- */
+/* Desktop and tablet: a column at the start of the main area. Phone: a sheet tab. */
+.kc-side { width: 360px; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  border-right: 1px solid var(--kc-border-subtle); background: var(--kc-surface-raised); }
+.kc-shell[data-layout="tablet"] .kc-side { width: 300px; }
+/* With a side panel and a pane open, the inspector gives way (as on tablets). */
+.kc-main > .kc-side:not([hidden]) ~ .kc-dock > .kc-pane:not([hidden]) ~ .kc-inspector { display: none; }
+.kc-main > .kc-side:not([hidden]) ~ .kc-dock > .kc-pane { width: min(36vw, 560px); }
+.kc-side-btn[aria-pressed="true"] { background: var(--kc-surface-selected); border-color: var(--kc-accent); color: var(--kc-accent-text); }
+.kc-shell[data-layout="tablet"] .kc-side-label,
+.kc-shell[data-layout="phone"] .kc-side-label { display: none; }
+.kc-shell[data-layout="phone"] .kc-side-btn { width: 44px; min-height: 44px; padding: 0; justify-content: center; border-color: transparent; background: transparent; }
+.kc-shell[data-layout="phone"] .kc-dock > .kc-side { display: none; width: auto; flex: 1; min-height: 0; border-right: 0; background: transparent; }
+.kc-shell[data-layout="phone"] .kc-dock > .kc-side.kc-side--tab:not([hidden]) { display: flex; }

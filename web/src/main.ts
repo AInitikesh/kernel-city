@@ -32,6 +32,8 @@ type SlotModule = {
   createScenes?: () => Partial<Record<ViewId, SceneSlot>>;
   createPane?: () => PaneSlot;
   createOverlay?: () => OverlaySlot;
+  /** T24: called with the shell once it exists (side panels, link keys, commands). */
+  attachShell?: (shell: Shell) => void;
 };
 
 const slotModules = import.meta.glob<SlotModule>("./T*/slot.ts");
@@ -88,6 +90,7 @@ async function main(): Promise<void> {
   const scenes: Partial<Record<ViewId, SceneSlot>> = {};
   const panes: PaneSlot[] = [];
   const overlays: OverlaySlot[] = [];
+  const attachers: ((shell: Shell) => void)[] = [];
   for (const [path, load] of Object.entries(slotModules).sort()) {
     try {
       const m = await load();
@@ -104,6 +107,7 @@ async function main(): Promise<void> {
           tags: await loadTagLayouts().catch(() => []),
         })));
       else if (m.createOverlay) overlays.push(m.createOverlay());
+      if (m.attachShell) attachers.push(m.attachShell);
     } catch (err) {
       console.error(`slot ${path} failed to load`, err);
     }
@@ -128,6 +132,9 @@ async function main(): Promise<void> {
   const w = window as unknown as { kernelCity?: unknown; kernelCityApp?: AppState };
   w.kernelCity = shell;
   w.kernelCityApp = state;
+  for (const a of attachers) {
+    try { a(shell); } catch (err) { console.error("slot attach failed", err); }
+  }
   if (!pack || !sharded) return;
 
   // Re-render once per frame at most when shards arrive.
