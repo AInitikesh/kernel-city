@@ -219,7 +219,8 @@ export function siteTitle(m: SiteMark): string {
 /**
  * Where on a source line each call's callee name appears, so the pane can turn
  * it into a link. Only direct edges with a resolved callee; the name must be a
- * whole identifier followed by "(" (allowing spaces).
+ * whole identifier followed by "(" (allowing spaces), or for T23's objdump edges
+ * (assembly) a whole identifier, optionally with the __pi_ prefix.
  */
 export function calleeSpans(text: string, edges: readonly CallEdge[]): { start: number; end: number; edge: CallEdge }[] {
   const out: { start: number; end: number; edge: CallEdge }[] = [];
@@ -227,8 +228,12 @@ export function calleeSpans(text: string, edges: readonly CallEdge[]): { start: 
   for (const e of edges) {
     if (e.kind !== "direct" || !e.callee || seen.has(e.callee_name)) continue;
     seen.add(e.callee_name);
-    const re = new RegExp(`(?<![A-Za-z0-9_])${escapeRe(e.callee_name)}(?=\\s*\\()`, "g");
-    for (let m = re.exec(text); m; m = re.exec(text)) out.push({ start: m.index, end: m.index + e.callee_name.length, edge: e });
+    // T23: assembly branches spell the target without "(" (bl start_kernel), and position-
+    // independent code may spell it with the __pi_ prefix (bl __pi_early_map_kernel)
+    const re = e.source === "objdump"
+      ? new RegExp(`(?<![A-Za-z0-9_])(?:__pi_)?${escapeRe(e.callee_name)}(?![A-Za-z0-9_])`, "g")
+      : new RegExp(`(?<![A-Za-z0-9_])${escapeRe(e.callee_name)}(?=\\s*\\()`, "g");
+    for (let m = re.exec(text); m; m = re.exec(text)) out.push({ start: m.index, end: m.index + m[0].length, edge: e });
   }
   return out.sort((a, b) => a.start - b.start);
 }

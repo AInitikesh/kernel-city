@@ -15,7 +15,14 @@ import {
   type SourceProvider,
 } from "../source";
 
-const treeLines = new Map((tree as { files: { path: string; lines: number }[] }).files.map((f) => [f.path, f.lines]));
+import manifest from "../../../../fixtures/manifest.json";
+
+// T23 vendors the arm64 entry-path files (vendored_asm); they are outside the slice's tree sample.
+const vendoredAsm = (manifest as { vendored_asm?: { path: string; lines: number }[] }).vendored_asm ?? [];
+const treeLines = new Map([
+  ...(tree as { files: { path: string; lines: number }[] }).files.map((f): [string, number] => [f.path, f.lines]),
+  ...vendoredAsm.map((f): [string, number] => [f.path, f.lines]),
+]);
 
 describe("splitLines", () => {
   it("counts like wc -l", () => {
@@ -39,7 +46,7 @@ describe("fixtureProvider", () => {
   const p = fixtureProvider();
 
   it("serves exactly the vendored files", () => {
-    expect(fixturePaths().length).toBe(12);
+    expect(fixturePaths().length).toBe(12 + vendoredAsm.length);
     for (const path of fixturePaths()) expect(p.has(path)).toBe(true);
     expect(p.has("mm/slub.c")).toBe(false); // in the tree, not vendored
   });

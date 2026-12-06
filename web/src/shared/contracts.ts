@@ -12,7 +12,7 @@ export interface Kernel {
 }
 
 export interface GeneratedBy {
-  task: string; // "T0".."T19", "T2x" for wave-5 documents
+  task: string; // "T0", "T7", "T23", ...
   tool: string;
   provenance?: string;
   [extra: string]: unknown;
@@ -104,6 +104,8 @@ export interface KSymbol {
   exported: ExportMacro | null;
   kernel_doc?: boolean;
   signature?: string;
+  /** Absent means "c". "asm": defined in a .S file (T23). */
+  language?: "c" | "asm";
 }
 
 export interface SymbolsDoc extends Doc<"symbols"> {
@@ -123,8 +125,8 @@ export interface CallEdge {
   line: number;
   count?: number;
   via?: { struct?: string; field: string; table?: string; table_file?: string; table_line?: number };
-  /** "linker-section": T21 initcall edges; "driver-model": T22's per-driver probe dispatch (unconfirmed until a trace confirms it). */
-  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "linker-section" | "driver-model";
+  /** "linker-section": T21 initcall edges; "driver-model": T22's per-driver probe dispatch (unconfirmed until a trace confirms it); "objdump": T23 branches read from vmlinux. */
+  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "linker-section" | "driver-model" | "objdump";
   confirmed_by?: string;
 }
 

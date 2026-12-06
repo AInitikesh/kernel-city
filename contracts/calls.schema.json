@@ -45,7 +45,7 @@
       "required": ["task", "tool"],
       "additionalProperties": true,
       "properties": {
-        "task": { "type": "string", "pattern": "^T([0-9]|1[0-9])$" },
+        "task": { "description": "Task id, e.g. T7 or T23", "type": "string", "pattern": "^T[0-9]+$" },
         "tool": { "type": "string" },
         "provenance": { "type": "string" }
       }
@@ -84,8 +84,8 @@
           }
         },
         "source": {
-          "description": "linker-section: a call through a pointer the linker placed in an initcall array (T21); such edges are indirect and confirmed. driver-model: T22's per-driver probe dispatch (bus dispatcher -> each driver's probe/remove/shutdown), unconfirmed until a trace confirms it.",
-          "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex", "linker-section", "driver-model"]
+          "description": "linker-section: a call through a pointer the linker placed in an initcall array (T21); such edges are indirect and confirmed. driver-model: T22's per-driver probe dispatch (bus dispatcher -> each driver's probe/remove/shutdown), unconfirmed until a trace confirms it. objdump: a branch (bl, b, cbz/tbz, or br/blr through a resolved literal or adrp+add) read from the disassembled vmlinux, used for assembly callers (T23).",
+          "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex", "linker-section", "driver-model", "objdump"]
         },
         "confirmed_by": { "description": "For indirect edges confirmed later: e.g. a trace file name", "type": "string" }
       },

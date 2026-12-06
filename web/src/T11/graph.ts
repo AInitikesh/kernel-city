@@ -16,7 +16,7 @@ export const MAX_GRAPH_HOPS = 3;
 
 /** What the graph needs from the data. T5's DataIndex satisfies it. */
 export interface GraphSource extends CallSource {
-  symbol(id: SymbolId): { file: string; name?: string } | undefined;
+  symbol(id: SymbolId): { file: string; name?: string; language?: string } | undefined;
 }
 
 export interface GNode {
@@ -90,7 +90,12 @@ function functionGraph(data: GraphSource, id: SymbolId, h: number): Raw {
     const cur = nodes.get(sid);
     if (cur && Math.abs(cur.col) <= Math.abs(col)) return;
     if (cur) { cur.col = col; return; }
-    nodes.set(sid, { id: sid, kind: "function", label: nameOf(data, sid), file: fileOf(data, sid), col, weight: 0, focus: col === 0, row: 0 });
+    // T23: assembly symbols (head.S and friends) are marked, so the boot path reads as such
+    // The .S path also tells when the symbol's shard is not loaded yet.
+    const file = fileOf(data, sid);
+    const asm = data.symbol(sid)?.language === "asm" || file.endsWith(".S");
+    const label = nameOf(data, sid) + (asm ? " [asm]" : "");
+    nodes.set(sid, { id: sid, kind: "function", label, file, col, weight: 0, focus: col === 0, row: 0 });
   };
   add(id, 0);
   const seen = new Set<CallEdge>();

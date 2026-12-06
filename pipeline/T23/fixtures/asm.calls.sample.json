@@ -1,0 +1,462 @@
+{
+ "contract": "calls",
+ "schema_version": "1.1.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "build": {
+  "arch": "arm64",
+  "config": "defconfig",
+  "compiler": "Debian clang version 19.1.7 (3+b1) (LLVM=1)",
+  "extractor": "libclang"
+ },
+ "generated_by": {
+  "task": "T23",
+  "tool": "pipeline/T23/extract.py sample",
+  "provenance": "Sample of the T23 merge of data/symbols.json and data/calls.json: the T23 symbols and objdump edges whose files are vendored in fixtures/src (vendored_asm in fixtures/manifest.json), plus their C callees there (from T7)."
+ },
+ "edges": [
+  {
+   "caller": "arch/arm64/kernel/head.S:__enable_mmu",
+   "callee": "arch/arm64/kernel/head.S:__no_granule_support",
+   "callee_name": "__no_granule_support",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 462,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__primary_switch",
+   "callee": "arch/arm64/kernel/head.S:__enable_mmu",
+   "callee_name": "__enable_mmu",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 510,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__primary_switch",
+   "callee": "arch/arm64/kernel/head.S:__primary_switched",
+   "callee_name": "__primary_switched",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 519,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__primary_switch",
+   "callee": "arch/arm64/kernel/pi/map_kernel.c:early_map_kernel",
+   "callee_name": "early_map_kernel",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 517,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__primary_switched",
+   "callee": "arch/arm64/kernel/hyp-stub.S:finalise_el2",
+   "callee_name": "finalise_el2",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 243,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__primary_switched",
+   "callee": "arch/arm64/kernel/head.S:set_cpu_boot_mode_flag",
+   "callee_name": "set_cpu_boot_mode_flag",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 237,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__primary_switched",
+   "callee": "init/main.c:start_kernel",
+   "callee_name": "start_kernel",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 245,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__secondary_switched",
+   "callee": "arch/arm64/kernel/head.S:__secondary_too_slow",
+   "callee_name": "__secondary_too_slow",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 395,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__secondary_switched",
+   "callee": "arch/arm64/kernel/hyp-stub.S:finalise_el2",
+   "callee_name": "finalise_el2",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 386,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__secondary_switched",
+   "callee": "arch/arm64/kernel/smp.c:secondary_start_kernel",
+   "callee_name": "secondary_start_kernel",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 403,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:__secondary_switched",
+   "callee": "arch/arm64/kernel/head.S:set_cpu_boot_mode_flag",
+   "callee_name": "set_cpu_boot_mode_flag",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 383,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:primary_entry",
+   "callee": "arch/arm64/mm/proc.S:__cpu_setup",
+   "callee_name": "__cpu_setup",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 129,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:primary_entry",
+   "callee": "arch/arm64/kernel/head.S:__primary_switch",
+   "callee_name": "__primary_switch",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 130,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:primary_entry",
+   "callee": "arch/arm64/kernel/head.S:init_kernel_el",
+   "callee_name": "init_kernel_el",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 120,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:primary_entry",
+   "callee": "arch/arm64/kernel/head.S:preserve_boot_args",
+   "callee_name": "preserve_boot_args",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 87,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:primary_entry",
+   "callee": "arch/arm64/kernel/head.S:record_mmu_state",
+   "callee_name": "record_mmu_state",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 86,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_entry",
+   "callee": "arch/arm64/kernel/head.S:init_kernel_el",
+   "callee_name": "init_kernel_el",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 356,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_entry",
+   "callee": "arch/arm64/kernel/head.S:secondary_startup",
+   "callee_name": "secondary_startup",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 357,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_holding_pen",
+   "callee": "arch/arm64/kernel/head.S:init_kernel_el",
+   "callee_name": "init_kernel_el",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 338,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_holding_pen",
+   "callee": "arch/arm64/kernel/head.S:secondary_startup",
+   "callee_name": "secondary_startup",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 345,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_startup",
+   "callee": "arch/arm64/mm/proc.S:__cpu_setup",
+   "callee_name": "__cpu_setup",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 372,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_startup",
+   "callee": "arch/arm64/kernel/head.S:__enable_mmu",
+   "callee_name": "__enable_mmu",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 375,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/head.S:secondary_startup",
+   "callee": "arch/arm64/kernel/head.S:__secondary_switched",
+   "callee_name": "__secondary_switched",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 376,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__finalise_el2",
+   "callee": "arch/arm64/kernel/hyp-stub.S:enter_vhe",
+   "callee_name": "enter_vhe",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 159,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el1_error_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 38,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el1_fiq_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 37,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el1_irq_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 36,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el1_sync_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 40,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el2_error_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 28,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el2_fiq_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 27,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el2_irq_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 26,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": null,
+   "callee_name": "el2_sync_invalid",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 25,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:__hyp_stub_vectors",
+   "callee": "arch/arm64/kernel/hyp-stub.S:elx_sync",
+   "callee_name": "elx_sync",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 30,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/hyp-stub.S:elx_sync",
+   "callee": "arch/arm64/kernel/hyp-stub.S:__finalise_el2",
+   "callee_name": "__finalise_el2",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/hyp-stub.S",
+   "line": 55,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/pi/map_kernel.c:early_map_kernel",
+   "callee": "arch/arm64/kernel/pi/map_kernel.c:map_fdt",
+   "callee_name": "map_fdt",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/pi/map_kernel.c",
+   "line": 250,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/pi/map_kernel.c:early_map_kernel",
+   "callee": "arch/arm64/kernel/pi/map_kernel.c:map_kernel",
+   "callee_name": "map_kernel",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/pi/map_kernel.c",
+   "line": 289,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/pi/map_kernel.c:early_map_kernel",
+   "callee": "arch/arm64/kernel/pi/map_kernel.c:remap_idmap_for_lpa2",
+   "callee_name": "remap_idmap_for_lpa2",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/pi/map_kernel.c",
+   "line": 286,
+   "count": 1,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/pi/map_kernel.c:map_kernel",
+   "callee": "arch/arm64/mm/proc.S:idmap_cpu_replace_ttbr1",
+   "callee_name": "idmap_cpu_replace_ttbr1",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/pi/map_kernel.c",
+   "line": 99,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/pi/map_kernel.c:remap_idmap_for_lpa2",
+   "callee": "arch/arm64/kernel/pi/map_kernel.c:set_ttbr0_for_lpa2",
+   "callee_name": "set_ttbr0_for_lpa2",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/pi/map_kernel.c",
+   "line": 181,
+   "count": 2,
+   "source": "objdump"
+  },
+  {
+   "caller": "arch/arm64/kernel/vmlinux.lds.S:_text",
+   "callee": "arch/arm64/kernel/head.S:primary_entry",
+   "callee_name": "primary_entry",
+   "kind": "direct",
+   "confidence": "confirmed",
+   "file": "arch/arm64/kernel/head.S",
+   "line": 62,
+   "count": 1,
+   "source": "objdump"
+  }
+ ]
+}

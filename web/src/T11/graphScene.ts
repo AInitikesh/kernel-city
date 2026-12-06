@@ -334,7 +334,7 @@ export class GraphScene implements SceneSlot {
       }
       if (showText) {
         c.fillStyle = n.focus ? "#11151c" : "#d8dee9";
-        c.fillText(fitText(c, n.kind === "file" ? n.label : `${n.label}()`, w - 8 * s), sx + 4 * s, sy + h / 2);
+        c.fillText(fitText(c, n.kind === "file" || n.label.endsWith(" [asm]") ? n.label : `${n.label}()`, w - 8 * s), sx + 4 * s, sy + h / 2);
       }
     }
     this.drawLegend(c, g);

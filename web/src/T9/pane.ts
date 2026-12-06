@@ -263,7 +263,7 @@ export class SourcePane implements PaneSlot {
     if (!sym) return;
     const idx = this.index!;
     const top = div("kc9-doc-top");
-    const name = span("kc9-doc-name", sym.name + "()");
+    const name = span("kc9-doc-name", sym.name + (sym.language === "asm" ? "" : "()"));
     const where = span("kc9-dim", ` lines ${sym.start_line}-${sym.end_line}`);
     const tags: string[] = [];
     if (sym.static) tags.push("static");
@@ -468,7 +468,7 @@ export class SourcePane implements PaneSlot {
     fnbar.replaceChildren();
     const prev = button("[", "Previous function ([)", () => this.stepFunction(-1));
     const next = button("]", "Next function (])", () => this.stepFunction(1));
-    const label = fn ? span("kc9-link kc9-mono", fn.name + "()") : span("kc9-dim", "file scope");
+    const label = fn ? span("kc9-link kc9-mono", fn.name + (fn.language === "asm" ? "" : "()")) : span("kc9-dim", "file scope");
     if (fn) {
       label.title = `Select ${fn.id}`;
       label.addEventListener("click", () => this.ctx?.select({ kind: "symbol", id: fn.id }, { focus: false }));

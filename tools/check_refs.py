@@ -8,13 +8,15 @@ Documents under fixtures/samples/ are always checked against the sample tree and
 symbols. Other documents use data/tree.json and data/symbols.json if present, else
 the samples (source="auto").
 For symbols defined in a vendored file (fixtures/src/<path>), the name must also
-appear on the symbol's start..end lines of that file.
+appear on the symbol's start..end lines of that file: as "name(" for C, as a whole
+word for assembly symbols (language "asm": SYM_*_START(name), a label, or "name = .;").
 
 Front-end tasks can import known_paths() / known_symbols() from here in tests.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -61,6 +63,11 @@ def check_symbol_in_source(sym: dict) -> str | None:
         return None
     lines = src.read_text(errors="replace").split("\n")
     span = "\n".join(lines[sym["start_line"] - 1: sym["end_line"]])
+    if sym.get("language") == "asm":
+        # assembly: SYM_FUNC_START(name), a label or a linker-script assignment spells the name
+        if not re.search(r"(?<![A-Za-z0-9_])" + re.escape(sym["name"]) + r"(?![A-Za-z0-9_])", span):
+            return f"{sym['id']}: name not found in {sym['file']}:{sym['start_line']}-{sym['end_line']}"
+        return None
     if sym["name"] + "(" not in span.replace(" (", "("):
         return f"{sym['id']}: name not found in {sym['file']}:{sym['start_line']}-{sym['end_line']}"
     return None
