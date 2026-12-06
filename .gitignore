@@ -10,3 +10,6 @@ data/*
 !data/overlay/
 data/overlay/*
 !data/overlay/*.json
+
+# T19: background LAN server PID and log (make serve-lan-bg)
+.serve-lan/
