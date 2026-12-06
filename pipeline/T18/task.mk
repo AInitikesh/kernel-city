@@ -20,7 +20,9 @@ data-T18:
 	$(MAKE) data-T6
 	$(MAKE) symbols-T7
 	$(MAKE) indirect-T8
+	$(MAKE) drivers-T22
 	$(MAKE) asm-T23
+	$(MAKE) initcalls-T21
 	$(MAKE) context-T14
 	$(MAKE) package-src-T17
 
