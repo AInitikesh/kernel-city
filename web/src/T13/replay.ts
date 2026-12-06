@@ -289,6 +289,75 @@ export class Replay {
    * without an edge in calls.json stay "unconfirmed" (dashed).
    */
   roadsAt(step: number, opts: { future?: boolean } = {}): Road[] {
+    // T25: incremental. Calls are grouped once per (caller file, callee file, kind,
+    // confidence); each group keeps its call steps in order, so the taken/later
+    // split at a step is a binary search per group instead of a scan of every call
+    // (115k-event boot traces). roadsAtScan() is the reference implementation.
+    const future = opts.future ?? true;
+    const cur = this.calls[step] ?? null;
+    const curOk = !!(cur && cur.caller && cur.callee);
+    const out: Road[] = [];
+    let curRoad: Road | null = null;
+    for (const g of this.roadGroups()) {
+      const ub = upperBound(g.steps, step);
+      const hasCur = curOk && g.steps[ub - 1] === step;
+      const taken = ub - (hasCur ? 1 : 0);
+      const later = g.steps.length - ub;
+      if (taken > 0) {
+        const sample: CallEdge[] = [];
+        for (const [edge, steps] of g.edges) {
+          if (sample.length >= 4) break;
+          const first = steps[0]!;
+          if (first < step || (first === step && !hasCur) || (hasCur && steps.length > 1 && steps[1]! <= step)) sample.push(edge);
+        }
+        out.push({ from: g.from, to: g.to, kind: g.kind, confidence: g.confidence, dir: "out", hop: 1, edges: sample.length, calls: taken, sample, order: g.steps[0]! } as Road);
+      }
+      if (later > 0 && future) {
+        const cands: [number, CallEdge][] = [];
+        for (const [edge, steps] of g.edges) {
+          const i = upperBound(steps, step);
+          if (i < steps.length) cands.push([steps[i]!, edge]);
+        }
+        cands.sort((a, b) => a[0] - b[0]);
+        const sample = cands.slice(0, 4).map((c) => c[1]);
+        out.push({ from: g.from, to: g.to, kind: g.kind, confidence: g.confidence, dir: "out", hop: 3, edges: sample.length, calls: later, sample, order: g.steps[ub]! } as Road);
+      }
+      if (hasCur) {
+        const sample = cur!.edge ? [cur!.edge] : [];
+        curRoad = { from: g.from, to: g.to, kind: g.kind, confidence: g.confidence, dir: "in", hop: 1, edges: sample.length, calls: 1, sample };
+      }
+    }
+    // Same order as the scan: by hop, then most calls, then first appearance.
+    out.sort((a, b) => a.hop - b.hop || b.calls - a.calls || orderOf(a) - orderOf(b));
+    for (const r of out) delete (r as { order?: number }).order;
+    // Current call last, so it draws over the others.
+    if (curRoad) out.push(curRoad);
+    return out;
+  }
+
+  private groups: RoadGroup[] | null = null;
+  /** Calls grouped by road (built on first use). */
+  roadGroups(): RoadGroup[] {
+    if (this.groups) return this.groups;
+    const byKey = new Map<string, RoadGroup>();
+    for (const c of this.calls) {
+      if (!c || !c.caller || !c.callee) continue;
+      const from = this.data.symbol(c.caller)!.file;
+      const to = this.data.symbol(c.callee)!.file;
+      const { kind, confidence } = this.roadStyle(c.cls);
+      const key = `${from}\u0000${to}\u0000${kind}\u0000${confidence}`;
+      let g = byKey.get(key);
+      if (!g) byKey.set(key, (g = { from, to, kind, confidence, steps: [], edges: new Map() }));
+      g.steps.push(c.step);
+      if (c.edge) {
+        const l = g.edges.get(c.edge);
+        if (l) l.push(c.step); else g.edges.set(c.edge, [c.step]);
+      }
+    }
+    return (this.groups = [...byKey.values()]);
+  }
+
+  roadsAtScan(step: number, opts: { future?: boolean } = {}): Road[] {
     const future = opts.future ?? true;
     const cur = this.calls[step] ?? null;
     const byKey = new Map<string, Road>();
@@ -346,6 +415,31 @@ export class Replay {
       duration_us: this.duration,
     };
   }
+}
+
+/** Calls of one road (caller file, callee file, kind, confidence), in step order. */
+export interface RoadGroup {
+  from: string;
+  to: string;
+  kind: CallEdge["kind"];
+  confidence: CallEdge["confidence"];
+  steps: number[];
+  /** Distinct edges in order of first use, each with the steps that used it. */
+  edges: Map<CallEdge, number[]>;
+}
+
+/** Index of the first element > x in an ascending array. */
+export function upperBound(a: readonly number[], x: number): number {
+  let lo = 0, hi = a.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (a[mid]! <= x) lo = mid + 1; else hi = mid;
+  }
+  return lo;
+}
+
+function orderOf(r: Road): number {
+  return (r as { order?: number }).order ?? 0;
 }
 
 function firstStepOf(events: readonly TraceEvent[], pid: number): number {

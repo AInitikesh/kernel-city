@@ -23,6 +23,9 @@ import { createOverlay as trace } from "../T13/slot";
 import { createOverlay as context } from "../T14/slot";
 import { createOverlay as history } from "../T15/slot";
 import { createOverlay as owners } from "../T16/slot";
+import { InitcallsOverlay } from "../T21/overlay";
+import { DriversPane } from "../T22/pane";
+import type { DriversDoc, InitcallsDoc } from "../shared/contracts";
 
 const ROOT = join(__dirname, "../../..");
 const json = <T>(p: string): T => JSON.parse(readFileSync(join(ROOT, p), "utf8")) as T;
@@ -51,7 +54,10 @@ class FakeScene implements SceneSlot {
   onPick() { return () => {}; }
 }
 
-const overlays = (): OverlaySlot[] => [roads(), config(), trace(), context(), history(), owners()];
+// T25: T21's initcalls overlay and T22's Drivers pane, on their fixture samples.
+const initcalls = () => new InitcallsOverlay(async () => json<InitcallsDoc>("fixtures/samples/initcalls.sample.json"));
+const drivers = () => new DriversPane(async () => json<DriversDoc>("fixtures/samples/drivers.sample.json"));
+const overlays = (): OverlaySlot[] => [roads(), config(), trace(), context(), history(), owners(), initcalls()];
 let shell: Shell | null = null;
 afterEach(() => { shell?.destroy(); shell = null; location.hash = ""; });
 
@@ -60,7 +66,7 @@ function make(data: DataIndex = new DataIndex(docs()), opts: Partial<Parameters<
   document.body.append(root);
   const city = new FakeScene();
   const scenes: Partial<Record<ViewId, SceneSlot>> = { city, ...createScenes() };
-  shell = createShell({ root, data, scenes, panes: [createSourcePane()], overlays: overlays(), ...opts });
+  shell = createShell({ root, data, scenes, panes: [createSourcePane(), drivers()], overlays: overlays(), ...opts });
   return { shell, city, root };
 }
 
@@ -132,26 +138,35 @@ describe("T18 shell integration (happy-dom)", () => {
 
   it("no key is bound twice in any view, with every pane and overlay on", async () => {
     const { shell } = make();
-    shell.togglePane("source");
-    for (const o of ["roads", "config", "trace", "context", "history", "owners"]) shell.toggleOverlay(o);
-    await tick(10);
-    for (const view of ["city", "map", "graph"] as ViewId[]) {
-      shell.setView(view);
+    for (const o of ["roads", "config", "trace", "context", "history", "owners", "initcalls"]) shell.toggleOverlay(o);
+    // Only one pane is open at a time: check with the source pane, then with T22's Drivers pane.
+    for (const pane of ["source", "drivers"]) {
+      shell.togglePane(pane);
       await tick(10);
-      const seen = new Map<string, string>();
-      const dups: string[] = [];
-      for (const c of commands(shell)) {
-        if (!c.key) continue;
-        const k = formatCombo(c.key, false);
-        if (seen.has(k)) dups.push(`${view}: ${k} is ${seen.get(k)} and ${c.id}`);
-        else seen.set(k, c.id);
+      for (const view of ["city", "map", "graph"] as ViewId[]) {
+        shell.setView(view);
+        await tick(10);
+        const seen = new Map<string, string>();
+        const dups: string[] = [];
+        for (const c of commands(shell)) {
+          if (!c.key) continue;
+          const k = formatCombo(c.key, false);
+          if (seen.has(k)) dups.push(`${pane}/${view}: ${k} is ${seen.get(k)} and ${c.id}`);
+          else seen.set(k, c.id);
+        }
+        expect(dups).toEqual([]);
+        // The clashes T18 resolved stay resolved.
+        if (pane === "source") expect(seen.get("[")).toBe("src-prev-fn");
+        expect(seen.get(",")).toBe("trace-prev");
+        expect(seen.get("Shift+Left")).toBe("history-prev");
+        expect(seen.get("{")).toBe("roads-collapse");
+        // T21 (initcalls overlay) and T22 (Drivers pane) keys are in the map (T25).
+        expect(seen.get("N")).toBe("overlay-initcalls");
+        expect(seen.get("J")).toBe("initcalls-next");
+        expect(seen.get("K")).toBe("initcalls-prev");
+        expect(seen.get("V")).toBe("pane-drivers");
+        if (pane === "drivers") expect(seen.get("Shift+V")).toBe("drivers-graph");
       }
-      expect(dups).toEqual([]);
-      // The clashes T18 resolved stay resolved.
-      expect(seen.get("[")).toBe("src-prev-fn");
-      expect(seen.get(",")).toBe("trace-prev");
-      expect(seen.get("Shift+Left")).toBe("history-prev");
-      expect(seen.get("{")).toBe("roads-collapse");
     }
   });
 });

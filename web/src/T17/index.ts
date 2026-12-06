@@ -185,7 +185,19 @@ export class ShardedDataIndex extends DataIndex {
       list.sort((a, b) => a.ord - b.ord);
       this.inL.set(callee, list.map((x) => x.edge));
     }
+    // T25: edges confirmed at run time (confirmEdges) apply to shards loaded later.
+    for (const id of local) {
+      const o = this.outL.get(id);
+      if (o) this.applyConfirmed(o);
+      const i = this.inL.get(id);
+      if (i) this.applyConfirmed(i);
+    }
     this.done.add(sh.shard);
+    this.touch();
+  }
+
+  protected override edgeMaps(): Map<SymbolId, CallEdge[]>[] {
+    return [this.outL, this.inL];
   }
 }
 

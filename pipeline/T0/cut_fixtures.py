@@ -103,6 +103,18 @@ class Repo:
         return res
 
 
+def kept_manifest_keys(path: Path) -> dict:
+    """Manifest keys other tasks added that this script does not produce, kept as they
+    are when the manifest is rewritten: `vendored_asm` and `vendored_asm_note` (T23's
+    assembly files outside the slice; tests/test_fixtures.py checks them) and any
+    other `vendored_*` list. Without this, a rerun would drop the key while leaving
+    the files, and test_no_unlisted_vendored_files would fail (T23 request, done by T25)."""
+    if not path.exists():
+        return {}
+    old = json.loads(path.read_text())
+    return {k: v for k, v in old.items() if k.startswith("vendored_")}
+
+
 def git_blob_id(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
@@ -844,6 +856,7 @@ def main() -> int:
         "regenerate": "pipeline/T0/fetch_kernel.sh $KERNEL_REPO && "
                       "python3 pipeline/T0/cut_fixtures.py --repo $KERNEL_REPO",
     }
+    manifest.update(kept_manifest_keys(out / "manifest.json"))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
     print(f"slice: {len(files)} files, {manifest['slice_lines']} lines, {len(dirs)} dirs, "

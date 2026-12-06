@@ -73,6 +73,7 @@ export class GraphScene implements SceneSlot {
   private graph: Graph | null = null;
   private lay: GraphLayout | null = null;
   private key = "";
+  private viewKey = "";
   private view: View = { cx: 0, cz: 0, scale: 1, w: 1, h: 1 };
   private dpr = 1;
   private raf = 0;
@@ -226,16 +227,24 @@ export class GraphScene implements SceneSlot {
   /** Rebuild the graph if the focus or hops changed. */
   refresh(): void {
     const f = this.currentFocus();
-    const key = `${focusKey(f)}#${this.hops}#${this.source() ? 1 : 0}`;
+    const view = `${focusKey(f)}#${this.hops}#${this.source() ? 1 : 0}`;
+    // T25: the data generation (T17 shards, T21 initcall edges, trace-confirmed edges)
+    // is part of the key, so an open graph rebuilds when call data arrives. Only a
+    // new focus or hop count refits the camera.
+    const gen = (this.source() as { generation?: number } | null)?.generation ?? 0;
+    const key = `${view}#${gen}`;
     if (key === this.key) { this.invalidate(); return; }
+    const refit = view !== this.viewKey;
     this.key = key;
+    this.viewKey = view;
     const src = this.source();
     const t0 = performance.now();
     this.graph = f && src ? buildGraph(src, f, this.hops) : null;
     this.lay = this.graph ? layoutGraph(this.graph, COL_GAP, ROW_GAP) : null;
     this.buildMs = performance.now() - t0;
     this.hover = null;
-    this.fit(false);
+    if (refit) this.fit(false);
+    else this.invalidate();
   }
 
   private fit(animate: boolean): void {

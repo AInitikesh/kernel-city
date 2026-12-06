@@ -35,6 +35,7 @@ import {
   type DecodedShard,
   type DetailPack,
   type NamesPack,
+  type PackTraceInfo,
   type ShardPack,
   type SymbolName,
 } from "./decode";
@@ -211,6 +212,15 @@ export class Pack {
   /** Names of the overlay documents in the pack, e.g. ["churn", "config-arm64-defconfig", "context"]. */
   async overlayNames(): Promise<string[]> {
     return Object.keys((await this.core()).parts.overlays).sort();
+  }
+
+  /** Trace overlays in the pack (T20's captured boot traces), with what the core says about each. */
+  async traceOverlays(): Promise<{ name: string; bytes: number; info: PackTraceInfo }[]> {
+    const ov = (await this.core()).parts.overlays;
+    return Object.entries(ov)
+      .filter(([, p]) => p.overlay === "trace")
+      .map(([name, p]) => ({ name, bytes: p.bytes, info: p.trace ?? { name, synthetic: true, events: 0 } }))
+      .sort((a, b) => a.name.localeCompare(b.name));
   }
 
   /** A whole overlay document, checked against the overlay contract. */

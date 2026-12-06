@@ -82,6 +82,38 @@ function hueOf(file: string | null): number {
   return h;
 }
 
+function drawSpan(
+  ctx: CanvasRenderingContext2D, r: Replay, s: Span, axis: Axis, W: number, laneY: Map<number, number>,
+  past: boolean, onStack: boolean, fileOf: (sym: string) => string | null,
+): void {
+  const [a, b] = spanX(r, s, axis, W);
+  const y = (laneY.get(s.pid) ?? 0) + s.depth * ROW_H;
+  const hue = hueOf(s.symbol ? fileOf(s.symbol) : null);
+  const sat = s.symbol ? 55 : 0;
+  ctx.fillStyle = onStack ? "#fff27a" : `hsla(${hue},${sat}%,${past ? 52 : 30}%,${past ? 0.95 : 0.6})`;
+  ctx.fillRect(LABEL_W + a, y + 1, Math.max(1, b - a - 1), ROW_H - 2);
+  if (b - a > 40) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(LABEL_W + a, y, b - a - 2, ROW_H);
+    ctx.clip();
+    ctx.fillStyle = onStack ? "#222" : "#eee";
+    ctx.fillText((s.symbol ? "" : "? ") + s.name, LABEL_W + a + 2, y + ROW_H / 2);
+    ctx.restore();
+  }
+}
+
+function drawLanes(ctx: CanvasRenderingContext2D, lanes: LaneBox[], W: number): void {
+  ctx.font = "9px ui-monospace, monospace";
+  ctx.textBaseline = "middle";
+  for (const lane of lanes) {
+    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    ctx.fillRect(LABEL_W, lane.y, W, lane.h);
+    ctx.fillStyle = "#9aa";
+    ctx.fillText(lane.label, 2, lane.y + ROW_H / 2);
+  }
+}
+
 /** Draw the chart. `fileOf` maps a symbol to its file (for colour). */
 export function drawTimeline(
   ctx: CanvasRenderingContext2D, r: Replay, step: number, axis: Axis, cssWidth: number,
@@ -91,37 +123,76 @@ export function drawTimeline(
   const lanes = laneBoxes(r);
   const H = chartHeight(r);
   ctx.clearRect(0, 0, cssWidth, H);
-  ctx.font = "9px ui-monospace, monospace";
-  ctx.textBaseline = "middle";
+  drawLanes(ctx, lanes, W);
   const onStack = new Set(r.stackAt(step));
-  for (const lane of lanes) {
-    ctx.fillStyle = "rgba(255,255,255,0.04)";
-    ctx.fillRect(LABEL_W, lane.y, W, lane.h);
-    ctx.fillStyle = "#9aa";
-    ctx.fillText(lane.label, 2, lane.y + ROW_H / 2);
-  }
   const laneY = new Map(lanes.map((l) => [l.pid, l.y]));
-  for (const s of r.spans) {
-    const [a, b] = spanX(r, s, axis, W);
-    const y = (laneY.get(s.pid) ?? 0) + s.depth * ROW_H;
-    const past = s.step <= step;
-    const hue = hueOf(s.symbol ? fileOf(s.symbol) : null);
-    const sat = s.symbol ? 55 : 0;
-    ctx.fillStyle = onStack.has(s.step)
-      ? "#fff27a"
-      : `hsla(${hue},${sat}%,${past ? 52 : 30}%,${past ? 0.95 : 0.6})`;
-    ctx.fillRect(LABEL_W + a, y + 1, Math.max(1, b - a - 1), ROW_H - 2);
-    if (b - a > 40) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(LABEL_W + a, y, b - a - 2, ROW_H);
-      ctx.clip();
-      ctx.fillStyle = onStack.has(s.step) ? "#222" : "#eee";
-      ctx.fillText((s.symbol ? "" : "? ") + s.name, LABEL_W + a + 2, y + ROW_H / 2);
-      ctx.restore();
-    }
-  }
+  for (const s of r.spans) drawSpan(ctx, r, s, axis, W, laneY, s.step <= step, onStack.has(s.step), fileOf);
   const cx = LABEL_W + stepX(r, step, axis, W);
   ctx.fillStyle = "#ff5050";
   ctx.fillRect(Math.round(cx) - 1, 0, 2, H);
+}
+
+/** Above this many spans, TimelineRenderer draws from two cached layers. */
+export const CACHE_SPANS = 4000;
+
+/**
+ * T25: the timeline for large traces (a 115k-event boot trace took about 150 ms
+ * per redraw). Every span is drawn once into two offscreen layers, one in the
+ * "already run" style and one in the "later" style. Each redraw copies the later
+ * layer, the run layer clipped left of the cursor, then the few spans on the
+ * current stack and the cursor. Spans that straddle the cursor show both styles,
+ * split at it. Small traces are drawn exactly by drawTimeline.
+ */
+export class TimelineRenderer {
+  private key = "";
+  private layers: { past: HTMLCanvasElement; future: HTMLCanvasElement } | null = null;
+  private rRef: Replay | null = null;
+
+  draw(
+    ctx: CanvasRenderingContext2D, r: Replay, step: number, axis: Axis, cssWidth: number, dpr: number,
+    fileOf: (sym: string) => string | null,
+  ): void {
+    if (r.spans.length <= CACHE_SPANS || typeof document === "undefined") {
+      drawTimeline(ctx, r, step, axis, cssWidth, fileOf);
+      return;
+    }
+    const W = cssWidth - LABEL_W;
+    const lanes = laneBoxes(r);
+    const H = chartHeight(r);
+    const laneY = new Map(lanes.map((l) => [l.pid, l.y]));
+    const key = `${axis}|${cssWidth}|${dpr}|${H}`;
+    if (!this.layers || key !== this.key || this.rRef !== r) {
+      const mk = (past: boolean) => {
+        const c = this.layers?.[past ? "past" : "future"] ?? document.createElement("canvas");
+        c.width = Math.round(cssWidth * dpr);
+        c.height = Math.round(H * dpr);
+        const g = c.getContext("2d")!;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.clearRect(0, 0, cssWidth, H);
+        drawLanes(g, lanes, W);
+        for (const s of r.spans) drawSpan(g, r, s, axis, W, laneY, past, false, fileOf);
+        return c;
+      };
+      this.layers = { past: mk(true), future: mk(false) };
+      this.key = key;
+      this.rRef = r;
+    }
+    const cx = LABEL_W + stepX(r, step, axis, W);
+    ctx.clearRect(0, 0, cssWidth, H);
+    ctx.drawImage(this.layers.future, 0, 0, cssWidth, H);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, cx, H);
+    ctx.clip();
+    ctx.drawImage(this.layers.past, 0, 0, cssWidth, H);
+    ctx.restore();
+    ctx.font = "9px ui-monospace, monospace";
+    ctx.textBaseline = "middle";
+    for (const st of r.stackAt(step)) {
+      const s = r.spans[r.spanOfStep[st]!];
+      if (s) drawSpan(ctx, r, s, axis, W, laneY, true, true, fileOf);
+    }
+    ctx.fillStyle = "#ff5050";
+    ctx.fillRect(Math.round(cx) - 1, 0, 2, H);
+  }
 }

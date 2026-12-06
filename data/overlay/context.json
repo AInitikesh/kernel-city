@@ -17,8 +17,8 @@
    "symbols_extractor": "libclang"
   },
   "stats": {
-   "functions": 221914,
-   "functions_scanned": 221914,
+   "functions": 221964,
+   "functions_scanned": 221964,
    "entries": 51208,
    "context": {
     "atomic": 10602,

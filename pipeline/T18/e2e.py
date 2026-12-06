@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end tests of the built app in headless Chromium (T18).
+"""End-to-end tests of the built app in headless Chromium (T18; wave 5 checks by T25).
 
     make e2e-T18                 # vite build + vite preview on T18_PORT + this script
     python3 pipeline/T18/e2e.py --url http://127.0.0.1:5219/
@@ -114,6 +114,9 @@ def run(url: str, headed: bool) -> int:
         check("map view mounts", bool(m))
         page.keyboard.press("1")
 
+        # 9. Wave 5 data (T25): asm entry, initcalls, drivers, the real boot trace, confirmed edges.
+        wave5(page, base)
+
         # 7. Invented names are not displayed.
         page.goto(base + "#file=mm/invented_by_nobody.c")
         wait(page, "window.kernelCityApp")
@@ -132,6 +135,97 @@ def run(url: str, headed: bool) -> int:
     failed = [r for r in results if not r[1]]
     print(f"\n{len(results) - len(failed)}/{len(results)} e2e checks passed")
     return 1 if failed else 0
+
+
+def sel_is(page, sym: str, timeout: float = 30):
+    return wait(page, f"(() => {{ const s = window.kernelCity.store.get().selection; return s && s.id === {json.dumps(sym)} }})()", timeout)
+
+
+def wave5(page, base: str) -> None:
+    """T25: the wave 5 data is usable in the app (T20 trace, T21 initcalls, T22 drivers, T23 asm)."""
+    # T23: start_kernel's caller is the assembly __primary_switched (head.S).
+    page.goto(base + "#view=graph&sym=init/main.c:start_kernel")
+    sel_is(page, "init/main.c:start_kernel")
+    wait(page, IDLE)
+    callers = page.evaluate("window.kernelCityApp.data.callers('init/main.c:start_kernel').map(e => e.caller)")
+    nodes = wait(page, "(() => { const g = window.kernelCity.scene().getGraph && window.kernelCity.scene().getGraph(); "
+                       "return g && g.nodes.some(n => n.id === 'arch/arm64/kernel/head.S:__primary_switched') && g.nodes.length })()", 20)
+    insp = page.text_content('[data-testid="kc-inspector"]') or ""
+    check("start_kernel has the asm caller __primary_switched (graph and inspector)",
+          "arch/arm64/kernel/head.S:__primary_switched" in callers and bool(nodes) and "__primary_switched" in insp,
+          f"callers {callers}, {nodes} graph nodes")
+
+    # T21: initcall edges are installed at startup (no overlay), and the overlay lists 1,947 entries.
+    page.goto(base + "#view=graph&sym=init/main.c:do_one_initcall")
+    sel_is(page, "init/main.c:do_one_initcall")
+    wait(page, IDLE)
+    # 1,940 run from do_one_initcall (early, levels 0-7) and 7 from console_init (T21).
+    n = wait(page, "(() => { const d = window.kernelCityApp.data; const k = id => d.callees(id)"
+                   ".filter(e => e.source === 'linker-section').length; "
+                   "const n = k('init/main.c:do_one_initcall') + k('kernel/printk/printk.c:console_init'); "
+                   "return n >= 1947 ? n : 0 })()", 30)
+    on = page.evaluate("[...document.querySelectorAll('[data-testid=kc-initcalls]')].length")
+    g = wait(page, "(() => { const g = window.kernelCity.scene().getGraph(); return g && g.nodes.length > 20 ? g.nodes.length : 0 })()", 20)
+    check("initcall edges are in the call data at startup; the open graph expands do_one_initcall",
+          n == 1947 and on == 0 and bool(g), f"{n} linker-section edges (do_one_initcall + console_init), overlay panels {on}, {g} graph nodes")
+    page.keyboard.press("n")
+    rows = wait(page, "(() => { const p = document.querySelector('[data-testid=kc-initcalls]'); "
+                      "const n = p ? p.querySelectorAll('.kc-t21-row').length : 0; return n >= 1947 ? n : 0 })()", 30)
+    check("the initcalls overlay lists 1,947 entries", rows == 1947, f"{rows} rows")
+    page.keyboard.press("n")
+
+    # T22: the Drivers pane shows virtio_mmio and its QEMU virt device tree nodes.
+    page.goto(base + "#view=city&file=drivers/virtio/virtio_mmio.c&pane=drivers")
+    txt = wait(page, "(() => { const p = document.querySelector('[data-testid=kc-t22-pane]'); const t = p && p.textContent; "
+                     "return t && t.includes('virtio_mmio@') ? t : null })()", 30) or ""
+    check("the Drivers pane shows virtio-mmio with its QEMU virt nodes",
+          "virtio-mmio" in txt and "/virtio_mmio@" in txt and "qemu-virt" in txt and "32 in all" in txt, txt[:160])
+
+    # T20 + T13: the real boot trace is listed, loads from the pack, and steps.
+    page.goto(base + "#view=city")
+    wait(page, IDLE)
+    page.keyboard.press("t")
+    r = wait(page, "(() => { const o = window.kernelCity.overlay('trace'); return o && o.replay && !o.shardsPending && "
+                   "{ file: o.current, n: o.replay.length, synthetic: o.replay.synthetic, step: o.step, "
+                   "labels: o.traces.map(t => t.label || t.file) } })()", 180)
+    labels = (r or {}).get("labels", [])
+    check("the trace picker lists the real QEMU virt boot traces and keeps the synthetic sample",
+          any(l.startswith("QEMU virt boot (real)") for l in labels) and sum("subtree" in l for l in labels) == 4
+          and any("SYNTHETIC" in l for l in labels), "; ".join(labels))
+    page.keyboard.press(".")
+    page.keyboard.press(".")
+    st = wait(page, "(() => { const o = window.kernelCity.overlay('trace'); return o.step === 2 && "
+                    "document.querySelector('.kc-t13-panel').textContent })()", 20) or ""
+    banner = page.evaluate("getComputedStyle(document.querySelector('.kc-t13-banner')).display")
+    check("the real boot trace (115,275 events) loads and steps",
+          bool(r) and r["file"] == "pack:trace-boot-qemu-virt" and r["n"] == 115275 and r["synthetic"] is False
+          and "step 3/115275" in st and banner == "none", f"{r and r['file']} {r and r['n']} events; banner {banner}")
+    page.keyboard.press("t")
+
+    # T25: an edge the boot trace confirmed (T22 driver-model platform_probe -> virtio_mmio_probe) is solid.
+    probe = "drivers/virtio/virtio_mmio.c:virtio_mmio_probe"
+    page.goto(base + "#view=graph&sym=" + probe)
+    sel_is(page, probe)
+    wait(page, IDLE)
+    e = page.evaluate(f"(() => {{ const e = window.kernelCityApp.data.callers({json.dumps(probe)})"
+                      ".find(x => x.caller === 'drivers/base/platform.c:platform_probe'); return e && [e.kind, e.confidence, e.confirmed_by, e.source] })()")
+    ge = wait(page, f"(() => {{ const g = window.kernelCity.scene().getGraph(); const e = g && g.edges.find(x => "
+                    f"x.from === 'drivers/base/platform.c:platform_probe' && x.to === {json.dumps(probe)}); return e && e.confidence }})()", 20)
+    insp = page.text_content('[data-testid="kc-inspector"]') or ""
+    page.keyboard.press("1")
+    page.keyboard.press("r")
+    roads = wait(page, "(() => { const o = window.kernelCity.overlay('roads'); return o && o.summary && o.layer.stats.solid > 0 && "
+                       "{ roads: o.summary.drawn, dashed: o.summary.dashed, solid: o.layer.stats.solid } })()", 30)
+    exp_dashed = page.evaluate(f"""(() => {{ const d = window.kernelCityApp.data, id = {json.dumps(probe)}, f = s => s.split(':')[0];
+        const k = new Set();
+        for (const e of d.callers(id)) if (e.kind === 'indirect' && e.confidence === 'unconfirmed') k.add('in|' + f(e.caller));
+        for (const e of d.callees(id)) if (e.callee && e.kind === 'indirect' && e.confidence === 'unconfirmed') k.add('out|' + f(e.callee));
+        return k.size; }})()""")
+    page.keyboard.press("r")
+    check("a trace-confirmed edge renders solid (calls data, graph, inspector, roads)",
+          e == ["indirect", "confirmed", "trace:boot-qemu-virt", "driver-model"] and ge == "confirmed"
+          and "confirmed by trace:boot-qemu-virt" in insp and bool(roads) and roads["dashed"] == exp_dashed,
+          f"edge {e}, graph {ge}, roads {roads}, expected dashed {exp_dashed}")
 
 
 if __name__ == "__main__":

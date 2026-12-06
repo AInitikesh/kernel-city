@@ -21,9 +21,10 @@ import { asCityScene, type CityScene } from "../T4/slot";
 import { modelAnchors } from "../T10/overlay";
 import type { Command, OverlaySlot, ShellContext } from "../T5/types";
 import { CLASS_LABEL, formatUs, Replay, type CallClass, type EdgeSource } from "./replay";
+import type { DataIndex } from "../T5/data";
 import { RouteLayer } from "./routeLayer";
-import { chartHeight, drawTimeline, LABEL_W, stepAt, type Axis } from "./timeline";
-import { asTrace, bundledTraces, type TraceEntry } from "./traces";
+import { chartHeight, LABEL_W, stepAt, TimelineRenderer, type Axis } from "./timeline";
+import { asTrace, bundledTraces, packTraces, type TraceEntry, type TracePack } from "./traces";
 
 /** Steps per second at speed 1. */
 export const BASE_RATE = 4;
@@ -82,6 +83,8 @@ export class TraceOverlaySlot implements OverlaySlot {
   error: string | null = null;
   traces: TraceEntry[];
   current: string | null = null;
+  /** Edges the last loaded trace confirmed in the shared data (T25). */
+  confirmedNow = 0;
   private ctx: ShellContext | null = null;
   /** The shell context while enabled. */
   get shell(): ShellContext | null { return this.ctx; }
@@ -119,20 +122,51 @@ export class TraceOverlaySlot implements OverlaySlot {
       this.mountPanel(v);
       this.redraw(true);
     });
-    if (!this.replay && !this.loading && this.traces.length) void this.loadEntry(this.traces[0]!);
+    if (!this.replay && !this.loading) void this.listPack(ctx).then(() => {
+      if (!this.replay && !this.loading && this.ctx && this.traces.length) void this.loadEntry(this.traces[0]!);
+    });
+  }
+
+  private packListed: Promise<void> | null = null;
+  /**
+   * T25: add the pack's trace overlays (T20's captured boot traces) in front of
+   * the bundled ones, once. Without a pack (fixtures, task demos) nothing changes.
+   */
+  listPack(ctx: ShellContext): Promise<void> {
+    const pack = (ctx.data as unknown as { pack?: Partial<TracePack> }).pack;
+    if (!pack || typeof pack.traceOverlays !== "function" || typeof pack.overlay !== "function") return Promise.resolve();
+    this.packListed ??= packTraces(pack as TracePack).then((list) => {
+      const have = new Set(this.traces.map((t) => t.file));
+      this.traces = [...list.filter((t) => !have.has(t.file)), ...this.traces];
+      this.panel?.syncControls();
+    }, (err) => console.error("trace list failed", err));
+    return this.packListed;
   }
 
   /** Load a bundled trace. */
   async loadEntry(t: TraceEntry): Promise<void> {
     const p = (async () => {
       try {
-        const doc = await t.load();
-        // T18: with T17's sharded DataIndex, load the shards of the traced functions first.
+        const doc = asTrace(await t.load());
+        // T18: with T17's sharded DataIndex, the shards of the traced functions must be loaded.
+        // T25: a boot trace touches about 1,100 files (75 shards, 11 MB), so the trace is shown
+        // at once on provisional ids (file from the id, checked against the tree) and rebuilt,
+        // at the same step, with call classes once its shards are in.
         const data = this.ctx?.data as unknown as { ensureSymbols?: (ids: string[]) => Promise<unknown> } | undefined;
-        const ids = (doc.events ?? []).map((e) => e.symbol).filter((s): s is string => !!s);
-        if (data && typeof data.ensureSymbols === "function") await data.ensureSymbols(ids);
-        this.setTrace(doc, t.file);
+        const ids = [...new Set((doc.events ?? []).map((e) => e.symbol).filter((s): s is string => !!s))];
+        if (!data || typeof data.ensureSymbols !== "function" || ids.every((id) => this.ctx!.data.symbol(id))) {
+          this.setTrace(doc, t.file);
+          return;
+        }
+        const shards = data.ensureSymbols(ids);
+        this.setTrace(doc, t.file, provisionalSource(this.ctx!.data));
+        this.shardsPending = true;
+        this.panel?.render();
+        await shards;
+        this.shardsPending = false;
+        if (this.ctx && this.replay?.doc === doc) this.install(doc, t.file, this.ctx.data, true);
       } catch (err) {
+        this.shardsPending = false;
         this.fail(err);
       }
     })();
@@ -141,16 +175,34 @@ export class TraceOverlaySlot implements OverlaySlot {
     this.loading = null;
   }
 
+  /** True while the shards of the loaded trace's functions are still arriving. */
+  shardsPending = false;
+
   /** Load a trace document (already parsed JSON). Throws if it is not a trace overlay. */
-  setTrace(doc: TraceOverlay, label: string): void {
+  setTrace(doc: TraceOverlay, label: string, source?: EdgeSource): void {
     if (!this.ctx) throw new Error("trace overlay is not enabled");
+    this.install(asTrace(doc), label, source ?? this.ctx.data, false);
+  }
+
+  private install(doc: TraceOverlay, label: string, source: EdgeSource, keepStep: boolean): void {
+    const ctx = this.ctx!;
+    const wasPlaying = keepStep && this.playing;
     this.pause({ quiet: true });
-    this.replay = new Replay(asTrace(doc), this.ctx.data);
+    this.replay = new Replay(doc, source);
     this.current = label;
     this.error = null;
-    this.step = 0;
+    if (!keepStep) this.step = 0;
+    this.step = Math.min(this.step, Math.max(0, this.replay.length - 1));
+    // T25: a captured trace confirms the unconfirmed indirect edges it observed, for
+    // the whole app (Roads, call graph, inspector, gutter), not only this replay.
+    // Synthetic traces confirm nothing (confirmedEdges() is empty).
+    const conf = this.replay.confirmedEdges();
+    const data = ctx.data as { confirmEdges?: (e: typeof conf) => number };
+    this.confirmedNow = conf.length && typeof data.confirmEdges === "function" ? data.confirmEdges(conf) : 0;
+    if (this.confirmedNow) ctx.refreshData?.();
     this.panel?.syncControls();
     this.redraw(true);
+    if (wasPlaying) this.play();
   }
 
   fail(err: unknown): void {
@@ -275,6 +327,24 @@ export class TraceOverlaySlot implements OverlaySlot {
   }
 }
 
+/**
+ * T25: symbol lookups for a trace whose shards are still loading. A known symbol is
+ * used as is; an unknown id whose file is in the tree is taken at its word (trace
+ * overlays are check_refs-clean against data/symbols.json), with no call edges yet.
+ */
+export function provisionalSource(data: Pick<DataIndex, "symbol" | "callees" | "file">): EdgeSource {
+  return {
+    symbol(id) {
+      const s = data.symbol(id);
+      if (s) return s;
+      const i = id.indexOf(":");
+      if (i <= 0 || !data.file(id.slice(0, i))) return undefined;
+      return { file: id.slice(0, i), name: id.slice(i + 1).replace(/@[0-9]+$/, "") };
+    },
+    callees: (id) => data.callees(id),
+  };
+}
+
 /** The DOM panel: banner, controls, status and the timeline canvas. Bottom of the scene slot. */
 class Panel {
   readonly el: HTMLElement;
@@ -287,6 +357,7 @@ class Panel {
   private speedSel: HTMLSelectElement;
   private axisSel: HTMLSelectElement;
   private followBox: HTMLInputElement;
+  private timeline = new TimelineRenderer();
 
   constructor(private o: TraceOverlaySlot, host: HTMLElement) {
     const el = (this.el = document.createElement("div"));
@@ -364,7 +435,7 @@ class Panel {
 
   syncControls(): void {
     const o = this.o;
-    this.select.replaceChildren(...o.traces.map((t) => new Option(t.file, t.file)));
+    this.select.replaceChildren(...o.traces.map((t) => new Option(t.label ?? t.file, t.file)));
     if (o.current && !o.traces.some((t) => t.file === o.current)) this.select.append(new Option(o.current, o.current));
     if (!o.traces.length && !o.current) this.select.append(new Option("no bundled traces", ""));
     if (o.current) this.select.value = o.current;
@@ -389,6 +460,8 @@ class Panel {
     const data = o.shell?.data;
     this.status.textContent = data ? statusText(r, o.step, data) : "";
     this.summary.textContent = summaryText(r) +
+      (o.shardsPending ? "\nloading the traced functions' call data; call classes follow" : "") +
+      (o.confirmedNow ? `\n${o.confirmedNow} edge(s) newly marked confirmed in the call data (Roads, graph, inspector)` : "") +
       (o.layer.missing ? `\n${o.layer.missing} route segment(s) touch files that are not in the layout` : "") +
       "\nroute: orange = calls taken so far (dim = later), cyan + marker = this call, dashed = not proven by an edge or a captured trace";
     this.canvas.style.display = "block";
@@ -403,7 +476,7 @@ class Panel {
     const g = this.canvas.getContext("2d");
     if (!g) return;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawTimeline(g, r, o.step, o.axis, w, (id) => data?.symbol(id)?.file ?? null);
+    this.timeline.draw(g, r, o.step, o.axis, w, dpr, (id) => data?.symbol(id)?.file ?? null);
   }
 
   dispose(): void {

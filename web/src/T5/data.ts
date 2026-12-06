@@ -39,6 +39,9 @@ export class DataIndex {
   private in = new Map<SymbolId, CallEdge[]>();
   private childDirs = new Map<string, string[]>();
   private childFiles = new Map<string, string[]>();
+  /** Edges confirmed at run time (confirmEdges), by edgeKey. */
+  private confirmed = new Map<string, CallEdge>();
+  private gen = 0;
 
   constructor(docs: Docs) {
     if (!isCompatible(docs.tree, "tree")) throw new Error("tree document: wrong contract or major version");
@@ -73,6 +76,68 @@ export class DataIndex {
 
   get kernel() {
     return this.tree.kernel;
+  }
+
+  /**
+   * Bumped whenever the call data changes after construction (confirmEdges, T17
+   * shard loads, T21's installEdges). Views cache their graph key on it (T11).
+   */
+  get generation(): number {
+    return this.gen;
+  }
+  /** Note that the call data changed (see generation). */
+  touch(): void {
+    this.gen++;
+  }
+
+  /**
+   * T25 (requested by T13 and T20): apply edges a captured trace confirmed.
+   * Each given edge replaces the edge with the same (caller, callee, kind) in
+   * callees() and callers(), so Roads, the call graph, the inspector and the
+   * source gutter draw it solid. Only indirect edges that are still unconfirmed
+   * change. Confirmations are kept, so shards loaded later (T17) get them too.
+   * Returns how many edges in the loaded data changed.
+   */
+  confirmEdges(edges: readonly CallEdge[]): number {
+    let added = 0;
+    for (const e of edges) {
+      if (e.confidence !== "confirmed" || !e.callee) continue;
+      const k = edgeKey(e);
+      if (!this.confirmed.has(k)) {
+        this.confirmed.set(k, e);
+        added++;
+      }
+    }
+    if (!added) return 0;
+    let changed = 0;
+    for (const m of this.edgeMaps()) for (const list of m.values()) changed += this.applyConfirmed(list);
+    if (changed) this.touch();
+    return changed;
+  }
+
+  /** Edges confirmed so far through confirmEdges(). */
+  confirmedEdges(): CallEdge[] {
+    return [...this.confirmed.values()];
+  }
+
+  /** The caller->edges and callee->edges maps confirmEdges rewrites. */
+  protected edgeMaps(): Map<SymbolId, CallEdge[]>[] {
+    return [this.out, this.in];
+  }
+
+  /** Replace unconfirmed edges in a list by their confirmed copies, in place. */
+  protected applyConfirmed(list: CallEdge[]): number {
+    if (!this.confirmed.size) return 0;
+    let n = 0;
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i]!;
+      if (e.confidence !== "unconfirmed") continue;
+      const c = this.confirmed.get(edgeKey(e));
+      if (!c) continue;
+      list[i] = { ...e, confidence: "confirmed", confirmed_by: c.confirmed_by };
+      n++;
+    }
+    return n;
   }
 
   get build() {
@@ -138,6 +203,11 @@ export class DataIndex {
     }
     return { functions: fns.length, callsOut, callsIn, exported };
   }
+}
+
+/** Identity of an edge for confirmation: caller, callee and kind. */
+export function edgeKey(e: Pick<CallEdge, "caller" | "callee" | "kind">): string {
+  return `${e.caller}|${e.callee ?? ""}|${e.kind}`;
 }
 
 /** Parent directory of a tree path, or null at the top. "mm/filemap.c" -> "mm". */
