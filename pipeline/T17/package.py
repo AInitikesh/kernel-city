@@ -82,6 +82,10 @@ def full_config_overlay(data: Path, arch: str, config: str) -> dict | None:
 
 
 # ------------------------------------------------------------------------ main
+# Whole documents of other contracts, packed as-is and loaded on demand (T22: drivers).
+DOC_NAMES = ("initcalls", "drivers")
+
+
 def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict | None,
             overlays: dict[str, dict], out: Path, target: int = SHARD_TARGET, src_index: dict | None = None,
             docs: dict[str, dict] | None = None) -> dict:
@@ -156,6 +160,8 @@ def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict 
         "parts": {"detail": detail_part, "kconfig": kconfig_part, "shards": shard_parts, "overlays": ov_parts, "src": src_index,
                   "symbols": sym_meta, **({"docs": doc_parts} if doc_parts else {})},
     })
+    if doc_parts:
+        core["parts"]["docs"] = doc_parts
     core_info = w.put("core.json.gz", core)
     log(f"core.json.gz {core_info['bytes'] / 1e6:.2f} MB gz ({core_info['raw_bytes'] / 1e6:.1f} MB raw)")
     return core
@@ -368,7 +374,7 @@ def main(argv=None) -> int:
                 name = doc["overlay"] if doc["overlay"] != "config" else \
                     f"config-{doc['build']['arch']}-{doc['build']['config']}"
                 overlays[name] = doc
-        docs = {"initcalls": load(sm / "initcalls.sample.json")} if (sm / "initcalls.sample.json").exists() else {}
+        docs = {n: load(sm / f"{n}.sample.json") for n in DOC_NAMES if (sm / f"{n}.sample.json").exists()}
     else:
         tree, layout = load(data / "tree.json"), load(data / "layout.json")
         symbols = load(data / "symbols.json") if (data / "symbols.json").exists() else None
@@ -380,7 +386,7 @@ def main(argv=None) -> int:
         for name in ("context", "churn"):
             if (data / f"{name}.json").exists():
                 overlays[name] = load(data / f"{name}.json")
-        docs = {"initcalls": load(data / "initcalls.json")} if (data / "initcalls.json").exists() else {}
+        docs = {n: load(data / f"{n}.json") for n in DOC_NAMES if (data / f"{n}.json").exists()}
 
     if a.verify:
         bad = verify(out, tree, layout, symbols, calls, overlays, docs)

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kernel-city.local/contracts/calls.schema.json",
   "title": "Kernel City calls",
-  "description": "Call edges between functions for one build configuration. T7 writes direct edges, T8 adds indirect (function-pointer) edges, T13 may mark indirect edges confirmed by a trace. Callers and callees refer to symbol ids from symbols.json.",
+  "description": "Call edges between functions for one build configuration. T7 writes direct edges, T8 adds indirect (function-pointer) edges, T22 adds driver-model probe-dispatch edges (source driver-model), T13 may mark indirect edges confirmed by a trace. Callers and callees refer to symbol ids from symbols.json.",
   "type": "object",
   "required": ["contract", "schema_version", "kernel", "build", "generated_by", "edges"],
   "additionalProperties": false,
@@ -83,7 +83,10 @@
             "table_line": { "type": "integer", "minimum": 1 }
           }
         },
-        "source": { "description": "linker-section: a call through a pointer the linker placed in an initcall array (T21); such edges are indirect and confirmed.", "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex", "linker-section"] },
+        "source": {
+          "description": "linker-section: a call through a pointer the linker placed in an initcall array (T21); such edges are indirect and confirmed. driver-model: T22's per-driver probe dispatch (bus dispatcher -> each driver's probe/remove/shutdown), unconfirmed until a trace confirms it.",
+          "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex", "linker-section", "driver-model"]
+        },
         "confirmed_by": { "description": "For indirect edges confirmed later: e.g. a trace file name", "type": "string" }
       },
       "allOf": [

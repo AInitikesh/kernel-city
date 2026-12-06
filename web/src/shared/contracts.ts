@@ -12,7 +12,7 @@ export interface Kernel {
 }
 
 export interface GeneratedBy {
-  task: string; // "T0".."T19"
+  task: string; // "T0".."T19", "T2x" for wave-5 documents
   tool: string;
   provenance?: string;
   [extra: string]: unknown;
@@ -123,7 +123,8 @@ export interface CallEdge {
   line: number;
   count?: number;
   via?: { struct?: string; field: string; table?: string; table_file?: string; table_line?: number };
-  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "linker-section";
+  /** "linker-section": T21 initcall edges; "driver-model": T22's per-driver probe dispatch (unconfirmed until a trace confirms it). */
+  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "linker-section" | "driver-model";
   confirmed_by?: string;
 }
 
@@ -265,7 +266,122 @@ export interface InitcallsDoc extends Doc<"initcalls"> {
   edges: InitcallEdge[];
 }
 
-export type AnyDoc = TreeDoc | SymbolsDoc | CallsDoc | LayoutDoc | OverlayDoc | InitcallsDoc;
+
+/* ---------- drivers (T22) ---------- */
+
+export type BuildStatus = "builtin" | "module" | "not_built" | "unknown";
+
+export interface Bus {
+  id: string; // bus_type .name, e.g. "platform"
+  name: string;
+  var: string;
+  file: string;
+  line: number;
+  match: SymbolId | null;
+  probe: SymbolId | null;
+  remove: SymbolId | null;
+  shutdown?: SymbolId | null;
+  driver_structs?: string[];
+  register?: SymbolId[];
+  /** probe/match/remove: bus_type callers; driver_probe/driver_remove/driver_shutdown: driver-structure callers. */
+  dispatch?: Record<string, SymbolId[]>;
+}
+
+export interface MatchTable {
+  table: string;
+  file: string;
+  line: number;
+  struct?: string;
+  entries?: number;
+  compatible?: string[];
+  ids?: string[];
+  names?: string[];
+}
+
+export interface Registration {
+  how: string; // module_platform_driver, platform_driver_register, i2c_add_driver ...
+  callee: SymbolId | null;
+  callee_name: string | null;
+  file: string;
+  line: number;
+  from: SymbolId | null; // null when a macro generated the init function
+  from_name: string;
+  generated: boolean;
+  group?: string;
+  initcall?: { macro: string; line: number } | null;
+}
+
+export interface Driver {
+  id: string; // <file>:<var>[#index]
+  var: string;
+  file: string;
+  line: number;
+  index?: number;
+  struct: string; // platform_driver, i2c_driver ...
+  name: string | null;
+  bus: string | null;
+  probe: SymbolId | null;
+  remove: SymbolId | null;
+  shutdown: SymbolId | null;
+  callbacks?: Record<string, { field: string; name: string }>;
+  of_match?: MatchTable;
+  acpi_match?: MatchTable;
+  id_table?: MatchTable;
+  pm?: { var: string; file?: string | null; line?: number };
+  build: BuildStatus;
+  module?: string;
+  registration: Registration[];
+}
+
+export interface OfDeclare {
+  name: string;
+  macro?: string | null;
+  file: string;
+  line: number;
+  compatible: string;
+  init: SymbolId | null;
+  build?: BuildStatus;
+}
+
+export interface FlowStep { symbol: SymbolId; edge: "direct" | "indirect" | "driver-model" | "callback" | null }
+
+export interface DriverFlow {
+  bus: string;
+  register: SymbolId;
+  match_path: FlowStep[] | null;
+  probe_path: FlowStep[] | null;
+}
+
+export interface DtNode {
+  path: string;
+  compatible: string[];
+  status: string;
+  match?: { by: "driver" | "of_declare" | "amba"; compatible: string; drivers?: string[]; of_declare?: number[] } | null;
+}
+
+export interface DeviceTree {
+  id: string;
+  title: string;
+  source: string;
+  kind: "dtb" | "dts";
+  model?: string | null;
+  compatible?: string[];
+  nodes_total?: number;
+  nodes: DtNode[];
+  stats?: Record<string, number>;
+}
+
+export interface DriversDoc extends Doc<"drivers"> {
+  build: Build;
+  buses: Bus[];
+  drivers: Driver[];
+  of_declare?: OfDeclare[];
+  flows?: DriverFlow[];
+  devicetrees?: DeviceTree[];
+}
+
+
+export type AnyDoc = TreeDoc | SymbolsDoc | CallsDoc | LayoutDoc | OverlayDoc | InitcallsDoc | DriversDoc;
 
 /** Cheap runtime guard: right contract and a compatible major version. */
 export function isCompatible(doc: { contract?: unknown; schema_version?: unknown }, contract: AnyDoc["contract"]): boolean {

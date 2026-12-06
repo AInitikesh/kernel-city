@@ -1,0 +1,2004 @@
+{
+ "contract": "drivers",
+ "schema_version": "1.0.0",
+ "kernel": {
+  "version": "7.4-rc5",
+  "commit": "28a23309c8e40d651faf4cc3cc9b71458a11b987",
+  "describe": "v7.4-rc5-539-g28a23309c8e4"
+ },
+ "build": {
+  "arch": "arm64",
+  "config": "defconfig",
+  "compiler": "Debian clang version 19.1.7 (3+b1) (LLVM=1)"
+ },
+ "generated_by": {
+  "task": "T22",
+  "tool": "pipeline/T22/sample.py",
+  "sample_of": "data/drivers.json",
+  "provenance": "Excerpt of data/drivers.json (records copied verbatim): 15 drivers, their buses and flows, and the first device tree. T22 driver-model scan: libclang 19 over the 3156 .c entries of compile_commands.json (arm64 defconfig, LLVM=1) whose source mentions a driver structure. Driver = file-scope variable of struct device_driver or a struct embedding one; fields read from its initialiser. Bus = the bus_type the registration function assigns. Probe dispatch edges: T8's member-call sites through driver-structure fields, linked per driver (source driver-model, unconfirmed). Build status from T2's files.tsv."
+ },
+ "buses": [
+  {
+   "id": "amba",
+   "name": "amba",
+   "var": "amba_bustype",
+   "file": "drivers/amba/bus.c",
+   "line": 410,
+   "match": "drivers/amba/bus.c:amba_match",
+   "probe": "drivers/amba/bus.c:amba_probe",
+   "remove": "drivers/amba/bus.c:amba_remove",
+   "shutdown": "drivers/amba/bus.c:amba_shutdown",
+   "driver_structs": [
+    "amba_driver"
+   ],
+   "register": [
+    "drivers/amba/bus.c:__amba_driver_register"
+   ],
+   "dispatch": {
+    "probe": [
+     "drivers/base/dd.c:call_driver_probe",
+     "drivers/pnp/card.c:pnp_request_card_device"
+    ],
+    "match": [
+     "drivers/base/base.h:driver_match_device"
+    ],
+    "remove": [
+     "drivers/base/dd.c:device_remove"
+    ],
+    "driver_probe": [
+     "drivers/amba/bus.c:amba_probe"
+    ],
+    "driver_remove": [
+     "drivers/amba/bus.c:amba_remove"
+    ],
+    "driver_shutdown": [
+     "drivers/amba/bus.c:amba_shutdown"
+    ]
+   }
+  },
+  {
+   "id": "i2c",
+   "name": "i2c",
+   "var": "i2c_bus_type",
+   "file": "drivers/i2c/i2c-core-base.c",
+   "line": 701,
+   "match": "drivers/i2c/i2c-core-base.c:i2c_device_match",
+   "probe": "drivers/i2c/i2c-core-base.c:i2c_device_probe",
+   "remove": "drivers/i2c/i2c-core-base.c:i2c_device_remove",
+   "shutdown": "drivers/i2c/i2c-core-base.c:i2c_device_shutdown",
+   "driver_structs": [
+    "i2c_driver"
+   ],
+   "register": [
+    "drivers/i2c/i2c-core-base.c:i2c_register_driver"
+   ],
+   "dispatch": {
+    "probe": [
+     "drivers/base/dd.c:call_driver_probe",
+     "drivers/pnp/card.c:pnp_request_card_device"
+    ],
+    "match": [
+     "drivers/base/base.h:driver_match_device"
+    ],
+    "remove": [
+     "drivers/base/dd.c:device_remove"
+    ],
+    "driver_probe": [
+     "drivers/i2c/i2c-core-base.c:i2c_device_probe"
+    ],
+    "driver_remove": [
+     "drivers/i2c/i2c-core-base.c:i2c_device_remove"
+    ],
+    "driver_shutdown": [
+     "drivers/i2c/i2c-core-base.c:i2c_device_shutdown"
+    ]
+   }
+  },
+  {
+   "id": "mdio_bus",
+   "name": "mdio_bus",
+   "var": "mdio_bus_type",
+   "file": "drivers/net/phy/mdio_bus_provider.c",
+   "line": 300,
+   "match": "drivers/net/phy/mdio_bus_provider.c:mdio_bus_match",
+   "probe": null,
+   "remove": null,
+   "shutdown": null,
+   "driver_structs": [
+    "mdio_driver",
+    "phy_driver"
+   ],
+   "register": [
+    "drivers/net/phy/mdio_device.c:mdio_driver_register",
+    "drivers/net/phy/phy_device.c:phy_driver_register"
+   ],
+   "dispatch": {
+    "match": [
+     "drivers/base/base.h:driver_match_device"
+    ],
+    "driver_probe": [
+     "drivers/net/phy/mdio_device.c:mdio_probe",
+     "drivers/net/phy/phy_device.c:phy_probe"
+    ],
+    "driver_remove": [
+     "drivers/net/phy/mdio_device.c:mdio_remove",
+     "drivers/net/phy/phy_device.c:phy_probe",
+     "drivers/net/phy/phy_device.c:phy_remove"
+    ],
+    "driver_shutdown": [
+     "drivers/net/phy/mdio_device.c:mdio_shutdown"
+    ]
+   }
+  },
+  {
+   "id": "platform",
+   "name": "platform",
+   "var": "platform_bus_type",
+   "file": "drivers/base/platform.c",
+   "line": 1578,
+   "match": "drivers/base/platform.c:platform_match",
+   "probe": "drivers/base/platform.c:platform_probe",
+   "remove": "drivers/base/platform.c:platform_remove",
+   "shutdown": "drivers/base/platform.c:platform_shutdown",
+   "driver_structs": [
+    "platform_driver"
+   ],
+   "register": [
+    "drivers/base/platform.c:__platform_driver_register"
+   ],
+   "dispatch": {
+    "probe": [
+     "drivers/base/dd.c:call_driver_probe",
+     "drivers/pnp/card.c:pnp_request_card_device"
+    ],
+    "match": [
+     "drivers/base/base.h:driver_match_device"
+    ],
+    "remove": [
+     "drivers/base/dd.c:device_remove"
+    ],
+    "driver_probe": [
+     "drivers/base/platform.c:platform_probe"
+    ],
+    "driver_remove": [
+     "drivers/base/platform.c:platform_remove"
+    ],
+    "driver_shutdown": [
+     "drivers/base/platform.c:platform_shutdown"
+    ]
+   }
+  }
+ ],
+ "drivers": [
+  {
+   "id": "drivers/ata/ahci_brcm.c:brcm_ahci_driver",
+   "var": "brcm_ahci_driver",
+   "file": "drivers/ata/ahci_brcm.c",
+   "line": 576,
+   "struct": "platform_driver",
+   "name": "brcm-ahci",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "brcm_ahci_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "brcm_ahci_remove"
+    },
+    "shutdown": {
+     "field": "shutdown",
+     "name": "brcm_ahci_shutdown"
+    }
+   },
+   "probe": "drivers/ata/ahci_brcm.c:brcm_ahci_probe",
+   "remove": "drivers/ata/ahci_brcm.c:brcm_ahci_remove",
+   "shutdown": "drivers/ata/ahci_brcm.c:brcm_ahci_shutdown",
+   "of_match": {
+    "table": "ahci_of_match",
+    "file": "drivers/ata/ahci_brcm.c",
+    "line": 428,
+    "struct": "of_device_id",
+    "entries": 5,
+    "compatible": [
+     "brcm,bcm7425-ahci",
+     "brcm,bcm7445-ahci",
+     "brcm,bcm63138-ahci",
+     "brcm,bcm-nsp-ahci",
+     "brcm,bcm7216-ahci"
+    ]
+   },
+   "pm": {
+    "var": "ahci_brcm_pm_ops",
+    "file": "drivers/ata/ahci_brcm.c",
+    "line": 574
+   },
+   "build": "module",
+   "module": "ahci_brcm",
+   "registration": [
+    {
+     "how": "module_platform_driver",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/ata/ahci_brcm.c",
+     "line": 586,
+     "from": null,
+     "from_name": "brcm_ahci_driver_init",
+     "generated": true,
+     "initcall": {
+      "macro": "module_platform_driver",
+      "line": 586
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/bus/simple-pm-bus.c:simple_pm_bus_driver",
+   "var": "simple_pm_bus_driver",
+   "file": "drivers/bus/simple-pm-bus.c",
+   "line": 155,
+   "struct": "platform_driver",
+   "name": "simple-pm-bus",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "simple_pm_bus_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "simple_pm_bus_remove"
+    }
+   },
+   "probe": "drivers/bus/simple-pm-bus.c:simple_pm_bus_probe",
+   "remove": "drivers/bus/simple-pm-bus.c:simple_pm_bus_remove",
+   "shutdown": null,
+   "of_match": {
+    "table": "simple_pm_bus_of_match",
+    "file": "drivers/bus/simple-pm-bus.c",
+    "line": 139,
+    "struct": "of_device_id",
+    "entries": 11,
+    "compatible": [
+     "simple-pm-bus",
+     "simple-bus",
+     "simple-mfd",
+     "isa",
+     "arm,amba-bus",
+     "fsl,ls1021a-scfg",
+     "fsl,ls1043a-scfg",
+     "fsl,ls1046a-scfg",
+     "fsl,ls1088a-isc",
+     "fsl,ls2080a-isc",
+     "fsl,lx2160a-isc"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "module_platform_driver",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/bus/simple-pm-bus.c",
+     "line": 165,
+     "from": null,
+     "from_name": "simple_pm_bus_driver_init",
+     "generated": true,
+     "initcall": {
+      "macro": "module_platform_driver",
+      "line": 165
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/clk/clk-fixed-rate.c:of_fixed_clk_driver",
+   "var": "of_fixed_clk_driver",
+   "file": "drivers/clk/clk-fixed-rate.c",
+   "line": 229,
+   "struct": "platform_driver",
+   "name": "of_fixed_clk",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "of_fixed_clk_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "of_fixed_clk_remove"
+    }
+   },
+   "probe": "drivers/clk/clk-fixed-rate.c:of_fixed_clk_probe",
+   "remove": "drivers/clk/clk-fixed-rate.c:of_fixed_clk_remove",
+   "shutdown": null,
+   "of_match": {
+    "table": "of_fixed_clk_ids",
+    "file": "drivers/clk/clk-fixed-rate.c",
+    "line": 224,
+    "struct": "of_device_id",
+    "entries": 1,
+    "compatible": [
+     "fixed-clock"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "builtin_platform_driver",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/clk/clk-fixed-rate.c",
+     "line": 237,
+     "from": null,
+     "from_name": "of_fixed_clk_driver_init",
+     "generated": true,
+     "initcall": {
+      "macro": "builtin_platform_driver",
+      "line": 237
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/cpuidle/cpuidle-psci-domain.c:psci_cpuidle_domain_driver",
+   "var": "psci_cpuidle_domain_driver",
+   "file": "drivers/cpuidle/cpuidle-psci-domain.c",
+   "line": 181,
+   "struct": "platform_driver",
+   "name": "psci-cpuidle-domain",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "psci_cpuidle_domain_probe"
+    }
+   },
+   "probe": "drivers/cpuidle/cpuidle-psci-domain.c:psci_cpuidle_domain_probe",
+   "remove": null,
+   "shutdown": null,
+   "of_match": {
+    "table": "psci_of_match",
+    "file": "drivers/cpuidle/cpuidle-psci-domain.c",
+    "line": 124,
+    "struct": "of_device_id",
+    "entries": 1,
+    "compatible": [
+     "arm,psci-1.0"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "platform_driver_register",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/cpuidle/cpuidle-psci-domain.c",
+     "line": 191,
+     "from": "drivers/cpuidle/cpuidle-psci-domain.c:psci_idle_init_domains",
+     "from_name": "psci_idle_init_domains",
+     "generated": false,
+     "initcall": {
+      "macro": "core_initcall",
+      "line": 193
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/gpio/gpio-pl061.c:pl061_gpio_driver",
+   "var": "pl061_gpio_driver",
+   "file": "drivers/gpio/gpio-pl061.c",
+   "line": 418,
+   "struct": "amba_driver",
+   "name": "pl061_gpio",
+   "bus": "amba",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "pl061_probe"
+    }
+   },
+   "probe": "drivers/gpio/gpio-pl061.c:pl061_probe",
+   "remove": null,
+   "shutdown": null,
+   "id_table": {
+    "table": "pl061_ids",
+    "file": "drivers/gpio/gpio-pl061.c",
+    "line": 409,
+    "struct": "amba_id",
+    "entries": 0
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "module_amba_driver",
+     "callee": "drivers/amba/bus.c:__amba_driver_register",
+     "callee_name": "__amba_driver_register",
+     "file": "drivers/gpio/gpio-pl061.c",
+     "line": 426,
+     "from": null,
+     "from_name": "pl061_gpio_driver_init",
+     "generated": true,
+     "initcall": {
+      "macro": "module_amba_driver",
+      "line": 426
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/i2c/i2c-core-base.c:dummy_driver",
+   "var": "dummy_driver",
+   "file": "drivers/i2c/i2c-core-base.c",
+   "line": 1122,
+   "struct": "i2c_driver",
+   "name": "dummy",
+   "bus": "i2c",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "dummy_probe"
+    }
+   },
+   "probe": "drivers/i2c/i2c-core-base.c:dummy_probe",
+   "remove": null,
+   "shutdown": null,
+   "id_table": {
+    "table": "dummy_id",
+    "file": "drivers/i2c/i2c-core-base.c",
+    "line": 1111,
+    "struct": "i2c_device_id",
+    "entries": 2,
+    "names": [
+     "dummy",
+     "smbus_host_notify"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "i2c_add_driver",
+     "callee": "drivers/i2c/i2c-core-base.c:i2c_register_driver",
+     "callee_name": "i2c_register_driver",
+     "file": "drivers/i2c/i2c-core-base.c",
+     "line": 2183,
+     "from": "drivers/i2c/i2c-core-base.c:i2c_init",
+     "from_name": "i2c_init",
+     "generated": false,
+     "initcall": {
+      "macro": "postcore_initcall",
+      "line": 2215
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/input/keyboard/gpio_keys.c:gpio_keys_device_driver",
+   "var": "gpio_keys_device_driver",
+   "file": "drivers/input/keyboard/gpio_keys.c",
+   "line": 1100,
+   "struct": "platform_driver",
+   "name": "gpio-keys",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "gpio_keys_probe"
+    },
+    "shutdown": {
+     "field": "shutdown",
+     "name": "gpio_keys_shutdown"
+    }
+   },
+   "probe": "drivers/input/keyboard/gpio_keys.c:gpio_keys_probe",
+   "remove": null,
+   "shutdown": "drivers/input/keyboard/gpio_keys.c:gpio_keys_shutdown",
+   "of_match": {
+    "table": "gpio_keys_of_match",
+    "file": "drivers/input/keyboard/gpio_keys.c",
+    "line": 839,
+    "struct": "of_device_id",
+    "entries": 1,
+    "compatible": [
+     "gpio-keys"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "platform_driver_register",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/input/keyboard/gpio_keys.c",
+     "line": 1113,
+     "from": "drivers/input/keyboard/gpio_keys.c:gpio_keys_init",
+     "from_name": "gpio_keys_init",
+     "generated": false,
+     "initcall": {
+      "macro": "late_initcall",
+      "line": 1121
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/mtd/maps/physmap-core.c:physmap_flash_driver",
+   "var": "physmap_flash_driver",
+   "file": "drivers/mtd/maps/physmap-core.c",
+   "line": 617,
+   "struct": "platform_driver",
+   "name": "physmap-flash",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "physmap_flash_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "physmap_flash_remove"
+    },
+    "shutdown": {
+     "field": "shutdown",
+     "name": "physmap_flash_shutdown"
+    }
+   },
+   "probe": "drivers/mtd/maps/physmap-core.c:physmap_flash_probe",
+   "remove": "drivers/mtd/maps/physmap-core.c:physmap_flash_remove",
+   "shutdown": "drivers/mtd/maps/physmap-core.c:physmap_flash_shutdown",
+   "of_match": {
+    "table": "of_flash_match",
+    "file": "drivers/mtd/maps/physmap-core.c",
+    "line": 235,
+    "struct": "of_device_id",
+    "entries": 5,
+    "compatible": [
+     "cfi-flash",
+     "jedec-flash",
+     "mtd-ram",
+     "mtd-rom",
+     "direct-mapped"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "platform_driver_register",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/mtd/maps/physmap-core.c",
+     "line": 653,
+     "from": "drivers/mtd/maps/physmap-core.c:physmap_init",
+     "from_name": "physmap_init",
+     "generated": false,
+     "initcall": {
+      "macro": "module_init",
+      "line": 673
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/net/phy/realtek/realtek_main.c:realtek_drvs#0",
+   "var": "realtek_drvs",
+   "file": "drivers/net/phy/realtek/realtek_main.c",
+   "line": 3177,
+   "struct": "phy_driver",
+   "index": 0,
+   "name": "RTL8201CP Ethernet",
+   "bus": "mdio_bus",
+   "probe": null,
+   "remove": null,
+   "shutdown": null,
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "module_phy_driver",
+     "callee": "drivers/net/phy/phy_device.c:phy_drivers_register",
+     "callee_name": "phy_drivers_register",
+     "file": "drivers/net/phy/realtek/realtek_main.c",
+     "line": 3526,
+     "from": null,
+     "from_name": "phy_module_init",
+     "generated": true,
+     "initcall": {
+      "macro": "module_phy_driver",
+      "line": 3526
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/pci/controller/pci-host-generic.c:gen_pci_driver",
+   "var": "gen_pci_driver",
+   "file": "drivers/pci/controller/pci-host-generic.c",
+   "line": 72,
+   "struct": "platform_driver",
+   "name": "pci-host-generic",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "pci_host_common_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "pci_host_common_remove"
+    }
+   },
+   "probe": "drivers/pci/controller/pci-host-common.c:pci_host_common_probe",
+   "remove": "drivers/pci/controller/pci-host-common.c:pci_host_common_remove",
+   "shutdown": null,
+   "of_match": {
+    "table": "gen_pci_of_match",
+    "file": "drivers/pci/controller/pci-host-generic.c",
+    "line": 52,
+    "struct": "of_device_id",
+    "entries": 5,
+    "compatible": [
+     "pci-host-cam-generic",
+     "pci-host-ecam-generic",
+     "marvell,armada8k-pcie-ecam",
+     "socionext,synquacer-pcie-ecam",
+     "snps,dw-pcie-ecam"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "module_platform_driver",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/pci/controller/pci-host-generic.c",
+     "line": 80,
+     "from": null,
+     "from_name": "gen_pci_driver_init",
+     "generated": true,
+     "initcall": {
+      "macro": "module_platform_driver",
+      "line": 80
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/perf/arm_pmuv3.c:armv8_pmu_driver",
+   "var": "armv8_pmu_driver",
+   "file": "drivers/perf/arm_pmuv3.c",
+   "line": 1626,
+   "struct": "platform_driver",
+   "name": "armv8-pmu",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "armv8_pmu_device_probe"
+    }
+   },
+   "probe": "drivers/perf/arm_pmuv3.c:armv8_pmu_device_probe",
+   "remove": null,
+   "shutdown": null,
+   "of_match": {
+    "table": "armv8_pmu_of_device_ids",
+    "file": "drivers/perf/arm_pmuv3.c",
+    "line": 1572,
+    "struct": "of_device_id",
+    "entries": 45,
+    "compatible": [
+     "arm,armv8-pmuv3",
+     "arm,c1-nano-pmu",
+     "arm,c1-premium-pmu",
+     "arm,c1-pro-pmu",
+     "arm,c1-ultra-pmu",
+     "arm,cortex-a34-pmu",
+     "arm,cortex-a35-pmu",
+     "arm,cortex-a53-pmu",
+     "arm,cortex-a55-pmu",
+     "arm,cortex-a57-pmu",
+     "arm,cortex-a65-pmu",
+     "arm,cortex-a72-pmu",
+     "arm,cortex-a73-pmu",
+     "arm,cortex-a75-pmu",
+     "arm,cortex-a76-pmu",
+     "arm,cortex-a77-pmu",
+     "arm,cortex-a78-pmu",
+     "arm,cortex-a320-pmu",
+     "arm,cortex-a510-pmu",
+     "arm,cortex-a520-pmu",
+     "arm,cortex-a520ae-pmu",
+     "arm,cortex-a710-pmu",
+     "arm,cortex-a715-pmu",
+     "arm,cortex-a720-pmu",
+     "arm,cortex-a720ae-pmu",
+     "arm,cortex-a725-pmu",
+     "arm,cortex-x1-pmu",
+     "arm,cortex-x2-pmu",
+     "arm,cortex-x3-pmu",
+     "arm,cortex-x4-pmu",
+     "arm,cortex-x925-pmu",
+     "arm,neoverse-e1-pmu",
+     "arm,neoverse-n1-pmu",
+     "arm,neoverse-n2-pmu",
+     "arm,neoverse-n3-pmu",
+     "arm,neoverse-v1-pmu",
+     "arm,neoverse-v2-pmu",
+     "arm,neoverse-v3-pmu",
+     "arm,neoverse-v3ae-pmu",
+     "arm,rainier-pmu",
+     "cavium,thunder-pmu",
+     "brcm,vulcan-pmu",
+     "nvidia,carmel-pmu",
+     "nvidia,denver-pmu",
+     "samsung,mongoose-pmu"
+    ]
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "platform_driver_register",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/perf/arm_pmuv3.c",
+     "line": 1640,
+     "from": "drivers/perf/arm_pmuv3.c:armv8_pmu_driver_init",
+     "from_name": "armv8_pmu_driver_init",
+     "generated": false,
+     "initcall": {
+      "macro": "device_initcall",
+      "line": 1649
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/rtc/rtc-pl031.c:pl031_driver",
+   "var": "pl031_driver",
+   "file": "drivers/rtc/rtc-pl031.c",
+   "line": 456,
+   "struct": "amba_driver",
+   "name": "rtc-pl031",
+   "bus": "amba",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "pl031_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "pl031_remove"
+    }
+   },
+   "probe": "drivers/rtc/rtc-pl031.c:pl031_probe",
+   "remove": "drivers/rtc/rtc-pl031.c:pl031_remove",
+   "shutdown": null,
+   "id_table": {
+    "table": "pl031_ids",
+    "file": "drivers/rtc/rtc-pl031.c",
+    "line": 434,
+    "struct": "amba_id",
+    "entries": 3
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "module_amba_driver",
+     "callee": "drivers/amba/bus.c:__amba_driver_register",
+     "callee_name": "__amba_driver_register",
+     "file": "drivers/rtc/rtc-pl031.c",
+     "line": 465,
+     "from": null,
+     "from_name": "pl031_driver_init",
+     "generated": true,
+     "initcall": {
+      "macro": "module_amba_driver",
+      "line": 465
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/tty/serial/amba-pl011.c:arm_sbsa_uart_platform_driver",
+   "var": "arm_sbsa_uart_platform_driver",
+   "file": "drivers/tty/serial/amba-pl011.c",
+   "line": 3320,
+   "struct": "platform_driver",
+   "name": "sbsa-uart",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "sbsa_uart_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "sbsa_uart_remove"
+    }
+   },
+   "probe": "drivers/tty/serial/amba-pl011.c:sbsa_uart_probe",
+   "remove": "drivers/tty/serial/amba-pl011.c:sbsa_uart_remove",
+   "shutdown": null,
+   "of_match": {
+    "table": "sbsa_uart_of_match",
+    "file": "drivers/tty/serial/amba-pl011.c",
+    "line": 3307,
+    "struct": "of_device_id",
+    "entries": 1,
+    "compatible": [
+     "arm,sbsa-uart"
+    ]
+   },
+   "acpi_match": {
+    "table": "sbsa_uart_acpi_match",
+    "file": "drivers/tty/serial/amba-pl011.c",
+    "line": 3313,
+    "struct": "acpi_device_id",
+    "entries": 2,
+    "ids": [
+     "ARMH0011",
+     "ARMHB000"
+    ]
+   },
+   "pm": {
+    "var": "pl011_dev_pm_ops",
+    "file": "drivers/tty/serial/amba-pl011.c",
+    "line": 3225
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "platform_driver_register",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/tty/serial/amba-pl011.c",
+     "line": 3378,
+     "from": "drivers/tty/serial/amba-pl011.c:pl011_init",
+     "from_name": "pl011_init",
+     "generated": false,
+     "initcall": {
+      "macro": "arch_initcall",
+      "line": 3393
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/tty/serial/amba-pl011.c:pl011_driver",
+   "var": "pl011_driver",
+   "file": "drivers/tty/serial/amba-pl011.c",
+   "line": 3363,
+   "struct": "amba_driver",
+   "name": "uart-pl011",
+   "bus": "amba",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "pl011_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "pl011_remove"
+    }
+   },
+   "probe": "drivers/tty/serial/amba-pl011.c:pl011_probe",
+   "remove": "drivers/tty/serial/amba-pl011.c:pl011_remove",
+   "shutdown": null,
+   "id_table": {
+    "table": "pl011_ids",
+    "file": "drivers/tty/serial/amba-pl011.c",
+    "line": 3332,
+    "struct": "amba_id",
+    "entries": 4
+   },
+   "pm": {
+    "var": "pl011_dev_pm_ops",
+    "file": "drivers/tty/serial/amba-pl011.c",
+    "line": 3225
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "amba_driver_register",
+     "callee": "drivers/amba/bus.c:__amba_driver_register",
+     "callee_name": "__amba_driver_register",
+     "file": "drivers/tty/serial/amba-pl011.c",
+     "line": 3380,
+     "from": "drivers/tty/serial/amba-pl011.c:pl011_init",
+     "from_name": "pl011_init",
+     "generated": false,
+     "initcall": {
+      "macro": "arch_initcall",
+      "line": 3393
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers/virtio/virtio_mmio.c:virtio_mmio_driver",
+   "var": "virtio_mmio_driver",
+   "file": "drivers/virtio/virtio_mmio.c",
+   "line": 817,
+   "struct": "platform_driver",
+   "name": "virtio-mmio",
+   "bus": "platform",
+   "callbacks": {
+    "probe": {
+     "field": "probe",
+     "name": "virtio_mmio_probe"
+    },
+    "remove": {
+     "field": "remove",
+     "name": "virtio_mmio_remove"
+    }
+   },
+   "probe": "drivers/virtio/virtio_mmio.c:virtio_mmio_probe",
+   "remove": "drivers/virtio/virtio_mmio.c:virtio_mmio_remove",
+   "shutdown": null,
+   "of_match": {
+    "table": "virtio_mmio_match",
+    "file": "drivers/virtio/virtio_mmio.c",
+    "line": 803,
+    "struct": "of_device_id",
+    "entries": 1,
+    "compatible": [
+     "virtio,mmio"
+    ]
+   },
+   "acpi_match": {
+    "table": "virtio_mmio_acpi_match",
+    "file": "drivers/virtio/virtio_mmio.c",
+    "line": 810,
+    "struct": "acpi_device_id",
+    "entries": 1,
+    "ids": [
+     "LNRO0005"
+    ]
+   },
+   "pm": {
+    "var": "virtio_mmio_pm_ops",
+    "file": "drivers/virtio/virtio_mmio.c",
+    "line": 573
+   },
+   "build": "builtin",
+   "registration": [
+    {
+     "how": "platform_driver_register",
+     "callee": "drivers/base/platform.c:__platform_driver_register",
+     "callee_name": "__platform_driver_register",
+     "file": "drivers/virtio/virtio_mmio.c",
+     "line": 832,
+     "from": "drivers/virtio/virtio_mmio.c:virtio_mmio_init",
+     "from_name": "virtio_mmio_init",
+     "generated": false,
+     "initcall": {
+      "macro": "module_init",
+      "line": 841
+     }
+    }
+   ]
+  }
+ ],
+ "of_declare": [
+  {
+   "name": "cortex_a15_gic",
+   "macro": "IRQCHIP_DECLARE",
+   "file": "drivers/irqchip/irq-gic.c",
+   "line": 1518,
+   "compatible": "arm,cortex-a15-gic",
+   "init": "drivers/irqchip/irq-gic.c:gic_of_init",
+   "build": "builtin"
+  },
+  {
+   "name": "armv8_arch_timer",
+   "macro": "TIMER_OF_DECLARE",
+   "file": "drivers/clocksource/arm_arch_timer.c",
+   "line": 1217,
+   "compatible": "arm,armv8-timer",
+   "init": "drivers/clocksource/arm_arch_timer.c:arch_timer_of_init",
+   "build": "builtin"
+  }
+ ],
+ "flows": [
+  {
+   "bus": "amba",
+   "register": "drivers/amba/bus.c:__amba_driver_register",
+   "match_path": [
+    {
+     "symbol": "drivers/amba/bus.c:__amba_driver_register",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/base.h:driver_match_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/amba/bus.c:amba_match",
+     "edge": "indirect"
+    }
+   ],
+   "probe_path": [
+    {
+     "symbol": "drivers/amba/bus.c:__amba_driver_register",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:really_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:call_driver_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/amba/bus.c:amba_probe",
+     "edge": "indirect"
+    }
+   ]
+  },
+  {
+   "bus": "i2c",
+   "register": "drivers/i2c/i2c-core-base.c:i2c_register_driver",
+   "match_path": [
+    {
+     "symbol": "drivers/i2c/i2c-core-base.c:i2c_register_driver",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/base.h:driver_match_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/i2c/i2c-core-base.c:i2c_device_match",
+     "edge": "indirect"
+    }
+   ],
+   "probe_path": [
+    {
+     "symbol": "drivers/i2c/i2c-core-base.c:i2c_register_driver",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:really_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:call_driver_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/i2c/i2c-core-base.c:i2c_device_probe",
+     "edge": "indirect"
+    }
+   ]
+  },
+  {
+   "bus": "mdio_bus",
+   "register": "drivers/net/phy/phy_device.c:phy_drivers_register",
+   "match_path": [
+    {
+     "symbol": "drivers/net/phy/phy_device.c:phy_drivers_register",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/net/phy/phy_device.c:phy_driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/base.h:driver_match_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/net/phy/mdio_bus_provider.c:mdio_bus_match",
+     "edge": "indirect"
+    }
+   ],
+   "probe_path": [
+    {
+     "symbol": "drivers/net/phy/phy_device.c:phy_drivers_register",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/net/phy/phy_device.c:phy_driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:really_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:call_driver_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/net/phy/mdio_device.c:mdio_probe",
+     "edge": "indirect"
+    }
+   ]
+  },
+  {
+   "bus": "platform",
+   "register": "drivers/base/platform.c:__platform_driver_register",
+   "match_path": [
+    {
+     "symbol": "drivers/base/platform.c:__platform_driver_register",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/base.h:driver_match_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/platform.c:platform_match",
+     "edge": "indirect"
+    }
+   ],
+   "probe_path": [
+    {
+     "symbol": "drivers/base/platform.c:__platform_driver_register",
+     "edge": null
+    },
+    {
+     "symbol": "drivers/base/driver.c:driver_register",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/bus.c:bus_add_driver",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_attach",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_attach",
+     "edge": "callback"
+    },
+    {
+     "symbol": "drivers/base/dd.c:driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:__driver_probe_device",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:really_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/dd.c:call_driver_probe",
+     "edge": "direct"
+    },
+    {
+     "symbol": "drivers/base/platform.c:platform_probe",
+     "edge": "indirect"
+    }
+   ]
+  }
+ ],
+ "devicetrees": [
+  {
+   "id": "qemu-virt",
+   "title": "QEMU virt machine (arm64), dumped by T20 (sample: driver lists cut to the sample's drivers)",
+   "source": "$KC_BUILD_ROOT/qemu-virt/virt.dtb",
+   "kind": "dtb",
+   "model": "linux,dummy-virt",
+   "compatible": [
+    "linux,dummy-virt"
+   ],
+   "nodes_total": 59,
+   "stats": {
+    "nodes_with_compatible": 48,
+    "enabled": 48,
+    "matched_driver": 39,
+    "matched_of_declare": 2,
+    "amba_runtime": 3,
+    "unmatched": 4,
+    "disabled": 0,
+    "drivers_with_of_match": 2158,
+    "drivers_matched": 8,
+    "drivers_unmatched": 2150
+   },
+   "nodes": [
+    {
+     "path": "/psci",
+     "compatible": [
+      "arm,psci-1.0",
+      "arm,psci-0.2",
+      "arm,psci"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "arm,psci-1.0",
+      "drivers": [
+       "drivers/cpuidle/cpuidle-psci-domain.c:psci_cpuidle_domain_driver"
+      ]
+     }
+    },
+    {
+     "path": "/platform-bus@c000000",
+     "compatible": [
+      "qemu,platform",
+      "simple-bus"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "simple-bus",
+      "drivers": [
+       "drivers/bus/simple-pm-bus.c:simple_pm_bus_driver"
+      ]
+     }
+    },
+    {
+     "path": "/fw-cfg@9020000",
+     "compatible": [
+      "qemu,fw-cfg-mmio"
+     ],
+     "status": "okay",
+     "match": null
+    },
+    {
+     "path": "/virtio_mmio@a000000",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000200",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000400",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000600",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000800",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000a00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000c00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a000e00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001000",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001200",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001400",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001600",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001800",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001a00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001c00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a001e00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002000",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002200",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002400",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002600",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002800",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002a00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002c00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a002e00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003000",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003200",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003400",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003600",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003800",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003a00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003c00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/virtio_mmio@a003e00",
+     "compatible": [
+      "virtio,mmio"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "virtio,mmio",
+      "drivers": [
+       "drivers/virtio/virtio_mmio.c:virtio_mmio_driver"
+      ]
+     }
+    },
+    {
+     "path": "/gpio-keys",
+     "compatible": [
+      "gpio-keys"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "gpio-keys",
+      "drivers": [
+       "drivers/input/keyboard/gpio_keys.c:gpio_keys_device_driver"
+      ]
+     }
+    },
+    {
+     "path": "/pl061@9030000",
+     "compatible": [
+      "arm,pl061",
+      "arm,primecell"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "amba",
+      "compatible": "arm,primecell",
+      "drivers": [
+       "drivers/gpio/gpio-pl061.c:pl061_gpio_driver",
+       "drivers/rtc/rtc-pl031.c:pl031_driver",
+       "drivers/tty/serial/amba-pl011.c:pl011_driver"
+      ]
+     }
+    },
+    {
+     "path": "/pcie@10000000",
+     "compatible": [
+      "pci-host-ecam-generic"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "pci-host-ecam-generic",
+      "drivers": [
+       "drivers/pci/controller/pci-host-generic.c:gen_pci_driver"
+      ]
+     }
+    },
+    {
+     "path": "/pl031@9010000",
+     "compatible": [
+      "arm,pl031",
+      "arm,primecell"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "amba",
+      "compatible": "arm,primecell",
+      "drivers": [
+       "drivers/gpio/gpio-pl061.c:pl061_gpio_driver",
+       "drivers/rtc/rtc-pl031.c:pl031_driver",
+       "drivers/tty/serial/amba-pl011.c:pl011_driver"
+      ]
+     }
+    },
+    {
+     "path": "/pl011@9000000",
+     "compatible": [
+      "arm,pl011",
+      "arm,primecell"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "amba",
+      "compatible": "arm,primecell",
+      "drivers": [
+       "drivers/gpio/gpio-pl061.c:pl061_gpio_driver",
+       "drivers/rtc/rtc-pl031.c:pl031_driver",
+       "drivers/tty/serial/amba-pl011.c:pl011_driver"
+      ]
+     }
+    },
+    {
+     "path": "/pmu",
+     "compatible": [
+      "arm,armv8-pmuv3"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "arm,armv8-pmuv3",
+      "drivers": [
+       "drivers/perf/arm_pmuv3.c:armv8_pmu_driver"
+      ]
+     }
+    },
+    {
+     "path": "/intc@8000000",
+     "compatible": [
+      "arm,cortex-a15-gic"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "of_declare",
+      "compatible": "arm,cortex-a15-gic",
+      "of_declare": [
+       0
+      ]
+     }
+    },
+    {
+     "path": "/intc@8000000/v2m@8020000",
+     "compatible": [
+      "arm,gic-v2m-frame"
+     ],
+     "status": "okay",
+     "match": null
+    },
+    {
+     "path": "/flash@0",
+     "compatible": [
+      "cfi-flash"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "cfi-flash",
+      "drivers": [
+       "drivers/mtd/maps/physmap-core.c:physmap_flash_driver"
+      ]
+     }
+    },
+    {
+     "path": "/cpus/cpu@0",
+     "compatible": [
+      "arm,cortex-a57"
+     ],
+     "status": "okay",
+     "match": null
+    },
+    {
+     "path": "/cpus/cpu@1",
+     "compatible": [
+      "arm,cortex-a57"
+     ],
+     "status": "okay",
+     "match": null
+    },
+    {
+     "path": "/timer",
+     "compatible": [
+      "arm,armv8-timer",
+      "arm,armv7-timer"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "of_declare",
+      "compatible": "arm,armv8-timer",
+      "of_declare": [
+       1
+      ]
+     }
+    },
+    {
+     "path": "/apb-pclk",
+     "compatible": [
+      "fixed-clock"
+     ],
+     "status": "okay",
+     "match": {
+      "by": "driver",
+      "compatible": "fixed-clock",
+      "drivers": [
+       "drivers/clk/clk-fixed-rate.c:of_fixed_clk_driver"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

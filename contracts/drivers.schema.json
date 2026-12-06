@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/drivers.schema.json",
+  "title": "Kernel City drivers",
+  "description": "The driver model for one build configuration (T22): buses, driver structures with their match tables, probe/remove functions and registration path, early OF init tables, registration-to-probe flows per bus, and device trees matched against the drivers. Function references are symbol ids from symbols.json; paths are tree paths.",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "build", "generated_by", "buses", "drivers"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": "drivers" },
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "type": "string" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["arch", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "arch": { "type": "string" },
+        "config": { "type": "string" },
+        "compiler": { "type": "string" }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T[0-9]+$" },
+        "tool": { "type": "string" },
+        "provenance": { "type": "string" },
+        "sample_of": { "description": "For fixture samples: the document this is an excerpt of", "type": "string" }
+      }
+    },
+    "buses": { "type": "array", "items": { "$ref": "#/$defs/bus" } },
+    "drivers": { "type": "array", "items": { "$ref": "#/$defs/driver" } },
+    "of_declare": { "type": "array", "items": { "$ref": "#/$defs/of_declare" } },
+    "flows": { "type": "array", "items": { "$ref": "#/$defs/flow" } },
+    "devicetrees": { "type": "array", "items": { "$ref": "#/$defs/devicetree" } }
+  },
+  "$defs": {
+    "symbol_id": { "type": "string", "pattern": "^[^:]+:[A-Za-z_][A-Za-z0-9_]*(@[0-9]+)?$" },
+    "symbol_ref": { "oneOf": [{ "$ref": "#/$defs/symbol_id" }, { "type": "null" }] },
+    "ident": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+    "line": { "type": "integer", "minimum": 1 },
+    "build_status": { "enum": ["builtin", "module", "not_built", "unknown"] },
+    "bus": {
+      "type": "object",
+      "required": ["id", "name", "var", "file", "line", "match", "probe", "remove"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "Unique bus id: the bus_type .name, e.g. platform", "type": "string" },
+        "name": { "description": "bus_type .name string", "type": "string" },
+        "var": { "$ref": "#/$defs/ident" },
+        "file": { "type": "string" },
+        "line": { "$ref": "#/$defs/line" },
+        "match": { "$ref": "#/$defs/symbol_ref" },
+        "probe": { "$ref": "#/$defs/symbol_ref" },
+        "remove": { "$ref": "#/$defs/symbol_ref" },
+        "shutdown": { "$ref": "#/$defs/symbol_ref" },
+        "driver_structs": { "description": "Driver structures whose registration sets this bus, e.g. platform_driver", "type": "array", "items": { "type": "string" } },
+        "register": { "description": "Functions that assign this bus to a driver structure, e.g. __platform_driver_register", "type": "array", "items": { "$ref": "#/$defs/symbol_id" } },
+        "dispatch": {
+          "description": "Callers of the bus's and its drivers' callbacks: probe/match/remove (bus_type members, e.g. call_driver_probe) and driver_probe/driver_remove/driver_shutdown (driver-structure members, e.g. platform_probe)",
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/symbol_id" } }
+        }
+      }
+    },
+    "match_table": {
+      "type": "object",
+      "required": ["table", "file", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "table": { "description": "Table variable, e.g. virtio_mmio_match", "type": "string" },
+        "file": { "type": "string" },
+        "line": { "$ref": "#/$defs/line" },
+        "struct": { "description": "Entry type, e.g. of_device_id", "type": "string" },
+        "entries": { "description": "Non-empty entries (the sentinel is not counted)", "type": "integer", "minimum": 0 },
+        "compatible": { "description": "of_device_id .compatible strings", "type": "array", "items": { "type": "string" } },
+        "ids": { "description": "acpi_device_id .id strings", "type": "array", "items": { "type": "string" } },
+        "names": { "description": "*_device_id .name strings", "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "required": ["how", "callee", "callee_name", "file", "line", "from", "from_name", "generated"],
+      "additionalProperties": false,
+      "properties": {
+        "how": { "description": "Macro or function written at the call, e.g. module_platform_driver, platform_driver_register, i2c_add_driver", "type": "string" },
+        "callee": { "description": "Function actually called, e.g. drivers/base/platform.c:__platform_driver_register", "$ref": "#/$defs/symbol_ref" },
+        "callee_name": { "type": ["string", "null"] },
+        "file": { "type": "string" },
+        "line": { "$ref": "#/$defs/line" },
+        "from": { "description": "Init function making the call, or null when a macro generated it (module_platform_driver)", "$ref": "#/$defs/symbol_ref" },
+        "from_name": { "type": "string" },
+        "generated": { "description": "true when the calling function's name is not written in the source (macro-generated)", "type": "boolean" },
+        "group": { "description": "Array of drivers registered together (platform_register_drivers)", "type": "string" },
+        "initcall": {
+          "description": "Initcall macro naming the init function (module_init, arch_initcall...), or the registration macro that expands to one",
+          "oneOf": [
+            { "type": "null" },
+            { "type": "object", "required": ["macro", "line"], "additionalProperties": false,
+              "properties": { "macro": { "type": "string" }, "line": { "$ref": "#/$defs/line" } } }
+          ]
+        }
+      }
+    },
+    "driver": {
+      "type": "object",
+      "required": ["id", "var", "file", "line", "struct", "name", "bus", "probe", "remove", "shutdown", "build", "registration"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "<file>:<variable>, with #<index> for an element of an array of drivers", "type": "string", "pattern": "^[^:]+:[A-Za-z_][A-Za-z0-9_]*(#[0-9]+)?$" },
+        "var": { "$ref": "#/$defs/ident" },
+        "file": { "type": "string" },
+        "line": { "$ref": "#/$defs/line" },
+        "index": { "type": "integer", "minimum": 0 },
+        "struct": { "description": "Driver structure, e.g. platform_driver", "type": "string" },
+        "name": { "description": "Driver name string (driver.name, or the structure's own name)", "type": ["string", "null"] },
+        "bus": { "description": "Bus id from buses[], or null if unknown", "type": ["string", "null"] },
+        "probe": { "$ref": "#/$defs/symbol_ref" },
+        "remove": { "$ref": "#/$defs/symbol_ref" },
+        "shutdown": { "$ref": "#/$defs/symbol_ref" },
+        "callbacks": {
+          "description": "Where probe/remove/shutdown were found: the member path and the function name as written",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "required": ["field", "name"], "additionalProperties": false,
+            "properties": { "field": { "type": "string" }, "name": { "type": "string" } }
+          }
+        },
+        "of_match": { "$ref": "#/$defs/match_table" },
+        "acpi_match": { "$ref": "#/$defs/match_table" },
+        "id_table": { "$ref": "#/$defs/match_table" },
+        "pm": {
+          "type": "object", "required": ["var"], "additionalProperties": false,
+          "properties": { "var": { "type": "string" }, "file": { "type": ["string", "null"] }, "line": { "type": "integer" } }
+        },
+        "build": { "$ref": "#/$defs/build_status" },
+        "module": { "description": "Module name when build is module", "type": "string" },
+        "registration": { "type": "array", "items": { "$ref": "#/$defs/registration" } }
+      }
+    },
+    "of_declare": {
+      "type": "object",
+      "required": ["name", "file", "line", "compatible", "init"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "macro": { "description": "e.g. IRQCHIP_DECLARE, TIMER_OF_DECLARE", "type": ["string", "null"] },
+        "file": { "type": "string" },
+        "line": { "$ref": "#/$defs/line" },
+        "compatible": { "type": "string" },
+        "init": { "$ref": "#/$defs/symbol_ref" },
+        "build": { "$ref": "#/$defs/build_status" }
+      }
+    },
+    "flow_step": {
+      "type": "object",
+      "required": ["symbol", "edge"],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": { "$ref": "#/$defs/symbol_id" },
+        "edge": { "description": "How the previous step reaches this one (null for the first step)", "enum": ["direct", "indirect", "driver-model", "callback", null] }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "required": ["bus", "register", "match_path", "probe_path"],
+      "additionalProperties": false,
+      "properties": {
+        "bus": { "type": "string" },
+        "register": { "$ref": "#/$defs/symbol_id" },
+        "match_path": { "oneOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/flow_step" } }] },
+        "probe_path": { "oneOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/flow_step" } }] }
+      }
+    },
+    "dt_node": {
+      "type": "object",
+      "required": ["path", "compatible", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "description": "Node path in the device tree, e.g. /pl011@9000000", "type": "string" },
+        "compatible": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "match": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "object", "required": ["by", "compatible"], "additionalProperties": false,
+              "properties": {
+                "by": { "enum": ["driver", "of_declare", "amba"] },
+                "compatible": { "type": "string" },
+                "drivers": { "description": "Driver ids (for amba: candidates, matched at run time by peripheral id)", "type": "array", "items": { "type": "string" } },
+                "of_declare": { "description": "Indexes into of_declare[]", "type": "array", "items": { "type": "integer", "minimum": 0 } }
+              } }
+          ]
+        }
+      }
+    },
+    "devicetree": {
+      "type": "object",
+      "required": ["id", "title", "source", "kind", "nodes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "source": { "description": "A tree path for an in-tree DTS, else where the blob came from", "type": "string" },
+        "kind": { "enum": ["dtb", "dts"] },
+        "model": { "type": ["string", "null"] },
+        "compatible": { "type": "array", "items": { "type": "string" } },
+        "nodes_total": { "type": "integer", "minimum": 0 },
+        "nodes": { "description": "Nodes with a compatible property", "type": "array", "items": { "$ref": "#/$defs/dt_node" } },
+        "stats": { "type": "object", "additionalProperties": { "type": "integer" } }
+      }
+    }
+  }
+}

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
 
-CONTRACTS = ["tree", "symbols", "calls", "layout", "overlay", "initcalls"]
+CONTRACTS = ["tree", "symbols", "calls", "layout", "overlay", "initcalls", "drivers"]
 SAMPLES = sorted((ROOT / "fixtures" / "samples").glob("*.json"))
 PINNED = "28a23309c8e40d651faf4cc3cc9b71458a11b987"
 

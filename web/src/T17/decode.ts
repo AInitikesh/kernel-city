@@ -58,7 +58,7 @@ export interface CorePack {
     kconfig: PartInfo | null;
     shards: ShardInfo[];
     overlays: Record<string, PartInfo & { overlay?: string }>;
-    /** Other whole documents by name (T21: "initcalls"). Absent in older packs. */
+    /** Other whole documents by name (T21 "initcalls", T22 "drivers"). Absent in older packs. */
     docs?: Record<string, PartInfo & { contract?: string }>;
     src: SrcIndexInfo | null;
     symbols: {
