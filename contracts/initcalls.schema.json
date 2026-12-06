@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernel-city.local/contracts/initcalls.schema.json",
+  "title": "Kernel City initcalls",
+  "description": "The ordered initcalls of one linked build, read from the initcall arrays of vmlinux (T21, data/initcalls.json). Order is run order: early, levels 0-7 (each level's array also holds its _sync and, for level 5, rootfs entries), then console. Edges from the runner (do_one_initcall, console_init) to each initcall are proven by the linker, so they are confirmed. Additive: calls.json is not changed.",
+  "type": "object",
+  "required": ["contract", "schema_version", "kernel", "build", "generated_by", "runners", "levels", "initcalls", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": "initcalls" },
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "kernel": {
+      "type": "object",
+      "required": ["version", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "describe": { "type": "string" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["arch", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "arch": { "type": "string" },
+        "config": { "type": "string" },
+        "compiler": { "type": "string" }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["task", "tool"],
+      "additionalProperties": true,
+      "properties": {
+        "task": { "type": "string", "pattern": "^T[0-9]+$" },
+        "tool": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    },
+    "runners": {
+      "description": "Functions that call through the initcall arrays.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "file", "levels"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "description": "Symbol id, or null when the runner is not in symbols.json (the fixture slice has no init/).", "oneOf": [{ "$ref": "#/$defs/symbol_id" }, { "type": "null" }] },
+          "name": { "$ref": "#/$defs/c_name" },
+          "file": { "type": "string" },
+          "line": { "description": "Line of the call through the pointer (e.g. ret = fn();)", "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+          "levels": { "type": "array", "items": { "$ref": "#/$defs/level" } }
+        }
+      }
+    },
+    "levels": {
+      "description": "Runtime levels present in this build, in run order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["level", "name", "start_symbol", "end_symbol", "runner", "count", "sections"],
+        "additionalProperties": false,
+        "properties": {
+          "level": { "$ref": "#/$defs/level" },
+          "name": { "description": "init/main.c initcall_level_names, or early / console", "type": "string" },
+          "start_symbol": { "type": "string" },
+          "end_symbol": { "type": "string" },
+          "runner": { "$ref": "#/$defs/c_name" },
+          "count": { "type": "integer", "minimum": 0 },
+          "sections": { "description": "Input sections found in this level's array, in link order", "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "initcalls": {
+      "description": "One entry per array slot, sorted by order.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/initcall" }
+    },
+    "edges": {
+      "description": "runner -> initcall, one per initcall whose runner is in symbols.json.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "symbol_id": { "type": "string", "pattern": "^[^:]+:[A-Za-z_][A-Za-z0-9_]*(@[0-9]+)?$" },
+    "c_name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+    "level": { "enum": ["early", "0", "1", "2", "3", "4", "5", "6", "7", "console"] },
+    "hex": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "initcall": {
+      "type": "object",
+      "required": ["order", "level", "position", "function", "section"],
+      "additionalProperties": false,
+      "properties": {
+        "order": { "description": "0-based run order over the whole build", "type": "integer", "minimum": 0 },
+        "level": { "$ref": "#/$defs/level" },
+        "position": { "description": "0-based index in the level's array (link order)", "type": "integer", "minimum": 0 },
+        "function": { "description": "Function the entry points at (vmlinux symbol at the entry's target)", "$ref": "#/$defs/c_name" },
+        "symbol": { "description": "Symbol id in symbols.json. Absent when unresolved.", "$ref": "#/$defs/symbol_id" },
+        "file": { "description": "Source file holding the registering macro (may be a file #included by the object's source)", "type": "string" },
+        "line": { "description": "Line of the registering macro (from the entry symbol's __LINE__)", "type": "integer", "minimum": 1 },
+        "macro": { "description": "Registering macro spelled at file:line, e.g. module_init, subsys_initcall_sync, module_platform_driver", "$ref": "#/$defs/c_name" },
+        "macro_arg": { "description": "The macro's first argument when it differs from function, e.g. the driver struct of module_platform_driver", "$ref": "#/$defs/c_name" },
+        "section": { "description": "Input section, e.g. .initcall6s.init, .initcallrootfs.init, .con_initcall.init", "type": "string" },
+        "sync": { "description": "From a *_initcall_sync macro (.initcall<N>s.init)", "type": "boolean" },
+        "object": { "description": "Object file in the build dir that holds the entry", "type": "string" },
+        "entry": { "description": "Entry symbol, __initcall__kmod_<mod>__<counter>_<line>_<fn><id>", "type": "string" },
+        "entry_address": { "$ref": "#/$defs/hex" },
+        "function_address": { "$ref": "#/$defs/hex" },
+        "unresolved": { "description": "Why symbol is absent: macro-generated by <macro>, renamed by #define in <file>, assembly, not in symbols.json, ...", "type": "string" }
+      },
+      "oneOf": [
+        { "required": ["symbol"], "not": { "required": ["unresolved"] } },
+        { "required": ["unresolved"], "not": { "required": ["symbol"] } }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "required": ["caller", "callee", "callee_name", "kind", "confidence", "source", "file", "line", "order"],
+      "additionalProperties": false,
+      "properties": {
+        "caller": { "$ref": "#/$defs/symbol_id" },
+        "callee": { "oneOf": [{ "$ref": "#/$defs/symbol_id" }, { "type": "null" }] },
+        "callee_name": { "$ref": "#/$defs/c_name" },
+        "kind": { "const": "initcall" },
+        "confidence": { "const": "confirmed" },
+        "source": { "const": "linker-section" },
+        "file": { "description": "File of the call through the pointer (the runner's file)", "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "order": { "description": "The initcall's order", "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

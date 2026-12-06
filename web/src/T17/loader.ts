@@ -15,6 +15,7 @@ import type {
   ChurnOverlay,
   ConfigOverlay,
   ContextOverlay,
+  InitcallsDoc,
   KconfigSymbol,
   OverlayDoc,
   TreeDoc,
@@ -230,6 +231,15 @@ export class Pack {
     return this.overlay<ChurnOverlay>("churn");
   }
 
+  /** T21's initcalls document, or null when the pack has none (older packs, no data/initcalls.json). */
+  async initcalls(): Promise<InitcallsDoc | null> {
+    const info = (await this.core()).parts.docs?.initcalls;
+    if (!info) return null;
+    const doc = await this.json<InitcallsDoc>(info.file);
+    if (!isCompatible(doc, "initcalls")) throw new Error("initcalls: wrong contract or major version");
+    return doc;
+  }
+
   /** Sum of bytes fetched so far (as received). */
   fetchedBytes(): number {
     return this.fetched.reduce((n, p) => n + p.bytes, 0);
@@ -242,13 +252,13 @@ export class Pack {
 // fixture pack (committed, made from fixtures/samples) is used instead.
 // Source packs (data/pkg/src) are left out here on purpose; see srcpack.ts.
 const dataParts = import.meta.glob<string>(
-  ["../../../data/pkg/*.json.gz", "../../../data/pkg/sym/*.json.gz", "../../../data/pkg/overlay/*.json.gz"],
+  ["../../../data/pkg/*.json.gz", "../../../data/pkg/sym/*.json.gz", "../../../data/pkg/overlay/*.json.gz", "../../../data/pkg/doc/*.json.gz"],
   { query: "?url", import: "default", eager: true },
 );
 // Lazy: the fixture parts are tiny, and Vite would inline them (base64) into the
 // entry chunk if they were eager.
 const fixtureParts = import.meta.glob<string>(
-  ["./fixture-pkg/*.json.gz", "./fixture-pkg/sym/*.json.gz", "./fixture-pkg/overlay/*.json.gz"],
+  ["./fixture-pkg/*.json.gz", "./fixture-pkg/sym/*.json.gz", "./fixture-pkg/overlay/*.json.gz", "./fixture-pkg/doc/*.json.gz"],
   { query: "?url", import: "default" },
 );
 

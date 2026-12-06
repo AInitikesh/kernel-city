@@ -123,7 +123,7 @@ export interface CallEdge {
   line: number;
   count?: number;
   via?: { struct?: string; field: string; table?: string; table_file?: string; table_line?: number };
-  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex";
+  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "linker-section";
   confirmed_by?: string;
 }
 
@@ -202,7 +202,70 @@ export interface TraceOverlay extends Doc<"overlay"> {
 }
 
 export type OverlayDoc = ConfigOverlay | ChurnOverlay | ContextOverlay | TraceOverlay;
-export type AnyDoc = TreeDoc | SymbolsDoc | CallsDoc | LayoutDoc | OverlayDoc;
+
+/* ---------- initcalls (T21, additive) ---------- */
+
+/** Runtime level: early, initcall levels 0-7 (each with its _sync and, for 5, rootfs entries), console. */
+export type InitcallLevel = "early" | "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "console";
+
+export interface InitcallRunner {
+  id: SymbolId | null; // null when not in symbols.json (fixture slice)
+  name: string; // "do_one_initcall" | "console_init"
+  file: string;
+  line?: number | null; // the call through the pointer
+  levels: InitcallLevel[];
+}
+
+export interface InitcallLevelInfo {
+  level: InitcallLevel;
+  name: string; // "pure", "core", ... or "early" / "console"
+  start_symbol: string;
+  end_symbol: string;
+  runner: string;
+  count: number;
+  sections: string[];
+}
+
+export interface Initcall {
+  order: number; // run order over the build
+  level: InitcallLevel;
+  position: number; // index in the level's array (link order)
+  function: string;
+  symbol?: SymbolId; // absent when unresolved
+  file?: string; // file holding the registering macro
+  line?: number;
+  macro?: string; // e.g. "module_init", "subsys_initcall_sync", "module_platform_driver"
+  macro_arg?: string;
+  section: string; // e.g. ".initcall6s.init"
+  sync?: boolean;
+  object?: string;
+  entry?: string;
+  entry_address?: string;
+  function_address?: string;
+  unresolved?: string; // why symbol is absent
+}
+
+export interface InitcallEdge {
+  caller: SymbolId;
+  callee: SymbolId | null;
+  callee_name: string;
+  kind: "initcall";
+  confidence: "confirmed";
+  source: "linker-section";
+  file: string;
+  line: number;
+  order: number;
+}
+
+export interface InitcallsDoc extends Doc<"initcalls"> {
+  build: Omit<Build, "extractor">;
+  runners: InitcallRunner[];
+  levels: InitcallLevelInfo[];
+  initcalls: Initcall[];
+  edges: InitcallEdge[];
+}
+
+export type AnyDoc = TreeDoc | SymbolsDoc | CallsDoc | LayoutDoc | OverlayDoc | InitcallsDoc;
 
 /** Cheap runtime guard: right contract and a compatible major version. */
 export function isCompatible(doc: { contract?: unknown; schema_version?: unknown }, contract: AnyDoc["contract"]): boolean {

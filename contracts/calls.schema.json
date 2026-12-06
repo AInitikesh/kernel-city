@@ -83,7 +83,7 @@
             "table_line": { "type": "integer", "minimum": 1 }
           }
         },
-        "source": { "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex"] },
+        "source": { "description": "linker-section: a call through a pointer the linker placed in an initcall array (T21); such edges are indirect and confirmed.", "enum": ["libclang", "clang-plugin", "initializer-scan", "trace", "regex", "linker-section"] },
         "confirmed_by": { "description": "For indirect edges confirmed later: e.g. a trace file name", "type": "string" }
       },
       "allOf": [

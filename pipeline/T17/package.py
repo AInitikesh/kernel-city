@@ -7,7 +7,7 @@
     python3 pipeline/T17/package.py --fixtures --out DIR # pack fixtures/samples (tests, demo fallback)
 
 Inputs are the pipeline outputs in data/ (T1 tree, T6 layout, T7/T8 symbols and
-calls, T3 churn, T14 context) and T2's data/build/<arch>-<config>/files.tsv for the
+calls, T3 churn, T14 context, T21 initcalls) and T2's data/build/<arch>-<config>/files.tsv for the
 full config overlay. Nothing is recomputed: every part decodes back to exactly
 the input documents (see kcpack.py and --verify). Output parts end in .json.gz
 or .pack.gz, so tools/validate.py, which walks data/**/*.json, skips them.
@@ -83,9 +83,10 @@ def full_config_overlay(data: Path, arch: str, config: str) -> dict | None:
 
 # ------------------------------------------------------------------------ main
 def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict | None,
-            overlays: dict[str, dict], out: Path, target: int = SHARD_TARGET, src_index: dict | None = None) -> dict:
+            overlays: dict[str, dict], out: Path, target: int = SHARD_TARGET, src_index: dict | None = None,
+            docs: dict[str, dict] | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    for old in list(out.glob("sym/*.json.gz")) + list(out.glob("overlay/*.json.gz")):
+    for old in list(out.glob("sym/*.json.gz")) + list(out.glob("overlay/*.json.gz")) + list(out.glob("doc/*.json.gz")):
         old.unlink()
     w = Writer(out)
     t0 = time.time()
@@ -141,6 +142,9 @@ def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict 
     for name, doc in overlays.items():
         ov_parts[name] = w.put(f"overlay/{name}.json.gz", doc)
         ov_parts[name]["overlay"] = doc.get("overlay")
+    # T21: other whole documents (initcalls), gzip of the doc, loaded on demand.
+    doc_parts = {name: dict(w.put(f"doc/{name}.json.gz", doc), contract=doc.get("contract"))
+                 for name, doc in (docs or {}).items()}
 
     core.update({
         "format": K.FORMAT, "format_version": K.FORMAT_VERSION,
@@ -150,7 +154,7 @@ def package(tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict 
                                        "columnar parts; decodes back to the same documents (package.py --verify)."},
         "file_shard": rle(file_shard),
         "parts": {"detail": detail_part, "kconfig": kconfig_part, "shards": shard_parts, "overlays": ov_parts, "src": src_index,
-                  "symbols": sym_meta},
+                  "symbols": sym_meta, **({"docs": doc_parts} if doc_parts else {})},
     })
     core_info = w.put("core.json.gz", core)
     log(f"core.json.gz {core_info['bytes'] / 1e6:.2f} MB gz ({core_info['raw_bytes'] / 1e6:.1f} MB raw)")
@@ -177,7 +181,7 @@ def read_part(out: Path, name: str):
 
 
 def verify(out: Path, tree: dict, layout: dict, symbols_doc: dict | None, calls_doc: dict | None,
-           overlays: dict[str, dict]) -> list[str]:
+           overlays: dict[str, dict], docs: dict[str, dict] | None = None) -> list[str]:
     """Decode every part and compare with the input documents. Returns problems."""
     bad = []
     core = read_part(out, "core.json.gz")
@@ -242,6 +246,10 @@ def verify(out: Path, tree: dict, layout: dict, symbols_doc: dict | None, calls_
     for name, doc in overlays.items():
         if read_part(out, parts["overlays"][name]["file"]) != doc:
             bad.append(f"overlay {name} differs")
+    for name, doc in (docs or {}).items():
+        info = parts.get("docs", {}).get(name)
+        if not info or read_part(out, info["file"]) != doc:
+            bad.append(f"document {name} differs")
     return bad
 
 
@@ -360,6 +368,7 @@ def main(argv=None) -> int:
                 name = doc["overlay"] if doc["overlay"] != "config" else \
                     f"config-{doc['build']['arch']}-{doc['build']['config']}"
                 overlays[name] = doc
+        docs = {"initcalls": load(sm / "initcalls.sample.json")} if (sm / "initcalls.sample.json").exists() else {}
     else:
         tree, layout = load(data / "tree.json"), load(data / "layout.json")
         symbols = load(data / "symbols.json") if (data / "symbols.json").exists() else None
@@ -371,9 +380,10 @@ def main(argv=None) -> int:
         for name in ("context", "churn"):
             if (data / f"{name}.json").exists():
                 overlays[name] = load(data / f"{name}.json")
+        docs = {"initcalls": load(data / "initcalls.json")} if (data / "initcalls.json").exists() else {}
 
     if a.verify:
-        bad = verify(out, tree, layout, symbols, calls, overlays)
+        bad = verify(out, tree, layout, symbols, calls, overlays, docs)
         for b in bad[:50]:
             log("FAIL " + b)
         log("verify: " + ("ok, every part decodes to its input document" if not bad else f"{len(bad)} problems"))
@@ -389,7 +399,7 @@ def main(argv=None) -> int:
             src_index = {"file": "src/index.json.gz", "bytes": len(raw), "raw_bytes": len(K.ungz(raw)),
                          "packs": len(idx["packs"]), "packs_bytes": sum(p["bytes"] for p in idx["packs"])}
             log("keeping existing source packs (rerun with --src to rebuild)")
-    package(tree, layout, symbols, calls, overlays, out, a.target, src_index)
+    package(tree, layout, symbols, calls, overlays, out, a.target, src_index, docs)
     return 0
 
 
