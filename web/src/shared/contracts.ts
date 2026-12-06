@@ -123,7 +123,7 @@ export interface CallEdge {
   line: number;
   count?: number;
   via?: { struct?: string; field: string; table?: string; table_file?: string; table_line?: number };
-  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex";
+  source: "libclang" | "clang-plugin" | "initializer-scan" | "trace" | "regex" | "linker-section";
   confirmed_by?: string;
 }
 
