@@ -109,6 +109,8 @@ export class InitcallsOverlay implements OverlaySlot {
       }
       this.model = new InitcallModel(doc);
       this.edgesAdded = installEdges(ctx.data, toCallEdges(doc));
+      // T18's "data changed" hook (Shell.refreshData): the graph and inspector re-read callees.
+      if (this.edgesAdded) (ctx as { refreshData?: () => void }).refreshData?.();
     }).catch((err: unknown) => {
       this.error = String(err);
     }).finally(() => {
