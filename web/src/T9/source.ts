@@ -73,8 +73,12 @@ async function makeFile(path: string, bytes: Uint8Array, origin: string, expecte
 const FIXTURE_PREFIX = "../../../fixtures/src/";
 
 /** Pinned blob ids of the vendored fixture files, from fixtures/manifest.json. */
+type Vendored = { path: string; blob: string }[];
 export const FIXTURE_BLOBS: ReadonlyMap<string, string> = new Map(
-  (manifest as { vendored: { path: string; blob: string }[] }).vendored.map((v) => [v.path, v.blob]),
+  // vendored_asm: T23's arm64 entry-path files (head.S and friends)
+  [...(manifest as { vendored: Vendored }).vendored, ...((manifest as { vendored_asm?: Vendored }).vendored_asm ?? [])].map(
+    (v) => [v.path, v.blob],
+  ),
 );
 
 type RawLoader = () => Promise<string>;

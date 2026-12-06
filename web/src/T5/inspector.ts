@@ -153,7 +153,9 @@ function symbolModel(id: string, data: DataIndex): InspectorModel {
     { label: "Exported", value: s.exported ?? "no" },
   ];
   if (s.kernel_doc !== undefined) rows.push({ label: "kernel-doc", value: s.kernel_doc ? "yes" : "no" });
-  const sections: InspectorSection[] = [{ title: "Function", rows }];
+  const asm = s.language === "asm";
+  if (s.language) rows.push({ label: "Language", value: asm ? "assembly" : "C" });
+  const sections: InspectorSection[] = [{ title: asm ? "Assembly" : "Function", rows }];
 
   const callers = data.callers(id);
   sections.push({
@@ -161,10 +163,10 @@ function symbolModel(id: string, data: DataIndex): InspectorModel {
     items: callers.slice(0, CAP).map((e) => {
       const c = data.symbol(e.caller);
       return {
-        text: (c?.name ?? e.caller) + "()",
+        text: (c?.name ?? e.caller) + (c?.language === "asm" ? "" : "()"),
         detail: `${e.file}:${e.line}`,
         link: c ? ({ kind: "symbol", id: c.id } as Selection) : undefined,
-        tag: edgeTag(e.kind, e.confidence),
+        tag: edgeTag(e.kind, e.confidence, e.source),
       };
     }),
     more: Math.max(0, callers.length - CAP),
@@ -176,20 +178,22 @@ function symbolModel(id: string, data: DataIndex): InspectorModel {
     items: callees.slice(0, CAP).map((e) => {
       const c = e.callee ? data.symbol(e.callee) : undefined;
       return {
-        text: e.callee_name + "()",
+        text: e.callee_name + (c?.language === "asm" ? "" : "()"),
         detail: e.via ? `via .${e.via.field}${e.via.table ? " of " + e.via.table : ""}` : `line ${e.line}`,
         link: c ? ({ kind: "symbol", id: c.id } as Selection) : undefined,
-        tag: edgeTag(e.kind, e.confidence),
+        tag: edgeTag(e.kind, e.confidence, e.source),
       };
     }),
     more: Math.max(0, callees.length - CAP),
     empty: data.callsDoc ? "No calls in the call data." : "No call data loaded.",
   });
-  return { kind: "symbol", title: s.name + "()", subtitle: s.signature ?? s.id, sections };
+  return { kind: "symbol", title: s.name + (asm ? "" : "()"), subtitle: s.signature ?? s.id, sections };
 }
 
-function edgeTag(kind: string, confidence: string): string | undefined {
+function edgeTag(kind: string, confidence: string, source?: string): string | undefined {
   if (kind === "indirect") return confidence === "unconfirmed" ? "indirect, unconfirmed" : "indirect";
+  // T23: a branch read from the disassembled vmlinux (assembly callers)
+  if (source === "objdump") return "from vmlinux";
   return undefined;
 }
 
