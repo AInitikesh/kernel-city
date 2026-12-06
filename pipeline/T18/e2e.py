@@ -159,12 +159,15 @@ def wave5(page, base: str) -> None:
     page.goto(base + "#view=graph&sym=init/main.c:do_one_initcall")
     sel_is(page, "init/main.c:do_one_initcall")
     wait(page, IDLE)
-    n = wait(page, "(() => { const d = window.kernelCityApp.data; const n = d.callees('init/main.c:do_one_initcall')"
-                   ".filter(e => e.source === 'linker-section').length; return n >= 1947 ? n : 0 })()", 30)
+    # 1,940 run from do_one_initcall (early, levels 0-7) and 7 from console_init (T21).
+    n = wait(page, "(() => { const d = window.kernelCityApp.data; const k = id => d.callees(id)"
+                   ".filter(e => e.source === 'linker-section').length; "
+                   "const n = k('init/main.c:do_one_initcall') + k('kernel/printk/printk.c:console_init'); "
+                   "return n >= 1947 ? n : 0 })()", 30)
     on = page.evaluate("[...document.querySelectorAll('[data-testid=kc-initcalls]')].length")
     g = wait(page, "(() => { const g = window.kernelCity.scene().getGraph(); return g && g.nodes.length > 20 ? g.nodes.length : 0 })()", 20)
     check("initcall edges are in the call data at startup; the open graph expands do_one_initcall",
-          n == 1947 and on == 0 and bool(g), f"{n} linker-section callees, overlay panels {on}, {g} graph nodes")
+          n == 1947 and on == 0 and bool(g), f"{n} linker-section edges (do_one_initcall + console_init), overlay panels {on}, {g} graph nodes")
     page.keyboard.press("n")
     rows = wait(page, "(() => { const p = document.querySelector('[data-testid=kc-initcalls]'); "
                       "const n = p ? p.querySelectorAll('.kc-t21-row').length : 0; return n >= 1947 ? n : 0 })()", 30)
