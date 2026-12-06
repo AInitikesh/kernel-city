@@ -138,6 +138,8 @@ export class GraphScene implements SceneSlot {
   unmount(): void {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
+    this.offTheme?.();
+    this.offTheme = null;
     this.detach();
     for (const f of this.cleanup) f();
     this.cleanup = [];

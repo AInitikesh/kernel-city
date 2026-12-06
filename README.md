@@ -34,6 +34,14 @@ docs/handoff/   one note per task: what was built, how to run it, what is missin
 
 `AGENTS.md` has the rules the build sessions followed.
 
+## Design system and phones
+
+The UI has a dark "Neon night" and a light "Bright daylight" theme (it follows the device;
+`Shift+L` or the sun/moon button switches and remembers), and a phone layout with a draggable
+bottom sheet. Tokens, components and layout rules: [`docs/design-system.md`](docs/design-system.md).
+Gallery of every token and component: `make demo-T26`, then open `/design.html`.
+Screenshots: [`docs/design/screenshots/`](docs/design/screenshots/).
+
 ## Requirements
 
 - Python 3.10+ with `pip install -r requirements-dev.txt` (jsonschema, pytest).
@@ -156,6 +164,7 @@ Press `?` in the app for the live list.
 | `U` | go up: function, then file, then directory |
 | `Alt+Left` / `Alt+Right` | back / forward |
 | `I` | inspector |
+| `Shift+L` | switch dark / light theme |
 | `C` | copy a link to this view |
 | `S` | source pane |
 | `[` / `]` | source: previous / next function |
