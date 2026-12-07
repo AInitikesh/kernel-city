@@ -167,6 +167,25 @@ above). That one failure is allowed; any other failure fails the target.
 These checks run from the serving machine itself, so they can't show whether the firewall lets
 other devices in. Check that from a second device.
 
+## Publishing on GitHub Pages
+
+The build is a static site with relative asset URLs, so `web/dist` also works as a
+GitHub Pages project site under `/kernel-city/`. GitHub cannot rebuild it (the data comes
+from a local kernel build and is not committed), so you push the build you tested:
+
+```sh
+make build-T19                                   # web/dist from data/pkg
+make deploy-pages DRY_RUN=1                      # optional: build the branch in .pages-deploy/, push nothing
+make deploy-pages PAGES_REMOTE=git@github.com:<user>/kernel-city.git   # or set an 'origin' remote
+```
+
+`deploy-pages` force-pushes `web/dist` to the `gh-pages` branch as one commit, replacing the
+branch each time so old builds (about 290 MB each) do not pile up. It checks the GitHub
+limits first (site under 1 GB, every file under 100 MB) and adds `.nojekyll`. Once, in the
+repo: Settings, Pages, Deploy from a branch, `gh-pages`, `/ (root)`. The site is then at
+`https://<user>.github.io/kernel-city/`. A Pages site is public, including the kernel
+source excerpts it serves (GPL-2.0, from the pinned tree).
+
 ## Keyboard map
 
 Press `?` in the app for the live list.

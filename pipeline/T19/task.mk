@@ -7,6 +7,8 @@
 #   make release-T19    build, serve-lan-bg, T18's e2e checks + T19's LAN checks at the LAN IP, stop
 #   make demo-T19       build, then serve-lan
 #   make test-T19       pytest pipeline/T19
+#   make deploy-pages   push web/dist to the gh-pages branch (PAGES_REMOTE, default the origin remote)
+#                       DRY_RUN=1 builds the branch in .pages-deploy/ without pushing
 # The default port is 8090 because 8080 is held by another local process on the
 # reference machine; any free port works: make serve-lan LAN_PORT=8123
 LAN_PORT ?= 8090
@@ -14,7 +16,7 @@ LAN_HOST ?= 0.0.0.0
 LAN_DIR := .serve-lan
 LAN_PY := $(PYTHON) pipeline/T19/serve_lan.py --root web/dist --host $(LAN_HOST) --port $(LAN_PORT)
 
-.PHONY: build-T19 serve-lan serve-lan-bg stop-lan lan-firewall release-T19 demo-T19 test-T19
+.PHONY: build-T19 serve-lan serve-lan-bg stop-lan lan-firewall release-T19 demo-T19 test-T19 deploy-pages
 
 build-T19:
 	@test -f data/pkg/core.json.gz || { echo "build-T19: data/pkg missing; run make package-src-T17 (see README). Building on the fixture pack."; }
@@ -65,3 +67,8 @@ demo-T19: build-T19
 
 test-T19:
 	$(PYTHON) -m pytest -q pipeline/T19
+
+# GitHub Pages: deploys the current web/dist (run make build-T19 first). It does not
+# build, so a deploy pushes exactly what you tested on the LAN server.
+deploy-pages:
+	@PAGES_REMOTE=$(PAGES_REMOTE) DRY_RUN=$(DRY_RUN) pipeline/T19/deploy_pages.sh
