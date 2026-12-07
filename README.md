@@ -288,6 +288,11 @@ id the page has no tag. The tag runs only on the hosts listed there (the Pages s
 LAN server, dev servers and automated browsers are never counted. Tour steps
 (`#tour=...&step=...`) are counted as page views.
 
+The visible visitor counter (top bar; Support section of the phone menu) uses the free
+[Abacus](https://jasoncameron.dev/abacus/) counter, set in the same file under
+`visitor_counter`. It counts each browser once on the Pages site, only reads elsewhere, and
+hides itself if the service is unreachable.
+
 ## License
 
 Kernel City's own code and docs are under the [MIT license](LICENSE). Linux kernel
