@@ -271,5 +271,5 @@ link: no third-party script is loaded.
 Kernel City's own code and docs are under the [MIT license](LICENSE). Linux kernel
 material is not: the verbatim files in `fixtures/src/`, `fixtures/MAINTAINERS.slice`, and
 the kernel source text in generated data and in the built site stay under the kernel's
-licenses (GPL-2.0, per each file's SPDX line). Details are in [LICENSE](LICENSE).
+licenses (GPL-2.0, per each file's SPDX line). Details are in [NOTICE](NOTICE).
 
