@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Kernel City</title>
+  <defs>
+    <linearGradient id="kc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171e40"/>
+      <stop offset="1" stop-color="#080d25"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#kc-sky)"/>
+  <path d="M15 27 Q27 6 39 21" fill="none" stroke="#c7a8fe" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 5.2"/>
+  <path d="M27 17 Q40 4 50 31" fill="none" stroke="#ffa154" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="10" y="29" width="10" height="23" rx="2" fill="#10d0f1"/>
+  <rect x="10" y="29" width="10" height="4" rx="2" fill="#6ee4ff"/>
+  <rect x="22" y="18" width="10" height="34" rx="2" fill="#ff92c7"/>
+  <rect x="22" y="18" width="10" height="4" rx="2" fill="#febad9"/>
+  <rect x="34" y="23" width="10" height="29" rx="2" fill="#f3ab05"/>
+  <rect x="34" y="23" width="10" height="4" rx="2" fill="#fec66b"/>
+  <rect x="46" y="33" width="8" height="19" rx="2" fill="#01dba0"/>
+  <rect x="46" y="33" width="8" height="4" rx="2" fill="#68eeba"/>
+  <rect x="8" y="52" width="48" height="3" rx="1.5" fill="#3f4a76"/>
+</svg>

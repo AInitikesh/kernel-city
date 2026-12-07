@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#080d25" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="description" content="Explore how the Linux kernel boots and binds drivers: a 3D code city, call graph, real QEMU arm64 boot trace, initcalls, driver model and guided tours, for Linux 7.4-rc5." />
+    <title>Kernel City</title>
+    <!-- Link previews (Open Graph, X/Twitter card). Absolute URLs: crawlers need them. -->
+    <link rel="canonical" href="https://ainitikesh.github.io/kernel-city/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kernel City" />
+    <meta property="og:title" content="Kernel City: how Linux boots and binds drivers, explored as a 3D city" />
+    <meta property="og:description" content="Every file of Linux 7.4-rc5 is a building. Follow the call graph, a real QEMU arm64 boot trace, 1,947 initcalls and the driver model, with guided tours from the first instruction to PID 1." />
+    <meta property="og:url" content="https://ainitikesh.github.io/kernel-city/" />
+    <meta property="og:image" content="https://ainitikesh.github.io/kernel-city/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kernel City: the Linux kernel drawn as a 3D city, each directory a coloured district" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kernel City: how Linux boots and binds drivers, explored as a 3D city" />
+    <meta name="twitter:description" content="A 3D code city of Linux 7.4-rc5 with a call graph, a real QEMU arm64 boot trace, initcalls, the driver model and guided tours." />
+    <meta name="twitter:image" content="https://ainitikesh.github.io/kernel-city/og-image.png" />
+    <meta name="twitter:image:alt" content="Kernel City: the Linux kernel drawn as a 3D city, each directory a coloured district" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-CKG40lvk.svg" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon-CT97WbG1.png" />
+    <script>
+      // T26: apply the stored theme before the first paint (no flash). Device preference otherwise.
+      try {
+        var t = localStorage.getItem("kc-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/main-Yk-F9O2Q.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-Cqo_cGBU.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-DV0G6ZdF.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CCkEjzGS.css">
+      <script>
+      (function () {
+        if (["ainitikesh.github.io"].indexOf(location.hostname) < 0 || navigator.webdriver) return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-4CGZEWTHX8";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", "G-4CGZEWTHX8", { page_location: location.href });
+        addEventListener("hashchange", function () {
+          gtag("event", "page_view", { page_location: location.href, page_title: document.title });
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="kc-boot" class="kc-boot" role="status" aria-live="polite">
+      <div class="kc-boot__card">
+        <div class="kc-boot__city" aria-hidden="true">
+          <i style="--h: 38%; --c: var(--kc-sub-fs)"></i><i style="--h: 72%; --c: var(--kc-sub-mm)"></i><i style="--h: 54%; --c: var(--kc-sub-arch)"></i><i style="--h: 88%; --c: var(--kc-sub-drivers)"></i><i style="--h: 46%; --c: var(--kc-sub-net)"></i><i style="--h: 64%; --c: var(--kc-sub-kernel)"></i><i style="--h: 30%; --c: var(--kc-sub-block)"></i>
+        </div>
+        <div class="kc-boot__name">Kernel City</div>
+        <div class="kc-boot__msg" id="kc-boot-msg">Loading the city...</div>
+        <div class="kc-boot__sub">Linux 7.4-rc5 @ 28a23309c8e4</div>
+      </div>
+    </div>
+    <div id="app"></div>
+  </body>
+</html>
