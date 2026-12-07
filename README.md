@@ -5,9 +5,14 @@
 [arm64 boot, first instruction to PID 1](https://ainitikesh.github.io/kernel-city/#tour=boot-arm64&step=1)
 or [how a platform driver binds](https://ainitikesh.github.io/kernel-city/#tour=driver-virtio-mmio&step=1).
 
-[![The kernel as a city: every file is a building, districts are directories (dark theme)](docs/screenshots/city-dark.webp)](https://ainitikesh.github.io/kernel-city/)
+[![Demo: the city, the arm64 boot tour stepping to start_kernel, and the real QEMU boot trace replaying the virtio-mmio probe](docs/promo/kernel-city-demo.gif)](https://ainitikesh.github.io/kernel-city/)
 
-[![A guided tour step: __primary_switched calls start_kernel, with the call graph and the assembly source (light theme)](docs/screenshots/tour-boot-light.webp)](https://ainitikesh.github.io/kernel-city/#tour=boot-arm64&step=4)
+<p>
+  <a href="https://ainitikesh.github.io/kernel-city/"><img src="docs/screenshots/city-dark.webp" width="49%" alt="The kernel as a city: every file is a building, districts are directories (dark theme)"></a>
+  <a href="https://ainitikesh.github.io/kernel-city/#tour=boot-arm64&step=4"><img src="docs/screenshots/tour-boot-light.webp" width="49%" alt="A guided tour step: __primary_switched calls start_kernel, with the call graph and the assembly source (light theme)"></a>
+</p>
+
+A 38-second video version for sharing is in [docs/promo/kernel-city-demo.mp4](docs/promo/kernel-city-demo.mp4).
 
 Kernel City is a 3D code map of the Linux kernel, and the developer mode of Linux Tower.
 Every file in the tree is a building. Its footprint and height come from its size, and
