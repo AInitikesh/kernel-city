@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Nitikesh Bhad
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+
+Linux kernel material is not covered by the MIT license above.
+
+The following come from the Linux kernel tree (torvalds/linux at commit
+28a23309c8e40d651faf4cc3cc9b71458a11b987) and stay under the kernel's own
+licenses, GPL-2.0 (with the Linux-syscall-note where marked) unless a file's
+SPDX-License-Identifier line says otherwise; see
+https://www.kernel.org/doc/html/latest/process/license-rules.html:
+
+  - fixtures/src/                verbatim kernel source files
+  - fixtures/MAINTAINERS.slice   verbatim sections of the kernel's MAINTAINERS file
+  - the kernel source text, names and metadata in generated data (data/, and the
+    source packs built into web/dist and the published site)
+
+The MIT license covers the code and documentation written for Kernel City: the
+pipeline, the web app, the tools, the contracts and the docs.

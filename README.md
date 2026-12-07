@@ -265,3 +265,11 @@ Press `?` in the app for the live list.
 If Kernel City helps you, you can [buy me a coffee](https://buymeacoffee.com/ernitikeshv).
 The app links there from the ☕ button in the top bar (in the menu on phones). It is a plain
 link: no third-party script is loaded.
+
+## License
+
+Kernel City's own code and docs are under the [MIT license](LICENSE). Linux kernel
+material is not: the verbatim files in `fixtures/src/`, `fixtures/MAINTAINERS.slice`, and
+the kernel source text in generated data and in the built site stay under the kernel's
+licenses (GPL-2.0, per each file's SPDX line). Details are in [LICENSE](LICENSE).
+
