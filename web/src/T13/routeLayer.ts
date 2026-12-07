@@ -12,6 +12,35 @@ import { Router, type AnchorFn, type RoutedRoad } from "../T10/routing";
 
 export const BEACON_COLOR = 0xfff27a; // legacy; the layer uses the T26 token ramps.trace.beacon
 
+/** On-screen radius (CSS px) of the marker; the beacon is a little wider. */
+export const MARKER_PX = 7;
+
+/**
+ * World units per CSS pixel at `dist` from a camera, for a viewport `heightPx` tall.
+ * Perspective: the view's height at that distance over its pixel height.
+ */
+export function worldPerPixel(camera: THREE.Camera, dist: number, heightPx: number): number {
+  const h = Math.max(1, heightPx);
+  if ((camera as THREE.PerspectiveCamera).isPerspectiveCamera) {
+    const c = camera as THREE.PerspectiveCamera;
+    return (2 * dist * Math.tan(THREE.MathUtils.degToRad(c.fov) / 2)) / (c.zoom * h);
+  }
+  if ((camera as THREE.OrthographicCamera).isOrthographicCamera) {
+    const c = camera as THREE.OrthographicCamera;
+    return (c.top - c.bottom) / (c.zoom * h);
+  }
+  return 1;
+}
+
+/**
+ * The marker's world scale: MARKER_PX on screen, but never more than `maxScale` (its
+ * overview size, a fraction of the city). Close to a building the old fixed world size
+ * filled the view (it is drawn over everything); far away the cap keeps it as before.
+ */
+export function markerScale(perPx: number, maxScale: number, px = MARKER_PX): number {
+  return Math.max(1e-4, Math.min(maxScale, px * perPx));
+}
+
 export class RouteLayer {
   readonly group = new THREE.Group();
   readonly roads = new RoadLayer();
@@ -36,7 +65,29 @@ export class RouteLayer {
     this.beacon.renderOrder = 6;
     this.marker.visible = this.beacon.visible = false;
     this.group.add(this.marker, this.beacon);
+    // Keep both a steady size on screen: rescale just before each draw from the camera
+    // distance (the city renders on demand, so this runs only when a frame is drawn).
+    const size = new THREE.Vector2();
+    const pos = new THREE.Vector3();
+    const perPx = (renderer: THREE.WebGLRenderer, camera: THREE.Camera, o: THREE.Object3D) => {
+      renderer.getSize(size);
+      o.getWorldPosition(pos);
+      return worldPerPixel(camera, camera.position.distanceTo(pos), size.y);
+    };
+    this.marker.onBeforeRender = (renderer, _scene, camera) => {
+      this.marker.scale.setScalar(markerScale(perPx(renderer, camera, this.marker), this.markerMax));
+      this.marker.updateMatrixWorld();
+    };
+    this.beacon.onBeforeRender = (renderer, _scene, camera) => {
+      // Measured at the roof (the beacon's base), where the camera is usually looking.
+      const r = markerScale(perPx(renderer, camera, this.beacon), this.beaconRadius, MARKER_PX * 1.2);
+      this.beacon.scale.x = this.beacon.scale.z = r;
+      this.beacon.updateMatrixWorld();
+    };
   }
+
+  /** The marker's largest world radius (its overview size). */
+  private markerMax = 1;
 
   /** New layout or anchors: routes are recomputed on the next set(). */
   setLayout(layout: LayoutDoc, anchors: AnchorFn): void {
@@ -45,6 +96,7 @@ export class RouteLayer {
     const diag = Math.max(1, Math.hypot(b.max_x - b.min_x, b.max_z - b.min_z));
     this.roads.setDashSize(Math.max(0.05, diag * 0.004));
     const s = Math.max(0.05, diag * 0.006);
+    this.markerMax = s;
     this.marker.scale.setScalar(s);
     this.beaconRadius = s * 1.2;
   }
