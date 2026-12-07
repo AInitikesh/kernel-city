@@ -11,6 +11,7 @@
 // (sha1("blob <bytes>\0" + content)), so the pane can say "verified at 28a2330".
 
 import manifest from "../../../fixtures/manifest.json";
+import { sha1 } from "./sha1";
 
 export interface SourceFile {
   path: string;
@@ -47,8 +48,11 @@ export async function gitBlobId(bytes: Uint8Array): Promise<string> {
   const buf = new Uint8Array(head.length + bytes.length);
   buf.set(head, 0);
   buf.set(bytes, head.length);
-  const digest = await globalThis.crypto.subtle.digest("SHA-1", buf);
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  // WebCrypto exists only in secure contexts (https, localhost); over plain http on a
+  // LAN host fall back to the pure-JS digest so the blob is still verified.
+  const subtle = globalThis.crypto?.subtle;
+  const digest = subtle ? new Uint8Array(await subtle.digest("SHA-1", buf)) : sha1(buf);
+  return Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /** Did the served bytes match the pinned blob? null when there is nothing to compare. */
@@ -63,7 +67,7 @@ async function makeFile(path: string, bytes: Uint8Array, origin: string, expecte
   try {
     blob = await gitBlobId(bytes);
   } catch {
-    blob = undefined; // no WebCrypto (plain http on a LAN host): skip verification
+    blob = undefined; // hashing failed: show the file unverified
   }
   return { path, text, lines: splitLines(text), blob, expectedBlob, origin };
 }
