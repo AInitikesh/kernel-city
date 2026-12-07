@@ -280,6 +280,14 @@ If Kernel City helps you, you can [buy me a coffee](https://buymeacoffee.com/ern
 The app links there from the ☕ button in the top bar (in the menu on phones). It is a plain
 link: no third-party script is loaded.
 
+## Analytics
+
+The GitHub Pages site can report visits to Google Analytics (GA4). Put the measurement id
+(`G-...`) in `web/analytics.json`, then `make build-T19` and `make deploy-pages`. With an empty
+id the page has no tag. The tag runs only on the hosts listed there (the Pages site), so the
+LAN server, dev servers and automated browsers are never counted. Tour steps
+(`#tour=...&step=...`) are counted as page views.
+
 ## License
 
 Kernel City's own code and docs are under the [MIT license](LICENSE). Linux kernel
