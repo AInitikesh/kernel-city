@@ -46,12 +46,13 @@ def req(url: str, method: str = "GET", data: bytes | None = None) -> tuple[int, 
 def http_checks(base: str) -> None:
     st, h, body = req(base)
     check("index.html is text/html", st == 200 and h.get("content-type", "").startswith("text/html"), f"{st} {h.get('content-type')}")
-    m = re.search(rb'src="(/assets/[^"]+\.js)"', body)
+    # The build uses relative asset URLs (vite base "./"); older builds used "/assets/".
+    m = re.search(rb'src="\.?(/assets/[^"]+\.js)"', body)
     if m:
         st, h, js = req(base.rstrip("/") + m.group(1).decode())
         check("entry script is text/javascript (module scripts need it)",
               st == 200 and h.get("content-type", "").startswith("text/javascript"), f"{m.group(1).decode()} {h.get('content-type')}")
-        gz = re.findall(rb'assets/(core\.json-[0-9A-Za-z_-]+\.gz)', js)
+        gz = re.findall(rb'(?:assets/|")(core\.json-[0-9A-Za-z_-]+\.gz)', js)
         if gz:
             name = gz[0].decode()
             st, h, part = req(base.rstrip("/") + "/assets/" + name)

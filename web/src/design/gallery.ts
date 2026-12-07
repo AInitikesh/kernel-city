@@ -65,7 +65,7 @@ function render(): void {
     ${logoSvg.replace("<svg", '<svg class="g-logo" aria-hidden="true"')}
     <h1>Kernel City design system <span class="ds-badge ds-badge--accent">${t.name}</span></h1>
     <button class="ds-btn ds-btn--outline" id="g-theme" aria-label="Switch theme">${iconSvg(t.name === "dark" ? "sun" : "moon", 18)}<span>${t.name === "dark" ? "Bright daylight" : "Neon night"}</span></button>
-    <a class="ds-btn" href="/">${iconSvg("city", 18)}<span>Open the app</span></a>
+    <a class="ds-btn" href="./">${iconSvg("city", 18)}<span>Open the app</span></a>
   </header>
   <p class="ds-muted">Tokens live in <code>web/src/design/tokens.ts</code>; <code>tokens.css</code> is generated from it. Every component below is styled only with <code>var(--kc-*)</code>. Notes: <code>docs/design-system.md</code>.</p>
 
