@@ -464,7 +464,7 @@ export class Shell implements ShellContext {
     this.sheet = new BottomSheet({
       el: dock, handle, dragArea: dockHead,
       avail: () => this.sheetAvail(),
-      onSnap: () => this.renderDockTabs(),
+      onSnap: () => { this.renderDockTabs(); this.resizeScene(); },
     });
     this.renderThemeButton();
     this.disposers.push(onThemeChange(() => this.renderThemeButton()), () => this.sheet.dispose());
@@ -952,6 +952,16 @@ export class Shell implements ShellContext {
     const px = ov.parentElement === this.el.slot && ov.childElementCount ? ov.offsetTop + ov.offsetHeight : 0;
     const v = `${Math.ceil(px)}px`;
     if (this.el.slot.style.getPropertyValue("--kc-safe-top") !== v) this.el.slot.style.setProperty("--kc-safe-top", v);
+    // Phone: how much of the scene's bottom the sheet covers at its current snap (the
+    // target height, as CSS is still animating). Capped so a full sheet does not
+    // squeeze the scene to nothing behind it.
+    let bottom = 0;
+    if (this.layout === "phone" && this.sheet) {
+      const h = this.sheet.heights()[this.sheet.snap] ?? 0;
+      bottom = Math.min(h, this.el.slot.clientHeight * 0.6);
+    }
+    const b = `${Math.ceil(bottom)}px`;
+    if (this.el.slot.style.getPropertyValue("--kc-safe-bottom") !== b) this.el.slot.style.setProperty("--kc-safe-bottom", b);
   }
 
   private bindResize(): void {

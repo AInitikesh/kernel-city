@@ -7,7 +7,7 @@ import { CityModel } from "../T4/cityModel";
 import { syntheticLayout } from "../T4/synthetic";
 import { DataIndex } from "../T5/data";
 import { buildGraph, graphSummary, layoutGraph, MAX_NODES, nameOf } from "./graph";
-import { GraphScene, fitText, focusOf, isGraphContext, type GraphContext, type GraphSelection } from "./graphScene";
+import { GraphScene, fitText, fitTextEnd, focusOf, isGraphContext, nodeLabel, type GraphContext, type GraphSelection } from "./graphScene";
 import { buildingAt, buildMapIndex, districtAt, queryBuildings, rectOfPath, type MapIndex } from "./mapIndex";
 import { drawMap, drawOverview, overviewSize, Scratch, type Ctx2D } from "./mapRenderer";
 import { createScenes } from "./slot";
@@ -378,5 +378,23 @@ describe.skipIf(!hasReal)("real layout (data/layout.json)", () => {
     const zoomed = drawMap(new MockCtx(), ix, { ...home, scale: os.scale * 2 }, s, {});
     expect(zoomed.mode).toBe("vector");
     expect(zoomed.buildings).toBeLessThan(ix.count / 2);
+  });
+});
+
+describe("node labels in narrow nodes", () => {
+  const c = { measureText: (t: string) => ({ width: t.length * 10 }) }; // 10 px per char
+  it("cuts function names on the right, dropping the decoration first", () => {
+    expect(nodeLabel(c, { kind: "function", label: "start_kernel" }, 200)).toBe("start_kernel()");
+    expect(nodeLabel(c, { kind: "function", label: "start_kernel" }, 120)).toBe("start_kernel");
+    expect(nodeLabel(c, { kind: "function", label: "start_kernel" }, 80)).toBe("start_k…");
+    expect(nodeLabel(c, { kind: "function", label: "__primary_switch [asm]" }, 220)).toBe("__primary_switch [asm]");
+    expect(nodeLabel(c, { kind: "function", label: "__primary_switch [asm]" }, 160)).toBe("__primary_switch");
+    expect(nodeLabel(c, { kind: "function", label: "__primary_switch [asm]" }, 100)).toBe("__primary…");
+  });
+  it("keeps the file name of a path", () => {
+    expect(nodeLabel(c, { kind: "file", label: "fs/ext4/file.c" }, 80)).toBe("…/file.c");
+  });
+  it("fitTextEnd never exceeds the width", () => {
+    for (let w = 10; w < 200; w += 10) expect(fitTextEnd(c, "abcdefghijklmnop", w).length * 10).toBeLessThanOrEqual(Math.max(w, 10));
   });
 });

@@ -57,6 +57,15 @@ export const NODE_H = 20;
 const LEGEND_H = 72;
 const COL_GAP = 280;
 const ROW_GAP = 28;
+/**
+ * Compact geometry for narrow scenes (a phone, or desktop with the Tours column and a
+ * pane open): narrower nodes and tighter columns, so a width-limited graph is drawn
+ * about 45% larger and its text stays readable. Long labels are cut with an ellipsis.
+ */
+const COMPACT_NODE_W = 150;
+const COMPACT_COL_GAP = 190;
+/** Use compact geometry when the full-size fit would draw node text below this (CSS px). */
+const READABLE_FONT_PX = 12;
 /** Graph colours from the T26 tokens of the theme in effect (read per draw, so a theme switch repaints). */
 function gc() {
   const t = theme();
@@ -158,16 +167,17 @@ export class GraphScene implements SceneSlot {
     const w = Math.max(1, Math.round(width * this.dpr)), h = Math.max(1, Math.round(height * this.dpr));
     // The shell calls resize when the overlay chips change height too (--kc-safe-top),
     // so refit then even if the canvas size is unchanged.
-    const top = this.safeTop();
-    if (this.canvas.width === w && this.canvas.height === h && top === this.fittedTop) return;
+    const top = this.safeTop(), bottom = this.safeBottom();
+    if (this.canvas.width === w && this.canvas.height === h && top === this.fittedTop && bottom === this.fittedBottom) return;
     this.canvas.width = w;
     this.canvas.height = h;
     this.view = { ...this.view, w, h };
     this.fit(false);
   }
 
-  /** --kc-safe-top at the last fit. */
+  /** --kc-safe-top and --kc-safe-bottom at the last fit. */
   private fittedTop = -1;
+  private fittedBottom = -1;
 
   setLayout(): void {
     // The graph does not use the city layout.
@@ -189,7 +199,8 @@ export class GraphScene implements SceneSlot {
     if (n.focus) { this.fit(true); return; }
     // Otherwise centre the node in the area below the overlay chips and the legend.
     const top = (this.safeTop() + this.legendHeight()) * this.dpr;
-    this.animateTo({ ...this.view, cx: p.x, cz: p.y - top / 2 / this.view.scale });
+    const bottom = this.safeBottom() * this.dpr;
+    this.animateTo({ ...this.view, cx: p.x, cz: p.y - (top - bottom) / 2 / this.view.scale });
   }
 
   home(): void {
@@ -276,26 +287,57 @@ export class GraphScene implements SceneSlot {
     const src = this.source();
     const t0 = performance.now();
     this.graph = f && src ? buildGraph(src, f, this.hops) : null;
-    this.lay = this.graph ? layoutGraph(this.graph, COL_GAP, ROW_GAP) : null;
+    // Keep the current geometry; a refit below picks full or compact for the scene.
+    this.lay = this.graph ? layoutGraph(this.graph, this.geom.colGap, ROW_GAP) : null;
     this.buildMs = performance.now() - t0;
     this.hover = null;
     if (refit) this.fit(false);
     else this.invalidate();
   }
 
-  private fit(animate: boolean): void {
-    if (!this.lay || !this.lay.pos.size) { this.invalidate(); return; }
+  /** Node width and column gap in world units: full size, or compact in narrow scenes. */
+  private geom = { nodeW: NODE_W, colGap: COL_GAP };
+
+  /** The graph's bounds for the current layout and node width. */
+  private bounds(): { minX: number; minY: number; maxX: number; maxY: number } {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (const p of this.lay.pos.values()) {
-      minX = Math.min(minX, p.x - NODE_W / 2); maxX = Math.max(maxX, p.x + NODE_W / 2);
+    const half = this.geom.nodeW / 2;
+    for (const p of this.lay!.pos.values()) {
+      minX = Math.min(minX, p.x - half); maxX = Math.max(maxX, p.x + half);
       minY = Math.min(minY, p.y - NODE_H); maxY = Math.max(maxY, p.y + NODE_H);
     }
+    return { minX, minY, maxX, maxY };
+  }
+
+  /** Pick full or compact geometry for the scene size, re-laying out if it changes. */
+  private chooseGeometry(availH: number): void {
+    if (!this.graph) return;
+    const want = (g: { nodeW: number; colGap: number }) => {
+      if (g.colGap !== this.geom.colGap) this.lay = layoutGraph(this.graph!, g.colGap, ROW_GAP);
+      this.geom = g;
+    };
+    want({ nodeW: NODE_W, colGap: COL_GAP });
+    const b = this.bounds();
+    const sw = (this.view.w * 0.92) / Math.max(1, b.maxX - b.minX);
+    const sh = (availH * 0.92) / Math.max(1, b.maxY - b.minY + 60);
+    // Width-limited and the text would be small: go compact.
+    const s = Math.min(sw, sh, 1.6 * this.dpr);
+    if (sw < sh && 12 * s < READABLE_FONT_PX * this.dpr) want({ nodeW: COMPACT_NODE_W, colGap: COMPACT_COL_GAP });
+  }
+
+  private fit(animate: boolean): void {
+    if (!this.lay || !this.lay.pos.size) { this.invalidate(); return; }
     // Leave room for the column headings (world units) and, in screen space, for the
     // overlay chips the shell floats over the scene plus the legend under them.
     this.fittedTop = this.safeTop();
+    this.fittedBottom = this.safeBottom();
     const top = (this.fittedTop + this.legendHeight()) * this.dpr;
-    const f = fitRect({ minX, minZ: minY - 60, maxX, maxZ: maxY }, this.view.w, Math.max(1, this.view.h - top), 0.04, 1.6 * this.dpr);
-    const to: View = { ...f, h: this.view.h, cz: f.cz - top / 2 / f.scale };
+    const bottom = this.fittedBottom * this.dpr; // the phone sheet
+    const availH = Math.max(1, this.view.h - top - bottom);
+    this.chooseGeometry(availH);
+    const { minX, minY, maxX, maxY } = this.bounds();
+    const f = fitRect({ minX, minZ: minY - 60, maxX, maxZ: maxY }, this.view.w, availH, 0.04, 1.6 * this.dpr);
+    const to: View = { ...f, h: this.view.h, cz: f.cz - (top - bottom) / 2 / f.scale };
     if (animate) this.animateTo(to);
     else { this.view = to; this.invalidate(); }
   }
@@ -324,7 +366,7 @@ export class GraphScene implements SceneSlot {
     const [x, y] = toWorld(this.view, cssX * this.dpr, cssY * this.dpr);
     for (const n of this.graph.nodes) {
       const p = this.lay.pos.get(n.id)!;
-      if (Math.abs(x - p.x) <= NODE_W / 2 && Math.abs(y - p.y) <= NODE_H / 2) return n;
+      if (Math.abs(x - p.x) <= this.geom.nodeW / 2 && Math.abs(y - p.y) <= NODE_H / 2) return n;
     }
     return null;
   }
@@ -355,7 +397,7 @@ export class GraphScene implements SceneSlot {
     c.fillStyle = G.dim;
     c.textAlign = "center";
     for (let col = lay.minCol; col <= lay.maxCol; col++) {
-      const [sx, sy] = toScreen(v, col * COL_GAP, -lay.height / 2 - 30);
+      const [sx, sy] = toScreen(v, col * this.geom.colGap, -lay.height / 2 - 30);
       const label = col === 0 ? "focus" : `${col < 0 ? "callers" : "callees"}${Math.abs(col) > 1 ? ` (hop ${Math.abs(col)})` : ""}`;
       c.fillText(label, sx, Math.max(sy, 50 * d));
     }
@@ -371,8 +413,8 @@ export class GraphScene implements SceneSlot {
     c.font = `${fontPx.toFixed(1)}px ${G.mono}`;
     for (const n of g.nodes) {
       const p = lay.pos.get(n.id)!;
-      const [sx, sy] = toScreen(v, p.x - NODE_W / 2, p.y - NODE_H / 2);
-      const w = NODE_W * s, h = NODE_H * s;
+      const [sx, sy] = toScreen(v, p.x - this.geom.nodeW / 2, p.y - NODE_H / 2);
+      const w = this.geom.nodeW * s, h = NODE_H * s;
       if (sx > v.w || sy > v.h || sx + w < 0 || sy + h < 0) continue;
       c.fillStyle = n.focus ? G.focus : n.col < 0 ? G.callerFill : n.col > 0 ? G.calleeFill : G.nodeFill;
       c.fillRect(sx, sy, w, h);
@@ -384,7 +426,7 @@ export class GraphScene implements SceneSlot {
       }
       if (showText) {
         c.fillStyle = n.focus ? G.focusText : G.text;
-        c.fillText(fitText(c, n.kind === "file" || n.label.endsWith(" [asm]") ? n.label : `${n.label}()`, w - 8 * s), sx + 4 * s, sy + h / 2);
+        c.fillText(nodeLabel(c, n, w - 8 * s), sx + 4 * s, sy + h / 2);
       }
     }
     this.drawLegend(c, g);
@@ -412,16 +454,16 @@ export class GraphScene implements SceneSlot {
     c.beginPath();
     const v = this.view;
     if (a.col < b.col) {
-      const [x0, y0] = toScreen(v, pa.x + NODE_W / 2, pa.y);
-      const [x1, y1] = toScreen(v, pb.x - NODE_W / 2, pb.y);
+      const [x0, y0] = toScreen(v, pa.x + this.geom.nodeW / 2, pa.y);
+      const [x1, y1] = toScreen(v, pb.x - this.geom.nodeW / 2, pb.y);
       const mx = (x0 + x1) / 2;
       c.moveTo(x0, y0);
       c.bezierCurveTo(mx, y0, mx, y1, x1, y1);
     } else {
       // Same column or backwards (recursion, callers calling each other): loop on the outer side.
       const side = a.col < 0 || (a.col === 0 && b.col < 0) ? -1 : 1;
-      const [x0, y0] = toScreen(v, pa.x + (side * NODE_W) / 2, pa.y);
-      const [x1, y1] = toScreen(v, pb.x + (side * NODE_W) / 2, pb.y);
+      const [x0, y0] = toScreen(v, pa.x + (side * this.geom.nodeW) / 2, pa.y);
+      const [x1, y1] = toScreen(v, pb.x + (side * this.geom.nodeW) / 2, pb.y);
       const bulge = side * (30 + Math.abs(pa.y - pb.y) * 0.3) * v.scale;
       c.moveTo(x0, y0);
       c.bezierCurveTo(x0 + bulge, y0, x1 + bulge, y1, x1, y1);
@@ -432,9 +474,18 @@ export class GraphScene implements SceneSlot {
 
   /** CSS px of the scene's top edge covered by the shell's overlay chips (0 if none). */
   private safeTop(): number {
+    return this.safeVar("--kc-safe-top");
+  }
+
+  /** CSS px of the scene's bottom edge covered by the phone's bottom sheet (0 if none). */
+  private safeBottom(): number {
+    return this.safeVar("--kc-safe-bottom");
+  }
+
+  private safeVar(name: string): number {
     const el = this.canvas?.parentElement;
     if (!el || typeof getComputedStyle === "undefined") return 0;
-    return parseFloat(getComputedStyle(el).getPropertyValue("--kc-safe-top")) || 0;
+    return parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
   }
 
   /**
@@ -571,4 +622,29 @@ export function fitText(c: { measureText(t: string): { width: number } }, text: 
     else lo = mid + 1;
   }
   return "…" + text.slice(lo);
+}
+
+/** Cut `text` on the right to fit `maxW`: "start_kern…". */
+export function fitTextEnd(c: { measureText(t: string): { width: number } }, text: string, maxW: number): string {
+  if (c.measureText(text).width <= maxW) return text;
+  let lo = 0, hi = text.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (c.measureText(text.slice(0, mid) + "…").width <= maxW) lo = mid;
+    else hi = mid - 1;
+  }
+  return text.slice(0, lo) + "…";
+}
+
+/**
+ * A node's label in `maxW`. Files keep their name and lose the directory ("…/fs/read_write.c").
+ * Functions show "name()" or "name [asm]"; when that is too wide the decoration goes first,
+ * then the name is cut on the right, so the start of the name, which identifies it, stays.
+ */
+export function nodeLabel(c: { measureText(t: string): { width: number } }, n: { kind: string; label: string }, maxW: number): string {
+  if (n.kind === "file") return fitText(c, n.label, maxW);
+  const asm = n.label.endsWith(" [asm]");
+  const full = asm ? n.label : `${n.label}()`;
+  if (c.measureText(full).width <= maxW) return full;
+  return fitTextEnd(c, asm ? n.label.slice(0, -6) : n.label, maxW);
 }
