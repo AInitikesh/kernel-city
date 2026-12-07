@@ -179,6 +179,7 @@ a.kc-crumb[href]:hover { color: var(--kc-text-link); background: var(--kc-surfac
 .kc-shell[data-layout="phone"] .kc-top .kc-views,
 .kc-shell[data-layout="phone"] .kc-brand-sub,
 .kc-shell[data-layout="phone"] .kc-help-btn,
+.kc-shell[data-layout="phone"] .kc-coffee-btn,
 .kc-shell[data-layout="phone"] .kc-theme-btn,
 .kc-shell[data-layout="phone"] .kc-search-btn kbd { display: none; }
 .kc-shell[data-layout="phone"] .kc-brand { flex: 1; }
@@ -246,3 +247,10 @@ a.kc-crumb[href]:hover { color: var(--kc-text-link); background: var(--kc-surfac
 .kc-shell[data-layout="phone"] .kc-side-btn { width: 44px; min-height: 44px; padding: 0; justify-content: center; border-color: transparent; background: transparent; }
 .kc-shell[data-layout="phone"] .kc-dock > .kc-side { display: none; width: auto; flex: 1; min-height: 0; border-right: 0; background: transparent; }
 .kc-shell[data-layout="phone"] .kc-dock > .kc-side.kc-side--tab:not([hidden]) { display: flex; }
+
+/* Support link: a top-bar icon link (desktop, tablet) and a row in the menu dialog. */
+.kc-coffee-btn { text-decoration: none; color: var(--kc-text-muted); }
+.kc-coffee-btn:hover { color: var(--kc-warn); }
+.kc-coffee-row { text-decoration: none; color: inherit; gap: var(--kc-space-3); }
+.kc-coffee-row svg { color: var(--kc-warn); flex: none; }
+.kc-help-ext { color: var(--kc-text-muted); font-size: var(--kc-font-size-sm, 0.85em); }

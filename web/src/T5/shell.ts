@@ -20,6 +20,9 @@ import type { Command, OverlaySlot, PaneSlot, ScenePick, SceneSlot, Selection, S
 import { VIEW_LABELS } from "./types";
 import { formatLink, parseLink } from "./viewlink";
 
+/** The author's Buy Me a Coffee page. */
+export const SUPPORT_URL = "https://buymeacoffee.com/ernitikeshv";
+
 export interface ShellOptions {
   root: HTMLElement;
   data: DataIndex;
@@ -331,7 +334,16 @@ export class Shell implements ShellContext {
     menuBtn.setAttribute("aria-label", "Menu: every action");
     menuBtn.append(icon("menu"));
     menuBtn.addEventListener("click", () => this.store.set({ help: true }));
-    actions.append(searchBtn, themeBtn, helpBtn, menuBtn);
+    // Support link (opens buymeacoffee.com in a new tab; a plain link, no third-party script).
+    const coffee = h("a", "kc-coffee-btn ds-icon-btn") as HTMLAnchorElement;
+    coffee.href = SUPPORT_URL;
+    coffee.target = "_blank";
+    coffee.rel = "noopener noreferrer";
+    coffee.setAttribute("aria-label", "Buy me a coffee (opens buymeacoffee.com)");
+    coffee.dataset.tip = "Buy me a coffee";
+    coffee.dataset.tipPos = "end";
+    coffee.append(icon("coffee"));
+    actions.append(searchBtn, coffee, themeBtn, helpBtn, menuBtn);
     top.append(brand, crumbs, views, actions);
 
     const main = h("main", "kc-main");
@@ -901,6 +913,16 @@ export class Shell implements ShellContext {
       sec.append(list);
       body.append(sec);
     }
+    // The support link, also here because the top-bar button is hidden on phones.
+    const sup = h("section", "kc-help-sec");
+    sup.append(h("h3", "ds-section-title", "Support"));
+    const a = h("a", "kc-help-row ds-row kc-coffee-row") as HTMLAnchorElement;
+    a.href = SUPPORT_URL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.append(icon("coffee", 18), h("span", "ds-row__main", "Buy me a coffee"), h("span", "kc-help-ext", "buymeacoffee.com ↗"));
+    sup.append(a);
+    body.append(sup);
     const tip = h("p", "kc-help-tip", "In the palette: @name searches functions, /path searches files and directories, > lists commands.");
     body.append(tip);
   }

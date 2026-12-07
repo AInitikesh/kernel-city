@@ -240,3 +240,9 @@ Press `?` in the app for the live list.
 - Smaller items are listed in `docs/handoff/T17.md`, `T18.md` and `T19.md`. They include
   palette latency (about 150 ms per keystroke), legends clipping with every overlay on and the
   source pane open, and an unverified source badge over plain-http LAN.
+
+## Support
+
+If Kernel City helps you, you can [buy me a coffee](https://buymeacoffee.com/ernitikeshv).
+The app links there from the ☕ button in the top bar (in the menu on phones). It is a plain
+link: no third-party script is loaded.
