@@ -254,3 +254,10 @@ a.kc-crumb[href]:hover { color: var(--kc-text-link); background: var(--kc-surfac
 .kc-coffee-row { text-decoration: none; color: inherit; gap: var(--kc-space-3); }
 .kc-coffee-row svg { color: var(--kc-warn); flex: none; }
 .kc-help-ext { color: var(--kc-text-muted); font-size: var(--kc-font-size-sm, 0.85em); }
+
+/* Visitor counter (T5/visitors.ts): quiet text in the top bar; on phones it moves to the menu. */
+.kc-visitors { display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--kc-space-2, 8px); color: var(--kc-text-muted); font-size: var(--kc-font-size-sm, 0.85em); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kc-visitors[hidden] { display: none; }
+.kc-shell[data-layout="phone"] .kc-visitors { display: none; }
+.kc-visitors-row { gap: var(--kc-space-3); cursor: default; }
+.kc-visitors-row svg { color: var(--kc-text-muted); flex: none; }

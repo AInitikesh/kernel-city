@@ -19,6 +19,7 @@ import { sameSelection, Store } from "./store";
 import type { Command, OverlaySlot, PaneSlot, ScenePick, SceneSlot, Selection, ShellContext, SidePanel, ViewId } from "./types";
 import { VIEW_LABELS } from "./types";
 import { formatLink, parseLink } from "./viewlink";
+import { browserEnv, fetchVisitors, formatVisitors } from "./visitors";
 
 /** The author's Buy Me a Coffee page. */
 export const SUPPORT_URL = "https://buymeacoffee.com/ernitikeshv";
@@ -80,6 +81,7 @@ export class Shell implements ShellContext {
   private paletteResults: PaletteItem[] = [];
   private paletteIdx = 0;
   private disposers: (() => void)[] = [];
+  private visitorCount: number | null = null;
   private applyingHash = false;
   private selectSeq = 0;
   private names: readonly SymbolName[] | null = null;
@@ -343,7 +345,21 @@ export class Shell implements ShellContext {
     coffee.dataset.tip = "Buy me a coffee";
     coffee.dataset.tipPos = "end";
     coffee.append(icon("coffee"));
-    actions.append(searchBtn, coffee, themeBtn, helpBtn, menuBtn);
+    // Visitor counter (T5/visitors.ts): hidden until the count arrives, and on failure.
+    const visitors = h("span", "kc-visitors");
+    visitors.hidden = true;
+    visitors.setAttribute("role", "status");
+    visitors.dataset.tip = "Unique visitors to the public site";
+    visitors.dataset.tipPos = "end";
+    actions.append(visitors, searchBtn, coffee, themeBtn, helpBtn, menuBtn);
+    void fetchVisitors(browserEnv()).then((n) => {
+      if (n === null) return;
+      this.visitorCount = n;
+      visitors.replaceChildren(icon("users", 16), h("span", "", formatVisitors(n)));
+      visitors.setAttribute("aria-label", `${formatVisitors(n)} so far`);
+      visitors.hidden = false;
+      if (this.store.get().help) this.renderHelp();
+    });
     top.append(brand, crumbs, views, actions);
 
     const main = h("main", "kc-main");
@@ -922,6 +938,11 @@ export class Shell implements ShellContext {
     a.rel = "noopener noreferrer";
     a.append(icon("coffee", 18), h("span", "ds-row__main", "Buy me a coffee"), h("span", "kc-help-ext", "buymeacoffee.com ↗"));
     sup.append(a);
+    if (this.visitorCount !== null) {
+      const v = h("div", "kc-help-row ds-row kc-visitors-row");
+      v.append(icon("users", 18), h("span", "ds-row__main", formatVisitors(this.visitorCount)), h("span", "kc-help-ext", "so far"));
+      sup.append(v);
+    }
     body.append(sup);
     const tip = h("p", "kc-help-tip", "In the palette: @name searches functions, /path searches files and directories, > lists commands.");
     body.append(tip);

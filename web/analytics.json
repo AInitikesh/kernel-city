@@ -1,4 +1,11 @@
 {
   "ga_measurement_id": "G-4CGZEWTHX8",
-  "hosts": ["ainitikesh.github.io"]
+  "hosts": [
+    "ainitikesh.github.io"
+  ],
+  "visitor_counter": {
+    "service": "https://abacus.jasoncameron.dev",
+    "namespace": "kernel-city-ainitikesh",
+    "key": "visitors"
+  }
 }
